@@ -69,4 +69,70 @@ Feature Logic: Specific business logic for ranking algorithms and group offer ma
 Technical Integration: Final decision required on the admin panel architecture (integrated vs. standalone).
 
 
+## February 21, 2026
 
+### Overview
+
+Project: SWE 574
+
+Time: February 21, 2026
+
+Attendees: Yasemin, Selman, Zeynep, Dicle, Yusuf
+
+Location: Online 
+
+### Meeting Objectives
+* Determine the SRS document format and documentation standards.
+
+* Assign specific use cases, scenarios, and mockup designs to team members.
+
+* Finalize specific technologies for Mobile, Frontend, Backend, and Infrastructure.
+
+* Review assigned SRS sections and resolve conflicts.
+
+### Discussion Points
+* SRS Format: Decided to use the Agile SRS format. The reference structure will be taken from the provided 573 repo link. [Reference](https://github.com/sgunes16/573repo/blob/main/deliverables/SRS_DOCUMENT.md)
+
+* Mockup Design: Everyone will start designing mockups alongside their assigned scenarios.
+
+* Design Documents: Every team member will create the necessary diagrams for their own specific parts.
+
+### Key Decisions Made
+✅ Documentation: Agile SRS format will be strictly followed.
+
+✅ SRS: Identified conflicts will be resolved, and additional sections will be added as needed.
+
+✅ Design: Each member is completely responsible for the use case, scenario (happy/alternative), mockup, and diagram of their assigned feature.
+
+✅ Infrastructure: Tech Stack is identified for the project.
+
+### Role Assignment
+Name | Roles
+-- | --
+YASEMİN | Forum (Use case - Scenario - Happy ending/alternative)
+SELMAN | Group offer (Use case - Scenario - Happy/alternative) 
+ZEYNEP | Event (Use case - Scenario - Happy ending/alternative)
+DİCLE | Login / authentication - verification (Admin, User Onboarding, Friend)
+YUSUF | 1-1 Offer - Request (Use case - Scenario - Happy/alternative)
+
+### Technical Stack & Tools
+Category | Technology / Tool
+-- | --
+Mobile | Expo Go, React Native
+Frontend | Vite + React Typescript
+Backend | Django, Django REST, PostgreSQL, MinIO
+Infrastructure | Docker Compose 2.0, NGINX, Digital Ocean
+Version Control | GitHub, GitHub Actions
+
+### Summary
+This follow-up meeting focused on defining the project's documentation standards by adopting the Agile SRS format. The team distributed specific feature ownership, assigning use cases, scenarios (happy/alternative paths), and mockup design tasks to each member. Additionally, the technical stack was finalized with specific tools assigned to each domain (Mobile, Frontend, Backend), and initial repository setup tasks were planned.
+
+### Open Issues & Pending Tasks
+
+Notification Requirements: The entire team needs to determine the notification requirements for the app.
+
+Friend & User Onboarding: Friend logic and user onboarding user feature need to be added by Dicle.
+
+Repository Rules: Contributing.md and repository ruleset need to be created by Selman.
+
+Issue Tracking: Everyone must open their own specific issues on GitHub if they are work something on.
