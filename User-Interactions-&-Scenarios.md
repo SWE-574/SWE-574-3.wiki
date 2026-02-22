@@ -1,0 +1,158 @@
+## Forum & Community Module — Scenario-Based User Stories
+
+### Scenario 1: A Community Member Creates an Event Post
+
+In this scenario, Lina (a registered User) wants to organize a weekend photography walk for the community.
+Lina navigates to the Forum → Events section and clicks “Create Event.”
+The system verifies that she is authenticated and authorized to create community content.
+She fills in the required event details:
+
+* Title: “Sunset Photography Walk”
+* Description
+* Date & Time
+* Location
+* Category
+* Optional participant quota (15 people)
+
+Upon submission, the system validates the inputs and confirms that:
+
+* The date is in the future.
+* The location field is valid.
+* No time-credit transaction is attached.
+The event is successfully published to the public event feed.
+
+All community members can now:
+
+* View the event.
+* Join (if authenticated).
+* See remaining slots (e.g., 3/15).
+
+Because this is a community event — not a service exchange — no TimeBank hours are reserved or transferred.
+The event lifecycle is initialized in the OPEN state.
+
+### Scenario 2: A User Joins a Quota-Limited Event
+
+In this scenario, Daniel discovers Lina’s photography event while browsing the forum.
+He opens the event page and reviews:
+
+* Event description
+* Organizer profile
+* Date & location
+* Slot availability (12/15 joined)
+Daniel clicks “Join Event.”
+
+The system verifies:
+* He is authenticated.
+* The quota has not been reached.
+* The event is not cancelled or locked.
+
+Upon validation, Daniel’s participation status moves to:
+
+JOINED
+
+The participant count updates in real time:
+12/15 → 13/15
+
+If the quota reaches its limit, the system automatically:
+* Closes participation.
+* Displays “Event Full.”
+* Disables the Join button.
+Daniel may cancel participation freely before the check-in window opens.
+
+### Scenario 3: Check-In Window Opens Before the Event
+
+24 hours before the photography walk begins, the system automatically transitions the event lifecycle.
+The Check-In Window opens.
+All users in JOINED status receive a notification:
+
+“Check-in is now open. Confirm your attendance.”
+Daniel confirms his attendance by clicking “Check-In.”
+His status updates to:
+CHECK-IN
+From this moment:
+* The organizer can no longer edit event details.
+* Date, time, and location become locked.
+* The participant list stabilizes.
+Users who fail to check in remain in JOINED status but may lose attendance verification later.
+
+### Scenario 4: Attendance Verification via QR Code
+
+On the day of the event, Lina arrives at the location and opens the event management screen.
+The system generates a unique event QR code tied to the event ID.
+Participants who previously checked in scan the QR code using the Hive app.
+
+When Daniel scans the code:
+
+* The system verifies his CHECK-IN status.
+* Confirms location/time validity.
+* Prevents duplicate scans.
+
+His participation status updates to:
+ATTENDED
+Users who did not check in beforehand may be restricted from scanning, depending on event policy.
+This ensures that only genuinely present members are counted as attendees.
+
+### Scenario 5: Organizer Completes the Event
+
+After the photography walk concludes, Lina returns to the event dashboard.
+She clicks “Mark Event as Completed.”
+
+The system verifies:
+
+* Event time has passed (or manual override is allowed).
+* QR attendance scans exist.
+
+All ATTENDED participants automatically transition to:
+COMPLETED
+The event lifecycle is now closed.
+
+Because no time credits were involved:
+
+* No escrow release occurs.
+* No balance updates happen.
+
+However, attendance records are permanently stored for:
+
+* Community contribution metrics
+* Reputation signals
+* Event participation history
+
+### Scenario 6: Organizer Cancels the Event
+
+In an alternative path, Lina must cancel the event due to severe weather.
+She selects “Cancel Event.”
+The system requires a mandatory cancellation reason:
+“Heavy rain forecast — unsafe conditions.”
+
+Upon confirmation:
+
+* Event status → CANCELLED
+* Event removed from public feed
+* Join actions disabled
+
+All participants in JOINED or CHECK-IN status receive notifications:
+“Event cancelled by organizer. Reason: Heavy rain forecast.”
+No penalties apply to participants.
+The lifecycle terminates without attendance verification.
+
+### Scenario 7: Community Moderation of an Event Post
+
+In this scenario, another organizer posts an inappropriate or misleading event.
+Multiple users report the event using the Report Content function.
+
+They select reasons such as:
+* Misleading information
+* Spam
+* Inappropriate content
+
+The system aggregates reports and flags the event for moderation review.
+
+An Admin evaluates the case and may:
+
+* Remove the event.
+* Suspend the organizer.
+* Lock the thread discussion.
+
+If removed, the event status becomes:
+REMOVED BY MODERATION
+Participants are notified of the administrative action.
