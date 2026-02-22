@@ -157,6 +157,112 @@ If removed, the event status becomes:
 REMOVED BY MODERATION
 Participants are notified of the administrative action.
 
+## Forum / Community Module — Scenario-Based User Stories
+
+### Scenario 1: A User Creates a Forum Post
+In this scenario, Emma (an authenticated User) wants to start a discussion about improving community engagement.
+Emma navigates to the Forum Module and clicks “Create Post.”
+The system verifies that she is logged in and authorized to create content.
+
+She enters:
+* Title: “How can we improve local participation?”
+* Body text describing her ideas
+* Category: Community Ideas
+
+Upon submission, the system validates:
+* Title is not empty
+* Body meets minimum length
+* No prohibited content detected
+After validation, the post is successfully published.
+The post immediately becomes visible in the public forum feed where other users can:
+
+* Read the discussion
+* React (if enabled)
+* Leave comments
+
+The post enters the ACTIVE state.
+
+Visitors may view the post in read-only mode if the forum is public.
+
+### Scenario 2: Users Engage Through Comments
+
+In this scenario, Liam reads Emma’s post and wants to contribute to the discussion.
+He scrolls to the comment section and submits a response sharing his suggestions.
+
+The system verifies:
+* Liam is authenticated
+* The thread is not locked
+His comment is published instantly and displayed chronologically.
+
+Other users can reply, creating a structured discussion thread.
+
+Liam later notices a typo and edits his comment.
+
+Because the edit policy allows owner modifications, the system updates the comment while preserving edit history (if logging is enabled).
+If Liam chooses to delete the comment, the system performs a soft delete, replacing the content with:
+“Comment removed by author.”
+
+
+### Scenario 3: A User Reports Inappropriate Content
+In this scenario, Sofia encounters a post containing offensive language.
+She clicks “Report Content.”
+
+The system prompts her to:
+* Select a reason (Spam, Harassment, Inappropriate Content, etc.)
+* Provide an optional explanation
+
+Upon submission:
+* The report is logged
+* The content is flagged for moderation review
+* No immediate removal occurs automatically
+Admins receive the report in the moderation dashboard.
+The post remains visible unless urgent thresholds are triggered.
+
+### Scenario 4: Admin Moderates Reported Content
+
+An Admin reviews Sofia’s report from the moderation panel.
+After evaluating the flagged post, the Admin determines it violates community guidelines.
+
+The Admin performs a moderation action:
+
+* Removes the post from public view
+* Logs the action in the audit trail
+
+The system updates the post state to:
+
+REMOVED BY MODERATION
+
+If necessary, the Admin may also:
+
+* Issue a warning to the author
+* Temporarily suspend posting privileges
+
+Users attempting to access the removed post see:
+“This content has been removed by moderation.”
+
+### Scenario 5: Admin Locks a Heated Discussion Thread
+
+In this scenario, a discussion escalates into repeated arguments and personal attacks.
+Multiple reports are filed, and comment velocity spikes.
+An Admin intervenes and selects “Lock Thread.”
+
+The system enforces the lock immediately:
+
+* New comments are disabled
+* Existing comments remain visible
+* Reaction features may also be frozen
+
+Users attempting to comment see:
+“This thread has been locked by moderators.”
+The thread remains readable for archival and transparency purposes.
+
+Scenario 6: Handling Deleted Users
+In this edge case scenario, a user deletes their account after participating in forum discussions.
+The system preserves discussion integrity by retaining their content.
+However, authorship metadata is anonymized.
+Posts and comments previously created by the user now display:
+Author: “Deleted User”
+All moderation, reporting, and structural relationships remain intact.
 
 ## User Stories of Post‐Transaction Rating & Evaluation System After Offer–Request–Event Completion
 
