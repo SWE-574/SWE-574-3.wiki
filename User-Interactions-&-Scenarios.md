@@ -160,7 +160,7 @@ Participants are notified of the administrative action.
 
 ## User Stories of Post‐Transaction Rating & Evaluation System After Offer–Request–Event Completion
 
-## Scenario 1: The Receiver Evaluates the Provider
+### Scenario 1: The Receiver Evaluates the Provider
 In this scenario, Alice (the Provider) has just finished delivering a 2-hour tutoring session (an "Offer") to Bob (the Receiver).
 
 - Both Bob and Alice confirm the completion of the service.
@@ -172,7 +172,7 @@ In this scenario, Alice (the Provider) has just finished delivering a 2-hour tut
 - Alice's public profile updates to aggregate and display these newly acquired positive traits.
 - Alice's overall "Hot Score" ranking may increase due to the positive reputation and the new comment.
 
-## Scenario 2: The Provider Evaluates the Receiver
+### Scenario 2: The Provider Evaluates the Receiver
 In the same transaction, Alice (the Provider) also needs to evaluate Bob (the Receiver) to ensure community accountability.
 
 - Alice gains access to the feedback mechanism immediately after the transaction completion is confirmed.
@@ -183,7 +183,7 @@ In the same transaction, Alice (the Provider) also needs to evaluate Bob (the Re
 - Bob's public profile continues to show only his positive reputation.
 - However, Bob's overall "Hot Score" ranking may decrease internally due to the negative reputation variables in the ranking formula.
 
-## Scenario 3: The Receiver (Owner of the Need) Evaluates the Provider
+### Scenario 3: The Receiver (Owner of the Need) Evaluates the Provider
 In this scenario, David has received the help he requested, and Elena has finished assembling the furniture.
 
 - Completion & Transfer: Both David and Elena confirm through the Handshake protocol that the service has been completed. The TimeBank hours held in escrow are officially transferred from David's account to Elena's account.
@@ -192,7 +192,7 @@ In this scenario, David has received the help he requested, and Elena has finish
 - Verified Comment: David writes a brief text review ("Elena was incredibly efficient and brought her own tools!"). The system categorizes this as a post-transaction verified review, permanently linking it to David's original "Need" post.
 - Profile Update: Elena's public profile immediately updates to reflect these new positive traits. Her overall "Hot Score" increases, making any future "Offers" she posts more visible on the platform's service map.
 
-## Scenario 4: The Provider Evaluates the Receiver (Owner of the Need)
+### Scenario 4: The Provider Evaluates the Receiver (Owner of the Need)
 Even though David is the one who asked for help, Elena must also evaluate him. In a time-banking community, how a user behaves when receiving a service (e.g., being communicative, providing a safe environment) is just as important as how they provide one.
 
 - Review Authorization: Upon mutual confirmation of the Handshake, Elena is also prompted by the system to evaluate David.
@@ -201,7 +201,7 @@ Even though David is the one who asked for help, Elena must also evaluate him. I
 - Profile Update: Assuming the positive path, David's public profile aggregates the "Kind" trait, building his reputation as a good community member to work with, making it easier for him to find help for his "Needs" in the future.
 
 
-## Scenario 5: The Participant Evaluates the Organizer and Event
+### Scenario 5: The Participant Evaluates the Organizer and Event
 In this scenario, Sarah (the Participant) is attending a "Community Garden Cleanup" event hosted by Mark (the Organizer).
 
 - Attendance Verification: Sarah arrives at the community garden. Mark has his phone out displaying the Event's unique QR Code. Sarah scans it with her Hive app, instantly verifying her attendance in the system.
@@ -211,7 +211,7 @@ In this scenario, Sarah (the Participant) is attending a "Community Garden Clean
 - Verified Comment: Sarah leaves a written review: "Great event, Mark had all the gloves and bags ready for us!"
 - System Aggregation (Behind the Scenes): The system collects Sarah's review along with the reviews from the 14 other verified attendees.
 
-## Scenario 6: The Organizer Manages the Event and Participants
+### Scenario 6: The Organizer Manages the Event and Participants
 In this parallel scenario, Mark (the Organizer) is managing the conclusion of the same event.
 
 - Managing Completion: Mark officially closes the event early via the app UI.
