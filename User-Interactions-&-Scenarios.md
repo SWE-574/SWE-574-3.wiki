@@ -57,12 +57,14 @@ If the quota reaches its limit, the system automatically:
 * Closes participation.
 * Displays “Event Full.”
 * Disables the Join button.
-Daniel may cancel participation freely before the check-in window opens.
+Daniel may cancel participation freely before the check-in window opens. 
+Once the 24-hour check-in window opens, the system disables the 'Cancel Participation' button for all joined users to lock in the expected headcount for the organizer.
 
 ### Scenario 3: Check-In Window Opens Before the Event
 
 24 hours before the photography walk begins, the system automatically transitions the event lifecycle.
-The Check-In Window opens.
+The Check-In Window opens. Once the 24-hour check-in window opens, the system disables the 'Cancel Participation' button for all joined users to lock in the expected headcount for the organizer.
+
 All users in JOINED status receive a notification:
 
 “Check-in is now open. Confirm your attendance.”
@@ -73,7 +75,7 @@ From this moment:
 * The organizer can no longer edit event details.
 * Date, time, and location become locked.
 * The participant list stabilizes.
-Users who fail to check in remain in JOINED status but may lose attendance verification later.
+The check-in window automatically closes at the exact event start time. Users who have not transitioned from JOINED to CHECK-IN by this time are locked out of attendance.
 
 ### Scenario 4: Attendance Verification via QR Code
 
@@ -89,8 +91,7 @@ When Daniel scans the code:
 
 His participation status updates to:
 ATTENDED
-Users who did not check in beforehand may be restricted from scanning, depending on event policy.
-This ensures that only genuinely present members are counted as attendees.
+Another user, who remained in the JOINED state because they missed the check-in window, attempts to scan the QR code. The system strictly rejects the scan and displays an error, ensuring only verified users are logged.
 
 ### Scenario 5: Organizer Completes the Event
 
@@ -135,7 +136,7 @@ All participants in JOINED or CHECK-IN status receive notifications:
 No penalties apply to participants.
 The lifecycle terminates without attendance verification.
 
-### Scenario 7: Community Moderation of an Event Post
+### Scenario 7: Community Moderation of an Event Post (ADMIN PANEL)
 
 In this scenario, another organizer posts an inappropriate or misleading event.
 Multiple users report the event using the Report Content function.
