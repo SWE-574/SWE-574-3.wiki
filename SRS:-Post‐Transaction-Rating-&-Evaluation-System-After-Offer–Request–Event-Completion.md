@@ -7,46 +7,32 @@
 * **FR-SRV-EVAL-04 (Comments):** The system shall allow users receiving the service to submit a written text review, which will be saved in a "post-transaction review" state and attached to the original service post.
 * **FR-SRV-EVAL-05 (Hot Score Application):** The system shall immediately recalculate and update the evaluated user's Hot Score using the standard formula upon the submission of a review.
 
-## 2. Events Module (Creation & Verification)
->These requirements govern the core mechanics of the new 1-to-Many "Freewill" entity.
 
-* **FR-EVT-01 (Event Creation):** The system shall allow users (Organizers) to create an Event by defining a title, description, geographic location (PostGIS compatible), scheduled start/end time, and a maximum participant capacity.
-* **FR-EVT-02 (TimeBank Decoupling):** The system shall strictly prevent Events from locking, deducting, or transferring TimeBank hours (escrow bypass).
-* **FR-EVT-03 (QR Code Generation):** The system shall dynamically generate a unique QR code for every active Event, accessible via the Organizer's dashboard.
-* **FR-EVT-04 (Attendance Verification):** The system shall mark a participant as "Verified" only if they scan the Organizer's Event QR code using the platform's mobile/web interface during the event window.
-* **FR-EVT-05 (Event Completion):** The system shall mark an Event as "Completed" either manually by the Organizer clicking "Close Event" or automatically when the scheduled end time passes.
-***
-
-
-## 3. Events Module Evaluation
+## 2. Events Module Evaluation
 >These requirements dictate the asymmetric evaluation logic for Events.
 
-* **FR-EVT-EVAL-01 (Evaluation Access):** The system shall restrict access to the Event evaluation module strictly to participants marked as "Verified" (QR code scanned). Users who RSVP'd but did not scan are barred from reviewing.
-* **FR-EVT-EVAL-02 (Asymmetric Evaluation restriction):** The system shall prohibit the Organizer from evaluating or rating the participants.
-* **FR-EVT-EVAL-03 (Moderation Route):** The system shall allow the Organizer to report specific participants to the moderator for disruptive behavior.
-* **FR-EVT-EVAL-04 (Event-Specific Traits):** The system shall present participants with Event-specific categorical traits (Positive: Well-Organized, Engaging, Welcoming; Negative: Disorganized, Boring, Dismissive) when evaluating the Organizer. (48 hours?)
+* **FR-EVT-EVAL-01 (Evaluation Access - Revised):** The system shall restrict access to the Event evaluation module strictly to participants whose status is ATTENDED. Users whose status remains in JOINED or CHECK-IN are strictly barred from submitting reviews.
+* **FR-EVT-ATT-02 (Manual Override - Revised):** The system shall provide the Organizer with a digital roster interface, allowing them to manually trigger a state transition for a participant from CHECK-IN to ATTENDED, bypassing the primary QR code scanning requirement.
+* **FR-EVT-ATT-03 (No-Show State Transition):** Upon the Organizer marking an Event as COMPLETED, the system shall automatically sweep all participants who are still in the CHECK-IN state (having failed to scan the QR code or receive manual verification) and transition their status to NO-SHOW.
+* **FR-EVT-ATT-04 (No-Show Penalty):** If a user accumulates three (3) NO-SHOW statuses within a rolling 90-day period, the system shall automatically restrict them from joining any future quota-limited events for a duration of 14 days.
 * **FR-EVT-EVAL-05 (Average Aggregation):** Upon the closure of an Event's feedback window, the system shall calculate the mathematical average of all submitted positive and negative traits from verified participants. 
-* **FR-EVT-EVAL-06 (Hot Score Consolidation):** The system shall inject the calculated event average into the Organizer's Hot Score formula as a single, consolidated interaction (Weight = 1 Service) to prevent score inflation.
 
-## 4. System-Wide Evaluation Windows
+
+## 3. System-Wide Evaluation Windows
 >These requirements define the temporal constraints for submitting feedback across the entire platform.
 
 * **FR-EVAL-WIN-01 (48-Hour Constraint):** The system shall enforce a strict 48-hour "Feedback Window" that commences immediately upon the mutually confirmed completion of a Service Handshake or the official closure of an Event.
 * **FR-EVAL-WIN-02 (Evaluation Lock):** The system shall permanently lock the evaluation module for a specific transaction or event exactly 48 hours after completion. No further reviews or trait selections shall be accepted.
 * **FR-EVAL-WIN-03 (Score Processing):** Upon the closure of the 48-hour window for an Event, the system shall execute the final average calculation of all submitted traits and apply it to the Organizer's profile.
+* **FR-EVAL-WIN-04 (Asynchronous Review Processing):** The system shall independently process and publish submitted reviews at the exact closure of the 48-hour Feedback Window. If User A submits a review but User B does not, the system shall successfully publish User A's review and update User B's Service Hot Score without requiring reciprocal feedback.
 
-## 5. Event Hot Score & Comments
+## 4. Event Hot Score & Comments
 >These requirements decouple Event reputation from the TimeBank economy.
 
-* **FR-EVT-HS-01 (Isolated Event Score):** The system shall maintain a distinct and separate "Event Hot Score" for users, which operates independently from the standard TimeBank "Service Hot Score".
+* **FR-EVT-HS-01 (Isolated Event Score):** The system shall maintain a distinct and separate "Event Hot Score" for users, which operates entirely independently from the standard TimeBank "Service Hot Score".
+* **FR-EVT-HS-02 (Score Calculation Isolation):** The system shall calculate the mathematical average of all submitted Event traits (from verified attendees) and apply it only to the Organizer's "Event Hot Score." No event evaluations shall impact the standard TimeBank Service Hot Score.
 * **FR-EVT-EVAL-07 (Optional Comments):** The system shall make text comments optional for participants evaluating an Event Organizer.
 * **FR-EVT-EVAL-08 (Public Comment Display):** The system shall display all submitted Event comments publicly on the Organizer's profile, chronologically attached to the specific Event's historical record, to foster community transparency.
-
-## 6. Event Attendance & Fallback
->These requirements ensure hardware failures do not prevent community participation.
-
-* **FR-EVT-ATT-01 (QR Code Primary):** The system shall verify a participant's attendance primarily via the participant scanning the Event QR code using their client device.
-* **FR-EVT-ATT-02 (Manual Override):** The system shall provide the Organizer with a digital roster interface, allowing them to manually mark a user's attendance status as "Verified," bypassing the QR requirement.
 
 ## 7. Event Cancellation & Penalties
 >These requirements dictate the lifecycle of an Event prior to its start and enforce community accountability.
