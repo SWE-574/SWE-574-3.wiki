@@ -77,7 +77,7 @@ This feature allows community members to post something they are looking for hel
 | FR-E02d | The system shall block time credits equal to the request duration from the requester's balance upon request creation.                                          | High     |       |
 | FR-E02e | Requests shall be displayed in the public feed and discoverable by other users.                                                                                | High     |       |
 | FR-E02f | A registered user shall be able to respond to a request, initiating an exchange where the responder becomes the provider.                                      | High     |       |
-| FR-E02g | Upon a provider responding to a request, the standard handshake process (Feature 2.4) shall begin.                                                            | High     |       |
+| FR-E02g | Upon a provider responding to a request, the exchange shall be created in PENDING state and the handshake process (Features 4 and 5) shall begin.             | High     |       |
 | FR-E02h | A registered user shall be able to cancel their own request; cancellation shall only be permitted if no exchange has been initiated on it yet.                | High     |       |
 | FR-E02i | Upon request cancellation, blocked credits shall be returned immediately to the requester's available balance.                                                 | High     |       |
 | FR-E02j | The system shall validate that required fields (title, description, duration) are not empty before submission.                                                 | High     |       |
@@ -108,7 +108,7 @@ This feature defines the time credit system that underpins all exchanges. Every 
 - Given a new user registers, the system shall create a TimeBank with an initial balance of 3 credits.
 - Given a user initiates an exchange, the system shall block credits equal to the offer duration before creating the exchange.
 - Given a user creates a request, the system shall block credits equal to the request duration before publishing the request.
-- Given an exchange is completed, blocked credits shall be transferred from requester to provider.
+- Given an exchange is completed, blocked credits shall be transferred from requester to provider; for group offers, only the first participant's completion triggers a transfer — subsequent completions burn the requester's blocked credits without transferring to the provider.
 - Given an exchange or request is cancelled, blocked credits shall be returned to the requester's available balance.
 - Given a user views their TimeBank, available and blocked amounts shall be displayed separately.
 
@@ -143,47 +143,56 @@ This feature defines the time credit system that underpins all exchanges. Every 
 
 ### Description
 
-This feature defines the backend state transitions of an exchange. An exchange enters PENDING state the moment a requester initiates it. For 1-to-1 offers, the requester can optionally propose a meeting date. The provider accepts or declines. After acceptance, completion is verified through QR scan (in-person) or mutual manual confirmation (remote). Unilateral cancellation is only possible in PENDING state; once ACCEPTED, cancellation requires mutual consent.
+This feature defines the **backend state machine** for an exchange and how time credits are managed at each step. Exchange states are: **PENDING → ACCEPTED → COMPLETED** (or **CANCELLED** from either PENDING or ACCEPTED). UI presentation of these transitions is covered in Feature 5.
+
+A key distinction exists between offer-initiated and request-initiated exchanges regarding **when credits are blocked**:
+
+- **Offer-initiated exchange:** The requester's credits are blocked at the moment they initiate the exchange (i.e., when they express interest in the offer).
+- **Request-initiated exchange:** The requester's credits are blocked at the time the **request itself is created** (Feature 2), before any exchange exists. When a provider later responds and the exchange is created, no additional credit blocking occurs.
+
+For **group offers**, credit transfer on completion follows a special rule: only the **first participant** to complete their exchange transfers credits to the provider. All **subsequent participants'** completions burn (destroy) their blocked credits — the credits are removed from the requester's balance without being transferred to the provider. This prevents the provider from being paid multiple times for a single session delivered to a group.
 
 ### User Story
 
-> As a *community member*, I want to *go through a step-by-step process to agree, meet, and confirm an exchange with another person* so that *everything is clear and my time credits are handled fairly*.
+> As a *community member*, I want to *trust that the system correctly tracks the state of our exchange and handles my time credits fairly at every step — whether I posted the offer or the request — so that the process is reliable and tamper-proof*.
 
 ### Acceptance Criteria
 
-- Given a user initiates an exchange, the exchange is created in PENDING state and credits are blocked.
-- Given a 1-to-1 exchange, the requester may optionally propose a new date/time; otherwise, it proceeds with default values.
-- Given the provider accepts, the exchange transitions to ACCEPTED.
-- Given the provider declines, the exchange transitions to CANCELLED and credits are returned.
-- Given an in-person ACCEPTED exchange, the requester scanning the provider's QR code shall trigger the COMPLETED transition.
-- Given a remote ACCEPTED exchange, provider marking done and requester confirming shall trigger the COMPLETED transition.
-- Given COMPLETED, time credits are transferred from requester to provider.
-- Given an exchange is in ACCEPTED state, cancellation requires mutual consent.
+- Given a requester initiates an exchange on an offer, the system creates it in PENDING state and immediately blocks the requester's credits equal to the offer duration.
+- Given a provider responds to a request, the system creates the exchange in PENDING state; no additional credit blocking occurs because credits were already reserved at request creation.
+- Given the provider has submitted service details and the requester approves, the exchange transitions to ACCEPTED.
+- Given the requester declines, the exchange transitions to CANCELLED; blocked credits are returned to the requester.
+- Given an in-person ACCEPTED exchange, the requester scanning the provider's QR code triggers the COMPLETED transition.
+- Given a remote ACCEPTED exchange, the exchange reaches COMPLETED only after both parties have independently confirmed completion.
+- Given COMPLETED on a 1-to-1 or request-initiated exchange, blocked credits are transferred from requester to provider.
+- Given COMPLETED on a group offer, the first participant's completion transfers their blocked credits to the provider; each subsequent participant's completion burns their blocked credits without transferring them to the provider.
+- Given an exchange in PENDING state, either party may cancel unilaterally; blocked credits are returned to the requester immediately.
+- Given an exchange in ACCEPTED state, cancellation requires mutual consent from both parties.
 
 ### Functional Requirements
 
-| ID      | Requirement                                                                                                                                                    | Priority | Notes          |
-|---------|----------------------------------------------------------------------------------------------------------------------------------------------------------------|----------|----------------|
-| FR-E04a | A registered user shall be able to initiate an exchange on an offer, creating the exchange in PENDING state and immediately blocking the requester's credits.  | High     |                |
-| FR-E04b | For 1-to-1 exchanges, the requester shall have the option to propose a meeting date (proposed_at). If no date is proposed, the exchange proceeds with the default timing. | High     | 1-to-1 only    |
-| FR-E04c | For group exchanges, the date proposal step shall be disabled; participants must accept the predefined time.                                                   | High     | Group only     |
-| FR-E04d | The provider shall be able to accept or decline the PENDING exchange request.                                                                                  | High     |                |
-| FR-E04e | Upon provider acceptance, the exchange shall transition to ACCEPTED state and both parties shall be notified.                                                  | High     |                |
-| FR-E04f | Upon provider decline, the exchange shall transition to CANCELLED state and blocked credits shall be returned to the requester.                                | High     |                |
-| FR-E04g | For in-person ACCEPTED exchanges, the provider shall generate a QR code; the requester scanning it shall confirm attendance and trigger the COMPLETED state.   | High     | In-person only |
-| FR-E04h | For remote ACCEPTED exchanges, the provider shall manually mark the service as done; the requester shall then confirm to trigger the COMPLETED state.          | High     | Remote only    |
-| FR-E04i | Upon COMPLETED state, the system shall trigger credit transfer from requester to provider per Feature 2.3.                                                     | High     |                |
-| FR-E04j | A requester or provider shall be able to unilaterally cancel the exchange while it is in PENDING state; blocked credits shall be returned immediately.         | High     |                |
-| FR-E04k | If the exchange is in ACCEPTED state, cancellation shall require mutual consent from both parties (one proposes cancellation, the other approves).             | High     |                |
-| FR-E04l | Upon mutual cancellation approval, the exchange shall transition to CANCELLED and blocked credits shall be returned.                                           | High     |                |
-| FR-E04m | The system shall provide real-time status updates for each exchange state change via WebSocket.                                                                | High     |                |
+| ID      | Requirement                                                                                                                                                                                       | Priority | Notes             |
+|---------|---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|----------|-------------------|
+| FR-E04a | When a requester initiates an exchange on an offer, the system shall create the exchange in PENDING state and immediately block the requester's credits equal to the offer duration.              | High     | Offer-initiated   |
+| FR-E04b | When a provider responds to a request, the system shall create the exchange in PENDING state without blocking additional credits; the requester's credits were already blocked at request creation. | High     | Request-initiated |
+| FR-E04c | While the exchange is PENDING, the provider shall be able to submit service details: exact location or meeting link, scheduled date/time, and duration.                                           | High     |                   |
+| FR-E04d | The requester shall be able to approve the submitted details (→ ACCEPTED), request changes (remains PENDING), or decline (→ CANCELLED).                                                          | High     |                   |
+| FR-E04e | Upon requester approval, the exchange shall transition to ACCEPTED and both parties shall be notified.                                                                                            | High     |                   |
+| FR-E04f | Upon requester decline, the exchange shall transition to CANCELLED and blocked credits shall be returned to the requester.                                                                        | High     |                   |
+| FR-E04g | For in-person ACCEPTED exchanges, the provider shall generate a unique QR code; the requester scanning it shall trigger the COMPLETED transition. QR codes shall expire after use or cancellation. | High     | In-person only    |
+| FR-E04h | For remote/online ACCEPTED exchanges, the exchange shall transition to COMPLETED only after both the requester and the provider have independently confirmed completion.                           | High     | Remote only       |
+| FR-E04i | Upon COMPLETED for a 1-to-1 offer or a request-initiated exchange, the system shall transfer blocked credits from the requester to the provider.                                                  | High     | 1-to-1 / Request  |
+| FR-E04j | Upon COMPLETED for a group offer, credit transfer shall follow a first-completion rule: the first participant's completion transfers blocked credits to the provider; each subsequent participant's completion burns (destroys) that requester's blocked credits without transferring them to the provider. | High     | Group only        |
+| FR-E04k | Either party shall be able to unilaterally cancel while the exchange is in PENDING state; blocked credits shall be returned to the requester immediately.                                         | High     |                   |
+| FR-E04l | While the exchange is in ACCEPTED state, cancellation shall require mutual consent; upon both parties agreeing, the exchange transitions to CANCELLED and blocked credits are returned.           | High     |                   |
+| FR-E04m | The system shall provide real-time state-change notifications to both parties via WebSocket.                                                                                                      | High     |                   |
 
 ### Nonfunctional Requirements
 
 | Type        | Description                                                                                           | Priority |
 |-------------|-------------------------------------------------------------------------------------------------------|----------|
 | Performance | Exchange state transitions shall complete and be reflected to both parties within 2 seconds.         | High     |
-| Security    | Only the users who are party to an exchange shall be able to perform actions on it.                  | High     |
+| Security    | Only the users who are party to an exchange shall be able to perform state-changing actions on it.   | High     |
 | Security    | QR codes shall be unique per exchange and expire after use or exchange cancellation.                 | High     |
 | Reliability | The system shall prevent race conditions where both parties trigger a state transition simultaneously.| High     |
 
@@ -193,35 +202,57 @@ This feature defines the backend state transitions of an exchange. An exchange e
 
 ### Description
 
-This feature focuses on the UI/UX aspect of the exchange lifecycle. The flow is visualised as a progress indicator on the exchange detail page. The steps are clearly labelled to show where both parties stand: **Pending → (Optional Date Proposed) →  Accepted → Completed**.
+This feature describes the **handshake protocol** — the sequence of steps and agreements that take an exchange from PENDING through to COMPLETED. While Feature 4 defines the state machine rules, this feature focuses on what happens *between* state transitions: how the provider and requester align on service details, how completion is mutually verified, and how the protocol differs for group offers.
+
+The handshake unfolds as follows:
+
+1. **Exchange created (PENDING):** The requester initiates the exchange. The provider must now submit the service details before the exchange can move forward.
+2. **Provider submits service details:** While PENDING, the provider specifies the exact meeting location or link, the scheduled date/time, and the duration. This is the first required step toward ACCEPTED.
+3. **Requester reviews and responds:** The requester is presented with the submitted details and must actively respond:
+   - *Approve* → exchange transitions to ACCEPTED.
+   - *Request Changes* → exchange remains PENDING; the provider may revise and resubmit.
+   - *Decline* → exchange transitions to CANCELLED.
+4. **Service is delivered (ACCEPTED):** The provider delivers the service. Both parties may communicate during this period.
+5. **Completion is confirmed:**
+   - *In-person:* The provider generates a unique QR code. The requester scans it during the session; this single action triggers the COMPLETED transition.
+   - *Remote/online:* Both parties must independently confirm completion. After the first confirmation, the exchange enters an intermediate sub-state awaiting the second. Only after both have confirmed does the exchange reach COMPLETED.
+6. **Exchange completed:** Blocked credits are transferred from requester to provider (for group offers, only the first participant's completion triggers a transfer; subsequent completions burn the blocked credits — see Feature 4). Both parties may now leave a reputation rating for each other.
+
+For **group offers**, the provider manages multiple simultaneous handshakes — one per participant. Each participant's handshake follows the same protocol independently. The provider has a consolidated view of all participants' progress.
 
 ### User Story
 
-> As a *community member in an exchange*, I want to *see exactly where things stand visually — whether we're still agreeing on a time, whether it's confirmed, or whether we're done — so that *there's no confusion and I always know what to do next*.
+> As a *community member in an exchange*, I want to *go through a clear, mutually agreed process — where we align on the time and place, I confirm the booking, and we both sign off on completion — so that neither party is left uncertain about what was agreed or whether the service was delivered*.
 
 ### Acceptance Criteria
 
-- The UI shall display a clear, multi-step progress bar reflecting the current state of the exchange.
-- For 1-to-1 exchanges, the visual step for proposing a date is shown but can be bypassed if default timing is used.
-- For group offers, the date proposal UI step is completely hidden.
-- Providers of group offers see a consolidated dashboard of all participants' progress.
+- While the exchange is PENDING, the provider shall be able to submit the exact location or meeting link, scheduled date/time, and duration.
+- Once the provider has submitted details, the requester shall be able to review them and choose to approve, request changes, or decline.
+- Approving shall transition the exchange to ACCEPTED; declining shall transition it to CANCELLED; requesting changes shall keep it PENDING.
+- For in-person ACCEPTED exchanges, completion shall be confirmed by the requester scanning the provider's QR code.
+- For remote ACCEPTED exchanges, completion shall require both parties to independently confirm; the exchange shall not reach COMPLETED until both have done so.
+- After reaching COMPLETED, both parties shall be able to leave a reputation rating for each other.
+- For group offers, each participant shall have their own independent handshake, and the provider shall have a consolidated view of all participants' progress.
 
 ### Functional Requirements
 
-| ID      | Requirement                                                                                                                                                                    | Priority | Notes              |
-|---------|--------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|----------|--------------------|
-| FR-E05a | The system shall display the current exchange state as a visual step-by-step progress indicator to both parties on the exchange detail page.                                   | High     | UI/UX              |
-| FR-E05b | The visual progress indicator shall dynamically adapt, showing the Date Proposal step for 1-to-1 exchanges as optional, and hiding it entirely for group exchanges.              | Medium   | UI/UX              |
-| FR-E05c | Each handshake step shall have clear action buttons visible only to the relevant party whose turn it is to act (e.g., "Accept/Decline" only visible to provider).                | High     | UI/UX              |
-| FR-E05d | The provider of a group offer shall be provided with a slot dashboard showing a list of participants and their individual handshake progress.                                    | High     | UI/UX              |
-| FR-E05e | Accepted participants of a group offer shall be able to see a counter of how many other participants have completed their individual exchange.                                   | Medium   | UI/UX              |
+| ID      | Requirement                                                                                                                                                                                       | Priority | Notes          |
+|---------|---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|----------|----------------|
+| FR-E05a | While the exchange is PENDING, the provider shall be able to submit service details: exact location or meeting link, scheduled date/time, and duration.                                           | High     |                |
+| FR-E05b | Once the provider has submitted service details, the requester shall be presented with those details (location, time, duration) and shall be able to approve (→ ACCEPTED), request changes (remains PENDING), or decline (→ CANCELLED). | High     |                |
+| FR-E05c | Only the requester shall be able to take the approve / request changes / decline action; the provider shall not be able to act on their own submission.                                           | High     |                |
+| FR-E05d | For in-person ACCEPTED exchanges, the provider shall generate a unique QR code and the requester shall be able to scan it to trigger the COMPLETED transition.                                    | High     | In-person only |
+| FR-E05e | For remote/online ACCEPTED exchanges, each party shall independently confirm completion; the exchange shall transition to COMPLETED only after both parties have confirmed.                        | High     | Remote only    |
+| FR-E05f | After the exchange reaches COMPLETED, both parties shall be able to leave a reputation rating for each other.                                                                                     | High     |                |
+| FR-E05g | For group offers, each participant's exchange shall follow the same handshake protocol independently; the provider shall have a consolidated view of all participants' handshake progress.        | High     | Group only     |
+| FR-E05h | Accepted participants of a group offer shall be able to see how many other participants have completed their individual exchange.                                                                  | Medium   | Group only     |
 
 ### Nonfunctional Requirements
 
 | Type        | Description                                                                                           | Priority |
 |-------------|-------------------------------------------------------------------------------------------------------|----------|
-| Usability   | Each handshake step shall be clearly labelled and intuitive on both mobile and desktop screens.      | High     |
-| Performance | The progress indicator must update in real-time alongside WebSocket state changes without a refresh. | High     |
+| Usability   | Each step of the handshake protocol shall make the required action and current state unambiguous to the relevant party. | High     |
+| Performance | Handshake state changes shall propagate to both parties in real-time without requiring a page refresh. | High     |
 
 ---
 
@@ -229,31 +260,35 @@ This feature focuses on the UI/UX aspect of the exchange lifecycle. The flow is 
 
 ### Description
 
-This feature provides real-time in-app messaging. A private 1-to-1 chat thread opens the moment an exchange is created (PENDING state). For group offers, a separate group chat thread also exists; participants are added to the group chat immediately when their individual exchange reaches the ACCEPTED state, allowing them to coordinate details before the service happens.
+This feature provides real-time in-app messaging that runs throughout the exchange lifecycle. Chat serves as the primary communication channel between parties during the handshake process — from the moment an exchange is created until after it is completed or cancelled.
+
+**Private 1-to-1 chat** opens as soon as the exchange enters PENDING state. An automatic opening message is sent on the requester's behalf to initiate the conversation. This thread is used for the entirety of the handshake: coordinating details, asking questions, and sharing logistics after the service details are confirmed.
+
+**Group chat** is separate and operates on different rules. For group offers, a single group chat thread exists at the offer level. A participant is added to this group thread only when their individual exchange reaches ACCEPTED state — not at PENDING. This means only confirmed participants can access the group chat, which is intended for multi-party coordination (e.g., aligning on a shared meeting point). Each participant also retains their own private 1-to-1 thread with the provider, which opens at PENDING and is never shared with other participants.
 
 ### User Story
 
-> As a *community member in an exchange*, I want to *start talking to the other person right away after I send a request* so that *we can sort out details — and in a group activity, join a shared conversation with everyone once my request is accepted*.
+> As a *community member in an exchange*, I want to *start talking to the other person as soon as I send my request* so that *we can sort out details while going through the handshake — and in a group activity, join a shared conversation with the rest of the group once my participation is confirmed*.
 
 ### Acceptance Criteria
 
-- Given an exchange is created (PENDING), a private chat thread shall open immediately.
-- Given a group offer participant's exchange reaches ACCEPTED, that participant shall be added to the group chat.
-- Both chat types shall deliver messages in real-time.
-- Private chat and group chat shall be displayed as separate labelled sections in the exchange detail view.
+- Given an exchange is created (PENDING), a private 1-to-1 chat thread between the requester and provider shall open immediately and an automatic opening message shall be sent on the requester's behalf.
+- The private chat thread shall remain accessible to both parties throughout and after the exchange lifecycle.
+- For group offers, a group chat thread shall exist at the offer level; a participant shall be added to it only when their individual exchange reaches ACCEPTED state.
+- Each participant in a group offer shall retain their own private thread with the provider; participants shall not be able to access each other's private threads.
+- All chat messages shall be delivered in real-time.
+- Chat history shall be preserved after the exchange is COMPLETED or CANCELLED.
 
 ### Functional Requirements
 
-| ID      | Requirement                                                                                                                                                       | Priority | Notes        |
-|---------|-------------------------------------------------------------------------------------------------------------------------------------------------------------------|----------|--------------|
-| FR-E06a | Upon exchange creation (PENDING state), the system shall immediately open a private 1-to-1 chat thread between the requester and the provider.                   | High     | Private Chat |
-| FR-E06b | The private chat thread shall be accessible from the exchange detail view throughout and after the exchange lifecycle.                                             | High     | Private Chat |
-| FR-E06c | The system shall deliver all chat messages in real-time via WebSocket.                                                                                            | High     | Both         |
-| FR-E06d | For group offers, a group chat thread shall exist; a participant shall be added to it immediately after their individual exchange reaches the ACCEPTED state.     | High     | Group Chat   |
-| FR-E06e | Each participant in a group offer shall retain their own private 1-to-1 chat thread with the provider, separate from the group chat.                             | High     | Private Chat |
-| FR-E06f | Private chat and group chat shall be displayed as separate, clearly labelled sections within the exchange detail view for group offers.                           | High     | Group Chat   |
-| FR-E06g | Participants shall not be able to access another participant's private chat thread with the provider.                                                             | High     | Security     |
-| FR-E06h | Chat history shall be preserved after the exchange is COMPLETED or CANCELLED and shall remain accessible to both parties.                                         | High     | Both         |
+| ID      | Requirement                                                                                                                                                           | Priority | Notes        |
+|---------|-----------------------------------------------------------------------------------------------------------------------------------------------------------------------|----------|--------------|
+| FR-E06a | Upon exchange creation (PENDING state), the system shall open a private 1-to-1 chat thread between the requester and provider and auto-send the message: "Hi! I'm interested in your service: [Offer Title]" on behalf of the requester. | High     | Private Chat |
+| FR-E06b | The private chat thread shall remain accessible to both parties throughout and after the exchange lifecycle (COMPLETED or CANCELLED).                                  | High     | Private Chat |
+| FR-E06c | The system shall deliver all chat messages in real-time via WebSocket.                                                                                                | High     | Both         |
+| FR-E06d | For group offers, a group chat thread shall exist at the offer level; a participant shall be added to the group chat immediately after their individual exchange reaches ACCEPTED state. Participants whose exchange is still PENDING shall not have access to the group chat. | High     | Group Chat   |
+| FR-E06e | Each participant in a group offer shall retain their own private 1-to-1 chat thread with the provider; these threads are independent of each other and inaccessible to other participants.    | High     | Security     |
+| FR-E06f | Chat history shall be preserved after the exchange is COMPLETED or CANCELLED and shall remain accessible to both parties.                                              | High     | Both         |
 
 ### Nonfunctional Requirements
 
@@ -351,3 +386,62 @@ This feature allows all users, including anonymous visitors, to browse and searc
 | Performance | Search queries shall return results within 1 second for up to 10,000 events.                  | High     |
 | Security    | Anonymous users can view events but cannot join or interact without logging in.               | High     |
 | Usability   | The event feed shall be responsive and accessible on desktop and mobile devices.              | Medium   |
+
+---
+
+## Feature 9 – View Offer / Request Details
+
+### Description
+
+This feature covers the full detail page of a specific offer or request. The page serves two distinct audiences with different views:
+
+**Visitor view (non-owner authenticated or anonymous):** Displays the listing's title, description, duration, schedule, location type, capacity, and tags, along with a profile card for the posting user (name, karma, member since). Authenticated non-owners can initiate an exchange directly from this page:
+- On an **offer** detail page: **"Interest Offer & Request"** button — creates an exchange in PENDING state (Feature 4) and opens the private chat (Feature 6).
+- On a **request** detail page: **"Interest Offer & Request"** button — creates an exchange in PENDING state where the responder becomes the provider.
+
+The action button is hidden when the listing is full, cancelled, or the viewer has already initiated an exchange on it.
+
+**Owner view:** When the listing owner visits their own offer or request detail page, instead of the action button they see an **Interests panel** — a list of all users who have expressed interest or responded, showing each user's clickable profile summary (name, karma, member since) and the current **exchange status** (PENDING / ACCEPTED / COMPLETED / CANCELLED) for that user. This gives the owner a full at-a-glance picture of all active and past engagements on their listing.
+
+The detail page also hosts a **Public Discussion** tab — a comment section visible to all visitors and separate from private per-exchange chats.
+
+### User Story
+
+> As a *community member*, I want to *see the full details of an offer or request and — if I'm the owner — quickly check who's interested and where each exchange stands, or — if I'm a visitor — read about the listing and express my interest in one click* so that *I always have the information I need to act*.
+
+### Acceptance Criteria
+
+- Given any user navigates to an offer or request detail page, the full listing details shall be displayed (title, description, duration, schedule, location type, capacity, tags, and the posting user's profile card).
+- Given an authenticated non-owner views an offer, an "Express Interest" button shall be available provided the offer has available slots and is not cancelled.
+- Given an authenticated non-owner views a request, a "Respond to Request" button shall be available provided no exchange has been initiated on it yet.
+- Given an anonymous user views the detail page, the action button shall not be shown; attempting to interact shall redirect to login.
+- Given the listing owner views their own offer or request, the action button shall not be shown; instead an Interests panel shall display all interested/responding users with their exchange statuses.
+- Each user entry in the Interests panel shall be a clickable profile summary showing the user's name, karma score, and member-since date.
+- The Interests panel shall show the current exchange status (PENDING / ACCEPTED / COMPLETED / CANCELLED) alongside each user.
+- Given an offer is full or cancelled, the action button shall be hidden for visitors.
+- The detail page shall include a Public Discussion tab where authenticated users can post comments visible to all visitors.
+
+### Functional Requirements
+
+| ID      | Requirement                                                                                                                                                                              | Priority | Notes         |
+|---------|------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|----------|---------------|
+| FR-E09a | The system shall display the full details of an offer or request: title, description, duration, schedule (one-time or recurrent with days/times), location type, maximum participants, tags, and creation date. | High     |               |
+| FR-E09b | The detail page shall display a profile card for the posting user showing their display name, karma score, and member-since date.                                                        | High     |               |
+| FR-E09c | For offer detail pages, an "Express Interest" button shall be shown to authenticated non-owners provided the offer has available slots and is not cancelled.                              | High     | Offer only    |
+| FR-E09d | For request detail pages, a "Respond to Request" button shall be shown to authenticated non-owners provided no exchange has yet been initiated on the request.                           | High     | Request only  |
+| FR-E09e | Clicking "Express Interest" or "Respond to Request" shall create the exchange in PENDING state per Feature 4 and open the private chat per Feature 6.                                   | High     |               |
+| FR-E09f | The action button shall be hidden for anonymous users; attempting to interact shall redirect to the login page.                                                                          | High     |               |
+| FR-E09g | The action button shall be hidden when the offer has no available slots (all slots in ACCEPTED or COMPLETED state) or when the listing is in CANCELLED state.                            | High     |               |
+| FR-E09h | When the listing owner views their own offer or request, the system shall display an Interests panel listing all users who have expressed interest or responded, in place of the action button. | High     | Owner view    |
+| FR-E09i | Each entry in the Interests panel shall show the user's display name, karma score, and member-since date as a clickable profile summary, and the current exchange status (PENDING / ACCEPTED / COMPLETED / CANCELLED) for that user. | High     | Owner view    |
+| FR-E09j | Clicking a user entry in the Interests panel shall navigate to that user's public profile page.                                                                                         | Medium   | Owner view    |
+| FR-E09k | The detail page shall include a Public Discussion tab hosting a comment section visible to all visitors; only authenticated users shall be able to post comments.                        | Medium   |               |
+
+### Nonfunctional Requirements
+
+| Type        | Description                                                                                        | Priority |
+|-------------|-----------------------------------------------------------------------------------------------------|----------|
+| Performance | The offer or request detail page shall load within 2 seconds under normal load.                   | High     |
+| Security    | Only authenticated users shall be able to initiate an exchange or post a public comment.          | High     |
+| Security    | The Interests panel shall be visible only to the listing owner; other users shall not see it.     | High     |
+| Usability   | The detail page shall be responsive and accessible on desktop and mobile devices.                 | Medium   |
