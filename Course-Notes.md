@@ -1,0 +1,101 @@
+# 16.02.2026 - Software Project Guidelines & Course Notes
+
+## 1. Core Feature Requirements
+Connectivity & Social Integration
+• Offline Access: Users must be able to view details of an existing/current event even without an active internet connection.
+• Social & Accessibility:
+Following System: A "Follow/Add Friend" feature must be implemented.
+Privacy: Users must have the option to set their profiles/activities to Public or Private.
+SSO: Google SSO is not a strict requirement. Focus on Email Verification instead.
+Event & Offer Management
+
+Capacity & Urgency: The ranking algorithm should prioritize "filling the gap." For example, if an event is at 3/4 capacity, it should be boosted as "urgent" because only one more person is needed.
+Lifecycle of Events: For short-term or "flash" events, the logic is "whoever wants to go, goes."
+Curation: Moderators should have the ability to showcase/curate events to improve visibility.
+Quotas: Organizers should have an optional feature to set a participant quota for events.
+Reporting: A mechanism to report/complain about an event must be included.
+
+
+## 2. Business Logic & Algorithms
+Group Logic
+
+Voting/Posting: When an offer is posted as a group, the receiver is defined as the entire group (all members).
+Notification Triggers
+
+Proximity: Push notifications based on proximity to a "hot event" are a desired feature ("olsa güzel olur").
+Ranking & Discovery
+
+Search & Ranking: This is a high-priority area. The system needs strong ranking capabilities.
+Recency vs. Frequency: The algorithm should consider how often an event occurs and when it last happened to avoid stale content.
+Technical Focus: Use similarity scores and distinct attributes to power the recommendation engine.
+
+
+## 3. Technical & Administrative Requirements
+Verification & Handshake
+
+Task Completion: To prove a user was actually at an event, the system should use a combination of QR Codes and GPS/Location verification.
+Admin & Management
+
+Interface: Administrative management of users and offers will not be handled within the mobile app. A dedicated external method (likely a web dashboard) is expected.
+Data & Tech Stack Priorities
+
+Database/Logic: Use Graph structures for tracking user transactions to better map relationships and interactions.
+Engine: The core value of the app lies in the Recommendation and Search systems. These must be robust and sophisticated.
+
+
+# 23.02.2026 - Software Project Guidelines & Course Notes
+## 1. Software Requirements Specification (SRS) & Documentation
+The Core Purpose: The ultimate goal of an SRS document is to eliminate the excuses "we didn't know" or "we forgot."
+
+Key Pillars: Consistency, specificity, and organization are crucial for success.
+
+Shared Language: Establish a clear terminology dictionary so the whole team speaks the same language.
+
+Keep it Lean: Skip writing detailed scenarios for standard features (like a basic login) unless they have unique or custom mechanics.
+
+## 2. Mockups & User Journeys
+A Thinking Tool: Mockups are not just pictures; they are a thinking tool. Ask yourself, "If I were using this, what would I do next?"
+
+Real Data over Filler: Base your mockups on real scenarios. Avoid using "lorem ipsum" or keyboard smashes ("asd").
+
+Early Detection: Initial mockups show how the system will evolve and help catch missing features early. Skipping mockups leads to wasted coding time later.
+
+Purposeful Journeys: Define exactly what happens when a new offer is made, a request is submitted, or an event is created. Every action must have a clear purpose.
+
+Anticipate Everything: Map out all anomalies. You must design for both the Happy Path (everything works) and the Unhappy Path (e.g., an offer is sent but fails to deliver).
+
+## 3. Milestone Planning & Customer Demos
+Milestone Separation: Define separate milestones for internal organizational goals and customer-facing deliverables.
+
+The First Customer Milestone: This is your first major checkpoint. The primary goal is to make the customer feel heard and confident that the team understands the project.
+
+Lay the Foundation: The first milestone must show realistic, connected functionality: basic login/register, backend services running, and frontend/mobile communicating with the backend successfully.
+
+Zero Tolerance for Crashes: Especially on mobile, the demo must not crash. No fatal errors.
+
+Demo Strategy: Write a specific script for the demo. Decide exactly who will present and how. Every demo scenario must have a purpose (e.g., "I am showing you this specific workflow because I need your feedback on X").
+
+## 4. Feature Development: Algorithms & Recommendations
+Parallel Development: Never leave core requirements, like the recommendation engine, to the very end. Develop features in parallel.
+
+User Visibility: Research and implement algorithms to balance user visibility. Use probability and statistics to highlight new users while still rewarding power users (frequent service providers).
+
+Recommendation Pipeline: Approach this logically: Identify required data -> Research -> Estimate the effort -> Implement.
+
+Recommendation Milestone: Set a specific internal milestone for the recommendation engine. It must be completed before the Minimum Viable Product (MVP) launch.
+
+## 5. Testing & Quality Assurance
+Test Definitions: Understand the distinction between Unit Tests (testing specific code-level features) and Acceptance Tests (testing if business requirements are met).
+
+Acceptance Formats: Ensure testing protocols align with your acceptance criteria.
+
+Testing Algorithms: Specifically research and define how the recommendation algorithm will be tested for accuracy and fairness.
+
+## 6. Code Management & Repository Structure
+Fearless Peer Reviews: Review each other's code without fear. Be ruthless but respectful. Do not hesitate to reject a Pull Request if it doesn't meet standards—there is no room for hard feelings.
+
+Protect the Core: The main branch must be protected at all times.
+
+Repository Organization: Create separate repositories for Mobile and Backend/Frontend. Link these within a master/main repository.
+
+The Main Repo README: The main repository must include a comprehensive explanation: "Who are we?", an introduction to the repo structure, instructions on how to download/install, and all vital project details.
