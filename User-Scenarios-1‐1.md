@@ -29,3 +29,5 @@ Privacy: No one sees an exact house number until a handshake is ACCEPTED.
 Chat: Private 1-to-1 chats stay open forever for history. For group offers, a 'Group Chat' only unlocks for you after the owner accepts you into the group.
 
 Accountability: If Can cancels his event 30 minutes before it starts, the system flags him and prevents him from hosting another event for a month to keep the community reliable.
+
+User Storyboards: https://www.figma.com/design/Ux4UFfPnZakuP1ECswZYZR/Untitled?node-id=1-2&t=TJTIlSiAJfS6zMca-0
