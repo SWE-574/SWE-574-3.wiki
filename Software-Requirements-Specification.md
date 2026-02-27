@@ -510,6 +510,7 @@ For **group offers**, the provider manages multiple simultaneous handshakes — 
 | FR-E27f | After the exchange reaches COMPLETED, both parties shall be able to leave a reputation rating for each other.                                                                                     | High     |                |
 | FR-E27g | For group offers, each participant's exchange shall follow the same handshake protocol independently; the provider shall have a consolidated view of all participants' handshake progress.        | High     | Group only     |
 | FR-E27h | Accepted participants of a group offer shall be able to see how many other participants have completed their individual exchange.                                                                  | Medium   | Group only     |
+| FR-E27i | The system shall allow the Provider to manually trigger the COMPLETED state for a 1-to-1 exchange if the QR scan fails; this action shall trigger a 'Confirm Completion' prompt for the Requester to finalize the credit transfer.
 
 ### Nonfunctional Requirements
 
@@ -753,6 +754,7 @@ The detail page also hosts a **Public Discussion** tab — a comment section vis
 * **FR-EVT-CANC-50 (Standard Cancellation):** The system shall allow an Organizer to cancel an Event without penalty if there is at least one registered participant AND the cancellation occurs strictly more than 24 hours before the scheduled start time.
 * **FR-EVT-CANC-51 (Late Cancellation Penalty):** The system shall allow an Organizer to cancel an Event within 24 hours of the scheduled start time (when participants are registered); however, the system shall automatically trigger a penalty.
 * **FR-EVT-CANC-52 (Penalty Enforcement):** Upon a late cancellation penalty being triggered, the system shall automatically revoke the Organizer's privileges to create new Events for a period of exactly one month (30 days). Standard Services (Offers/Needs) shall remain unaffected by this ban.
+FR-E-SPAM-01: "The system shall reject the creation of a listing if the authenticated user already has an active post with the same title, requiring the user to either edit the existing post or use a unique title."
 
 
 —---------------------------------
