@@ -44,4 +44,4 @@ The Need: Caner goes to the feed and posts a "Need" titled "Seeking the full lyr
 
 The Redundancy Check: Caner gets worried no one will see it, so he tries to post the exact same request again 10 minutes later. The Hive stops him: "Wait, Caner! Your song is already playing in the feed. Instead of posting twice, why not add a photo of your grandmother to your first post to make it more personal?" Caner realizes the system is protecting the community from noise and goes back to wait for a response.
 
-User Storyboards: https://www.figma.com/design/Ux4UFfPnZakuP1ECswZYZR/Untitled?node-id=1-2&t=TJTIlSiAJfS6zMca-0
+User Storyboards: https://www.figma.com/design/Ux4UFfPnZakuP1ECswZYZR/Untitled?node-id=0-1&t=TJTIlSiAJfS6zMca-1
