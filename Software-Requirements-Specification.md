@@ -79,7 +79,7 @@ Admin
 
 ## 2.3 Functional Requirements
 
-FR-PRO-01 — View Own Profile
+FR-PRO-07 — View Own Profile
 System shall display:
 Username
 Avatar
@@ -87,7 +87,7 @@ Join date
 Bio (if available)
 Forum statistics (optional)
 
-FR-PRO-02 — Edit Profile
+FR-PRO-08 — Edit Profile
 Users shall edit:
 Display name
 Bio
@@ -98,11 +98,11 @@ Validate inputs
 Persist updates
 Show confirmation message
 
-FR-PRO-03 — Public Profile View
+FR-PRO-09 — Public Profile View
 Other users may view public profile fields only.
 Sensitive fields (email, roles) shall not be shown.
 
-FR-PRO-04 — Account Status Display
+FR-PRO-10 — Account Status Display
 Profile shall indicate:
 Account status (active/suspended)
 Role badge (if applicable)
@@ -131,14 +131,14 @@ Non-admin → 403 Unauthorized.
 
 ## 3.3 Functional Requirements
 
-FR-ADM-01 — Dashboard
+FR-ADM-11 — Dashboard
 Admin dashboard shall display:
 Total users
 Active users
 Forum posts count
 Flagged reports count
 
-FR-ADM-02 — User Management
+FR-ADM-12 — User Management
 Admin shall:
 Search users
 View full user profile
@@ -146,20 +146,20 @@ Change account status (active/suspended)
 Assign roles (if enabled)
 Destructive actions require confirmation
 
-FR-ADM-03 — Content Moderation
+FR-ADM-13 — Content Moderation
 Admin shall:
 View posts and comments
 Filter by status (active/flagged/removed)
 Remove or restore content
 Lock posts (optional)
 
-FR-ADM-04 — Reports Management
+FR-ADM-14 — Reports Management
 System shall:
 Maintain reports queue
 Allow admin to dismiss or take action
 Log moderation decision
 
-FR-ADM-05 — Audit Log
+FR-ADM-15 — Audit Log
 System shall record:
 Admin ID
 Action type
@@ -184,13 +184,13 @@ Admin (Moderation)
 
 ## 4.3 Functional Requirements
 
-FR-FOR-01 — Browse Posts
+FR-FOR-16 — Browse Posts
 System shall allow:
 Viewing posts list
 Filtering by category
 Sorting (newest, most active)
 
-FR-FOR-02 — View Post
+FR-FOR-17 — View Post
 System shall display:
 Title
 Body
@@ -199,29 +199,29 @@ Timestamp
 Comments
 Reaction count (optional)
 
-FR-FOR-03 — Create Post
+FR-FOR-18 — Create Post
 Authenticated users shall:
 Create posts with title and body
 Select category (if required)
 Submit validated content
 
-FR-FOR-04 — Comment
+FR-FOR-19 — Comment
 Authenticated users shall:
 Add comments to posts
 Edit/delete own comments (policy-based)
 
-FR-FOR-05 — Edit/Delete Own Content
+FR-FOR-20 — Edit/Delete Own Content
 Users may:
 Edit own posts/comments
 Soft delete content (if enabled)
 
-FR-FOR-06 — Report Content
+FR-FOR-21 — Report Content
 Users may:
 Report posts/comments
 Select reason
 Submit optional explanation
 
-FR-FOR-07 — Moderation Actions
+FR-FOR-22 — Moderation Actions
 Admins may:
 Remove posts/comments
 Lock threads
@@ -289,16 +289,16 @@ This feature allows registered users to share a skill or service they can provid
 
 | ID      | Requirement                                                                                                                                                   | Priority | Notes |
 |---------|---------------------------------------------------------------------------------------------------------------------------------------------------------------|----------|-------|
-| FR-E01a | A registered user shall be able to create an offer specifying title, description, category, duration in hours, and location type (in-person/remote).          | High     |       |
-| FR-E01b | A registered user shall be able to upload one or more images to accompany their offer listing.                                                                | Medium   |       |
-| FR-E01c | A registered user shall be able to create a group offer by setting a participant quota (person_count > 1).                                                    | High     |       |
-| FR-E01d | For group offers, each participant shall have their own individual exchange record.                                                                            | High     |       |
-| FR-E01e | For 1-to-1 offers, only one exchange can be in ACCEPTED state at a time.                                                                                      | High     |       |
-| FR-E01f | For group offers, exchanges up to person_count can be in ACCEPTED state simultaneously.                                                                       | High     |       |
-| FR-E01g | Once all slots are filled (ACCEPTED or COMPLETED), the offer shall be hidden from public discovery.                                                           | High     |       |
-| FR-E01h | A registered user shall be able to cancel their own offer listing; cancellation shall only be permitted if there are no PENDING or ACCEPTED exchanges on it.  | High     |       |
-| FR-E01i | The system shall require confirmation before cancelling an offer listing.                                                                                     | Medium   |       |
-| FR-E01j | The system shall prevent editing of an offer listing if any associated exchange is in ACCEPTED or COMPLETED state.                                            | High     |       |
+| FR-E23 | A registered user shall be able to create an offer specifying title, description, category, duration in hours, and location type (in-person/remote).          | High     |       |
+| FR-E23b | A registered user shall be able to upload one or more images to accompany their offer listing.                                                                | Medium   |       |
+| FR-E23c | A registered user shall be able to create a group offer by setting a participant quota (person_count > 1).                                                    | High     |       |
+| FR-E23d | For group offers, each participant shall have their own individual exchange record.                                                                            | High     |       |
+| FR-E23e | For 1-to-1 offers, only one exchange can be in ACCEPTED state at a time.                                                                                      | High     |       |
+| FR-E23f | For group offers, exchanges up to person_count can be in ACCEPTED state simultaneously.                                                                       | High     |       |
+| FR-E23g | Once all slots are filled (ACCEPTED or COMPLETED), the offer shall be hidden from public discovery.                                                           | High     |       |
+| FR-E23h | A registered user shall be able to cancel their own offer listing; cancellation shall only be permitted if there are no PENDING or ACCEPTED exchanges on it.  | High     |       |
+| FR-E23i | The system shall require confirmation before cancelling an offer listing.                                                                                     | Medium   |       |
+| FR-E23j | The system shall prevent editing of an offer listing if any associated exchange is in ACCEPTED or COMPLETED state.                                            | High     |       |
 
 ### Nonfunctional Requirements
 
@@ -335,17 +335,17 @@ This feature allows community members to post something they are looking for hel
 
 | ID      | Requirement                                                                                                                                                    | Priority | Notes |
 |---------|----------------------------------------------------------------------------------------------------------------------------------------------------------------|----------|-------|
-| FR-E02a | A registered user shall be able to create a request specifying title, description, category, expected duration in hours, and location type (in-person/remote). | High     |       |
-| FR-E02b | A registered user shall be able to upload one or more images to accompany their request listing.                                                              | Medium   |       |
-| FR-E02c | The system shall verify that the requester has sufficient available time credits (≥ request duration) before allowing request creation.                        | High     |       |
-| FR-E02d | The system shall block time credits equal to the request duration from the requester's balance upon request creation.                                          | High     |       |
-| FR-E02e | Requests shall be displayed in the public feed and discoverable by other users.                                                                                | High     |       |
-| FR-E02f | A registered user shall be able to respond to a request, initiating an exchange where the responder becomes the provider.                                      | High     |       |
-| FR-E02g | Upon a provider responding to a request, the exchange shall be created in PENDING state and the handshake process (Features 4 and 5) shall begin.             | High     |       |
-| FR-E02h | A registered user shall be able to cancel their own request; cancellation shall only be permitted if no exchange has been initiated on it yet.                | High     |       |
-| FR-E02i | Upon request cancellation, blocked credits shall be returned immediately to the requester's available balance.                                                 | High     |       |
-| FR-E02j | The system shall validate that required fields (title, description, duration) are not empty before submission.                                                 | High     |       |
-| FR-E02k | The system shall prevent editing of a request once the corresponding exchange transitions to the ACCEPTED state.                                               | High     |       |
+| FR-E24a | A registered user shall be able to create a request specifying title, description, category, expected duration in hours, and location type (in-person/remote). | High     |       |
+| FR-E24b | A registered user shall be able to upload one or more images to accompany their request listing.                                                              | Medium   |       |
+| FR-E24c | The system shall verify that the requester has sufficient available time credits (≥ request duration) before allowing request creation.                        | High     |       |
+| FR-E24d | The system shall block time credits equal to the request duration from the requester's balance upon request creation.                                          | High     |       |
+| FR-E24e | Requests shall be displayed in the public feed and discoverable by other users.                                                                                | High     |       |
+| FR-E24f | A registered user shall be able to respond to a request, initiating an exchange where the responder becomes the provider.                                      | High     |       |
+| FR-E24g | Upon a provider responding to a request, the exchange shall be created in PENDING state and the handshake process (Features 4 and 5) shall begin.             | High     |       |
+| FR-E24h | A registered user shall be able to cancel their own request; cancellation shall only be permitted if no exchange has been initiated on it yet.                | High     |       |
+| FR-E24i | Upon request cancellation, blocked credits shall be returned immediately to the requester's available balance.                                                 | High     |       |
+| FR-E24j | The system shall validate that required fields (title, description, duration) are not empty before submission.                                                 | High     |       |
+| FR-E24k | The system shall prevent editing of a request once the corresponding exchange transitions to the ACCEPTED state.                                               | High     |       |
 
 ### Nonfunctional Requirements
 
@@ -380,17 +380,17 @@ This feature defines the time credit system that underpins all exchanges. Every 
 
 | ID      | Requirement                                                                                                                                                             | Priority | Notes |
 |---------|-------------------------------------------------------------------------------------------------------------------------------------------------------------------------|----------|-------|
-| FR-E03a | The system shall create a TimeBank with an initial balance of 3 credits for every new user upon registration.                                                          | High     |       |
-| FR-E03b | The system shall verify that a user has sufficient available time credits (≥ offer/request duration) before allowing exchange initiation or request creation.           | High     |       |
-| FR-E03c | The system shall block time credits equal to the offer duration from the requester's balance when an exchange is initiated (PENDING state).                             | High     |       |
-| FR-E03d | The system shall block time credits equal to the request duration from the requester's balance when a request is created.                                               | High     |       |
-| FR-E03e | The system shall display available credits and blocked credits as separate values in the user's TimeBank view.                                                          | High     |       |
-| FR-E03f | Upon confirmed exchange completion, the system shall transfer blocked credits from the requester to the provider.                                                       | High     |       |
-| FR-E03g | For group offers, the provider shall receive credits only once (on the first participant's completion); subsequent participant completions shall burn the requester's blocked credits without transferring to the provider. | High     |       |
-| FR-E03h | Upon exchange cancellation at any stage before completion, blocked credits shall be returned to the requester's available balance.                                      | High     |       |
-| FR-E03i | Upon request cancellation before a provider responds, blocked credits shall be returned to the requester's available balance.                                           | High     |       |
-| FR-E03j | The system shall record every credit movement (block, transfer, return) as a TimeBankTransaction with a timestamp, type, and associated exchange or request reference. | High     |       |
-| FR-E03k | A user shall be able to view their full TimeBankTransaction history.                                                                                                    | High     |       |
+| FR-E25a | The system shall create a TimeBank with an initial balance of 3 credits for every new user upon registration.                                                          | High     |       |
+| FR-E25b | The system shall verify that a user has sufficient available time credits (≥ offer/request duration) before allowing exchange initiation or request creation.           | High     |       |
+| FR-E25c | The system shall block time credits equal to the offer duration from the requester's balance when an exchange is initiated (PENDING state).                             | High     |       |
+| FR-E25d | The system shall block time credits equal to the request duration from the requester's balance when a request is created.                                               | High     |       |
+| FR-E25e | The system shall display available credits and blocked credits as separate values in the user's TimeBank view.                                                          | High     |       |
+| FR-E25f | Upon confirmed exchange completion, the system shall transfer blocked credits from the requester to the provider.                                                       | High     |       |
+| FR-E25g | For group offers, the provider shall receive credits only once (on the first participant's completion); subsequent participant completions shall burn the requester's blocked credits without transferring to the provider. | High     |       |
+| FR-E25h | Upon exchange cancellation at any stage before completion, blocked credits shall be returned to the requester's available balance.                                      | High     |       |
+| FR-E25i | Upon request cancellation before a provider responds, blocked credits shall be returned to the requester's available balance.                                           | High     |       |
+| FR-E25j | The system shall record every credit movement (block, transfer, return) as a TimeBankTransaction with a timestamp, type, and associated exchange or request reference. | High     |       |
+| FR-E25k | A user shall be able to view their full TimeBankTransaction history.                                                                                                    | High     |       |
 
 ### Nonfunctional Requirements
 
@@ -437,19 +437,19 @@ For **group offers**, credit transfer on completion follows a special rule: only
 
 | ID      | Requirement                                                                                                                                                                                       | Priority | Notes             |
 |---------|---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|----------|-------------------|
-| FR-E04a | When a requester initiates an exchange on an offer, the system shall create the exchange in PENDING state and immediately block the requester's credits equal to the offer duration.              | High     | Offer-initiated   |
-| FR-E04b | When a provider responds to a request, the system shall create the exchange in PENDING state without blocking additional credits; the requester's credits were already blocked at request creation. | High     | Request-initiated |
-| FR-E04c | While the exchange is PENDING, the provider shall be able to submit service details: exact location or meeting link, scheduled date/time, and duration.                                           | High     |                   |
-| FR-E04d | The requester shall be able to approve the submitted details (→ ACCEPTED), request changes (remains PENDING), or decline (→ CANCELLED).                                                          | High     |                   |
-| FR-E04e | Upon requester approval, the exchange shall transition to ACCEPTED and both parties shall be notified.                                                                                            | High     |                   |
-| FR-E04f | Upon requester decline, the exchange shall transition to CANCELLED and blocked credits shall be returned to the requester.                                                                        | High     |                   |
-| FR-E04g | For in-person ACCEPTED exchanges, the provider shall generate a unique QR code; the requester scanning it shall trigger the COMPLETED transition. QR codes shall expire after use or cancellation. | High     | In-person only    |
-| FR-E04h | For remote/online ACCEPTED exchanges, the exchange shall transition to COMPLETED only after both the requester and the provider have independently confirmed completion.                           | High     | Remote only       |
-| FR-E04i | Upon COMPLETED for a 1-to-1 offer or a request-initiated exchange, the system shall transfer blocked credits from the requester to the provider.                                                  | High     | 1-to-1 / Request  |
-| FR-E04j | Upon COMPLETED for a group offer, credit transfer shall follow a first-completion rule: the first participant's completion transfers blocked credits to the provider; each subsequent participant's completion burns (destroys) that requester's blocked credits without transferring them to the provider. | High     | Group only        |
-| FR-E04k | Either party shall be able to unilaterally cancel while the exchange is in PENDING state; blocked credits shall be returned to the requester immediately.                                         | High     |                   |
-| FR-E04l | While the exchange is in ACCEPTED state, cancellation shall require mutual consent; upon both parties agreeing, the exchange transitions to CANCELLED and blocked credits are returned.           | High     |                   |
-| FR-E04m | The system shall provide real-time state-change notifications to both parties via WebSocket.                                                                                                      | High     |                   |
+| FR-E26a | When a requester initiates an exchange on an offer, the system shall create the exchange in PENDING state and immediately block the requester's credits equal to the offer duration.              | High     | Offer-initiated   |
+| FR-E26b | When a provider responds to a request, the system shall create the exchange in PENDING state without blocking additional credits; the requester's credits were already blocked at request creation. | High     | Request-initiated |
+| FR-E26c | While the exchange is PENDING, the provider shall be able to submit service details: exact location or meeting link, scheduled date/time, and duration.                                           | High     |                   |
+| FR-E26d | The requester shall be able to approve the submitted details (→ ACCEPTED), request changes (remains PENDING), or decline (→ CANCELLED).                                                          | High     |                   |
+| FR-E26e | Upon requester approval, the exchange shall transition to ACCEPTED and both parties shall be notified.                                                                                            | High     |                   |
+| FR-E26f | Upon requester decline, the exchange shall transition to CANCELLED and blocked credits shall be returned to the requester.                                                                        | High     |                   |
+| FR-E26g | For in-person ACCEPTED exchanges, the provider shall generate a unique QR code; the requester scanning it shall trigger the COMPLETED transition. QR codes shall expire after use or cancellation. | High     | In-person only    |
+| FR-E26h | For remote/online ACCEPTED exchanges, the exchange shall transition to COMPLETED only after both the requester and the provider have independently confirmed completion.                           | High     | Remote only       |
+| FR-E26i | Upon COMPLETED for a 1-to-1 offer or a request-initiated exchange, the system shall transfer blocked credits from the requester to the provider.                                                  | High     | 1-to-1 / Request  |
+| FR-E26j | Upon COMPLETED for a group offer, credit transfer shall follow a first-completion rule: the first participant's completion transfers blocked credits to the provider; each subsequent participant's completion burns (destroys) that requester's blocked credits without transferring them to the provider. | High     | Group only        |
+| FR-E26k | Either party shall be able to unilaterally cancel while the exchange is in PENDING state; blocked credits shall be returned to the requester immediately.                                         | High     |                   |
+| FR-E26l | While the exchange is in ACCEPTED state, cancellation shall require mutual consent; upon both parties agreeing, the exchange transitions to CANCELLED and blocked credits are returned.           | High     |                   |
+| FR-E26m | The system shall provide real-time state-change notifications to both parties via WebSocket.                                                                                                      | High     |                   |
 
 ### Nonfunctional Requirements
 
@@ -502,14 +502,14 @@ For **group offers**, the provider manages multiple simultaneous handshakes — 
 
 | ID      | Requirement                                                                                                                                                                                       | Priority | Notes          |
 |---------|---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|----------|----------------|
-| FR-E05a | While the exchange is PENDING, the provider shall be able to submit service details: exact location or meeting link, scheduled date/time, and duration.                                           | High     |                |
-| FR-E05b | Once the provider has submitted service details, the requester shall be presented with those details (location, time, duration) and shall be able to approve (→ ACCEPTED), request changes (remains PENDING), or decline (→ CANCELLED). | High     |                |
-| FR-E05c | Only the requester shall be able to take the approve / request changes / decline action; the provider shall not be able to act on their own submission.                                           | High     |                |
-| FR-E05d | For in-person ACCEPTED exchanges, the provider shall generate a unique QR code and the requester shall be able to scan it to trigger the COMPLETED transition.                                    | High     | In-person only |
-| FR-E05e | For remote/online ACCEPTED exchanges, each party shall independently confirm completion; the exchange shall transition to COMPLETED only after both parties have confirmed.                        | High     | Remote only    |
-| FR-E05f | After the exchange reaches COMPLETED, both parties shall be able to leave a reputation rating for each other.                                                                                     | High     |                |
-| FR-E05g | For group offers, each participant's exchange shall follow the same handshake protocol independently; the provider shall have a consolidated view of all participants' handshake progress.        | High     | Group only     |
-| FR-E05h | Accepted participants of a group offer shall be able to see how many other participants have completed their individual exchange.                                                                  | Medium   | Group only     |
+| FR-E27a | While the exchange is PENDING, the provider shall be able to submit service details: exact location or meeting link, scheduled date/time, and duration.                                           | High     |                |
+| FR-E27b | Once the provider has submitted service details, the requester shall be presented with those details (location, time, duration) and shall be able to approve (→ ACCEPTED), request changes (remains PENDING), or decline (→ CANCELLED). | High     |                |
+| FR-E27c | Only the requester shall be able to take the approve / request changes / decline action; the provider shall not be able to act on their own submission.                                           | High     |                |
+| FR-E27d | For in-person ACCEPTED exchanges, the provider shall generate a unique QR code and the requester shall be able to scan it to trigger the COMPLETED transition.                                    | High     | In-person only |
+| FR-E27e | For remote/online ACCEPTED exchanges, each party shall independently confirm completion; the exchange shall transition to COMPLETED only after both parties have confirmed.                        | High     | Remote only    |
+| FR-E27f | After the exchange reaches COMPLETED, both parties shall be able to leave a reputation rating for each other.                                                                                     | High     |                |
+| FR-E27g | For group offers, each participant's exchange shall follow the same handshake protocol independently; the provider shall have a consolidated view of all participants' handshake progress.        | High     | Group only     |
+| FR-E27h | Accepted participants of a group offer shall be able to see how many other participants have completed their individual exchange.                                                                  | Medium   | Group only     |
 
 ### Nonfunctional Requirements
 
@@ -547,12 +547,12 @@ This feature provides real-time in-app messaging that runs throughout the exchan
 
 | ID      | Requirement                                                                                                                                                           | Priority | Notes        |
 |---------|-----------------------------------------------------------------------------------------------------------------------------------------------------------------------|----------|--------------|
-| FR-E06a | Upon exchange creation (PENDING state), the system shall open a private 1-to-1 chat thread between the requester and provider and auto-send the message: "Hi! I'm interested in your service: [Offer Title]" on behalf of the requester. | High     | Private Chat |
-| FR-E06b | The private chat thread shall remain accessible to both parties throughout and after the exchange lifecycle (COMPLETED or CANCELLED).                                  | High     | Private Chat |
-| FR-E06c | The system shall deliver all chat messages in real-time via WebSocket.                                                                                                | High     | Both         |
-| FR-E06d | For group offers, a group chat thread shall exist at the offer level; a participant shall be added to the group chat immediately after their individual exchange reaches ACCEPTED state. Participants whose exchange is still PENDING shall not have access to the group chat. | High     | Group Chat   |
-| FR-E06e | Each participant in a group offer shall retain their own private 1-to-1 chat thread with the provider; these threads are independent of each other and inaccessible to other participants.    | High     | Security     |
-| FR-E06f | Chat history shall be preserved after the exchange is COMPLETED or CANCELLED and shall remain accessible to both parties.                                              | High     | Both         |
+| FR-E28a | Upon exchange creation (PENDING state), the system shall open a private 1-to-1 chat thread between the requester and provider and auto-send the message: "Hi! I'm interested in your service: [Offer Title]" on behalf of the requester. | High     | Private Chat |
+| FR-E28b | The private chat thread shall remain accessible to both parties throughout and after the exchange lifecycle (COMPLETED or CANCELLED).                                  | High     | Private Chat |
+| FR-E28c | The system shall deliver all chat messages in real-time via WebSocket.                                                                                                | High     | Both         |
+| FR-E28d | For group offers, a group chat thread shall exist at the offer level; a participant shall be added to the group chat immediately after their individual exchange reaches ACCEPTED state. Participants whose exchange is still PENDING shall not have access to the group chat. | High     | Group Chat   |
+| FR-E28e | Each participant in a group offer shall retain their own private 1-to-1 chat thread with the provider; these threads are independent of each other and inaccessible to other participants.    | High     | Security     |
+| FR-E28f | Chat history shall be preserved after the exchange is COMPLETED or CANCELLED and shall remain accessible to both parties.                                              | High     | Both         |
 
 ### Nonfunctional Requirements
 
@@ -587,19 +587,19 @@ This feature allows community members to organise an activity or gathering for o
 
 | ID      | Requirement                                                                                                                                                   | Priority | Notes     |
 |---------|---------------------------------------------------------------------------------------------------------------------------------------------------------------|----------|-----------|
-| FR-E07a | A registered user shall be able to create an event specifying title, description, date/time, location, and category.                                          | High     |           |
-| FR-E07b | An organizer shall be able to optionally set a participant quota for an event.                                                                                | High     |           |
-| FR-E07c | Events shall not use the TimeBank system; no time credits are involved in event participation.                                                                | High     |           |
-| FR-E07d | A registered user shall be able to join an event, moving their participation status to JOINED; for quota-limited events, joining is first-come-first-served.  | High     |           |
-| FR-E07e | Once the participant quota is reached, the event shall be closed to new participants.                                                                         | High     |           |
-| FR-E07f | The check-in window shall open automatically 24 hours before the event start time and close at the event start time, allowing participants to confirm their intent to attend (CHECK-IN status). | High     | Lifecycle |
-| FR-E07g | The system shall prevent the organizer from editing the event details once the check-in window has opened (24 hours prior to the event).                      | High     | Lifecycle |
-| FR-E07h | The organizer shall generate a QR code for the event; participants in CHECK-IN status scan it *during* the event to move to ATTENDED status.                  | High     | Lifecycle |
-| FR-E07i | The organizer shall be able to mark the event as completed, moving all ATTENDED participants to COMPLETED status.                                             | High     | Lifecycle |
-| FR-E07j | A participant shall be able to cancel their participation before the check-in window opens.                                                                   | High     |           |
-| FR-E07k | The organizer shall be able to cancel the event at any time before it is marked as COMPLETED, and shall be required to provide a cancellation reason.         | High     |           |
-| FR-E07l | Upon event cancellation by the organizer, the system shall send a notification to all participants with JOINED or CHECK-IN status, including the reason.      | High     |           |
-| FR-E07m | Upon event cancellation, the event status shall be updated to CANCELLED and the event shall no longer appear in the public feed.                              | High     |           |
+| FR-E29a | A registered user shall be able to create an event specifying title, description, date/time, location, and category.                                          | High     |           |
+| FR-E29b | An organizer shall be able to optionally set a participant quota for an event.                                                                                | High     |           |
+| FR-E29c | Events shall not use the TimeBank system; no time credits are involved in event participation.                                                                | High     |           |
+| FR-E29d | A registered user shall be able to join an event, moving their participation status to JOINED; for quota-limited events, joining is first-come-first-served.  | High     |           |
+| FR-E29e | Once the participant quota is reached, the event shall be closed to new participants.                                                                         | High     |           |
+| FR-E29f | The check-in window shall open automatically 24 hours before the event start time and close at the event start time, allowing participants to confirm their intent to attend (CHECK-IN status). | High     | Lifecycle |
+| FR-E29g | The system shall prevent the organizer from editing the event details once the check-in window has opened (24 hours prior to the event).                      | High     | Lifecycle |
+| FR-E29h | The organizer shall generate a QR code for the event; participants in CHECK-IN status scan it *during* the event to move to ATTENDED status.                  | High     | Lifecycle |
+| FR-E29i | The organizer shall be able to mark the event as completed, moving all ATTENDED participants to COMPLETED status.                                             | High     | Lifecycle |
+| FR-E29j | A participant shall be able to cancel their participation before the check-in window opens.                                                                   | High     |           |
+| FR-E29k | The organizer shall be able to cancel the event at any time before it is marked as COMPLETED, and shall be required to provide a cancellation reason.         | High     |           |
+| FR-E29l | Upon event cancellation by the organizer, the system shall send a notification to all participants with JOINED or CHECK-IN status, including the reason.      | High     |           |
+| FR-E29m | Upon event cancellation, the event status shall be updated to CANCELLED and the event shall no longer appear in the public feed.                              | High     |           |
 
 ### Nonfunctional Requirements
 
@@ -634,13 +634,13 @@ This feature allows all users, including anonymous visitors, to browse and searc
 
 | ID      | Requirement                                                                                                                                      | Priority | Notes |
 |---------|--------------------------------------------------------------------------------------------------------------------------------------------------|----------|-------|
-| FR-E08a | Both authenticated and anonymous users shall be able to view the public event feed.                                                              | High     |       |
-| FR-E08b | A user shall be able to view event details including title, description, date/time, location, organizer, current participant count, and status.   | High     |       |
-| FR-E08c | A user shall be able to filter events by category, date range, and location.                                                                     | Medium   |       |
-| FR-E08d | A user shall be able to search events by title or description.                                                                                   | Medium   |       |
-| FR-E08e | The system shall display slot availability for quota-limited events (e.g., "3/10 joined").                                                       | Medium   |       |
-| FR-E08f | Anonymous users shall be redirected to login when attempting to join an event.                                                                   | High     |       |
-| FR-E08g | Cancelled events shall not appear in the public event feed.                                                                                      | High     |       |
+| FR-E30a | Both authenticated and anonymous users shall be able to view the public event feed.                                                              | High     |       |
+| FR-E30b | A user shall be able to view event details including title, description, date/time, location, organizer, current participant count, and status.   | High     |       |
+| FR-E30c | A user shall be able to filter events by category, date range, and location.                                                                     | Medium   |       |
+| FR-E30d | A user shall be able to search events by title or description.                                                                                   | Medium   |       |
+| FR-E30e | The system shall display slot availability for quota-limited events (e.g., "3/10 joined").                                                       | Medium   |       |
+| FR-E30f | Anonymous users shall be redirected to login when attempting to join an event.                                                                   | High     |       |
+| FR-E30g | Cancelled events shall not appear in the public event feed.                                                                                      | High     |       |
 
 ### Nonfunctional Requirements
 
@@ -689,17 +689,17 @@ The detail page also hosts a **Public Discussion** tab — a comment section vis
 
 | ID      | Requirement                                                                                                                                                                              | Priority | Notes         |
 |---------|------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|----------|---------------|
-| FR-E09a | The system shall display the full details of an offer or request: title, description, duration, schedule (one-time or recurrent with days/times), location type, maximum participants, tags, and creation date. | High     |               |
-| FR-E09b | The detail page shall display a profile card for the posting user showing their display name, karma score, and member-since date.                                                        | High     |               |
-| FR-E09c | For offer detail pages, an "Express Interest" button shall be shown to authenticated non-owners provided the offer has available slots and is not cancelled.                              | High     | Offer only    |
-| FR-E09d | For request detail pages, a "Respond to Request" button shall be shown to authenticated non-owners provided no exchange has yet been initiated on the request.                           | High     | Request only  |
-| FR-E09e | Clicking "Express Interest" or "Respond to Request" shall create the exchange in PENDING state per Feature 4 and open the private chat per Feature 6.                                   | High     |               |
-| FR-E09f | The action button shall be hidden for anonymous users; attempting to interact shall redirect to the login page.                                                                          | High     |               |
-| FR-E09g | The action button shall be hidden when the offer has no available slots (all slots in ACCEPTED or COMPLETED state) or when the listing is in CANCELLED state.                            | High     |               |
-| FR-E09h | When the listing owner views their own offer or request, the system shall display an Interests panel listing all users who have expressed interest or responded, in place of the action button. | High     | Owner view    |
-| FR-E09i | Each entry in the Interests panel shall show the user's display name, karma score, and member-since date as a clickable profile summary, and the current exchange status (PENDING / ACCEPTED / COMPLETED / CANCELLED) for that user. | High     | Owner view    |
-| FR-E09j | Clicking a user entry in the Interests panel shall navigate to that user's public profile page.                                                                                         | Medium   | Owner view    |
-| FR-E09k | The detail page shall include a Public Discussion tab hosting a comment section visible to all visitors; only authenticated users shall be able to post comments.                        | Medium   |               |
+| FR-E31a | The system shall display the full details of an offer or request: title, description, duration, schedule (one-time or recurrent with days/times), location type, maximum participants, tags, and creation date. | High     |               |
+| FR-E31b | The detail page shall display a profile card for the posting user showing their display name, karma score, and member-since date.                                                        | High     |               |
+| FR-E31c | For offer detail pages, an "Express Interest" button shall be shown to authenticated non-owners provided the offer has available slots and is not cancelled.                              | High     | Offer only    |
+| FR-E31d | For request detail pages, a "Respond to Request" button shall be shown to authenticated non-owners provided no exchange has yet been initiated on the request.                           | High     | Request only  |
+| FR-E31e | Clicking "Express Interest" or "Respond to Request" shall create the exchange in PENDING state per Feature 4 and open the private chat per Feature 6.                                   | High     |               |
+| FR-E31f | The action button shall be hidden for anonymous users; attempting to interact shall redirect to the login page.                                                                          | High     |               |
+| FR-E31g | The action button shall be hidden when the offer has no available slots (all slots in ACCEPTED or COMPLETED state) or when the listing is in CANCELLED state.                            | High     |               |
+| FR-E31h | When the listing owner views their own offer or request, the system shall display an Interests panel listing all users who have expressed interest or responded, in place of the action button. | High     | Owner view    |
+| FR-E31i | Each entry in the Interests panel shall show the user's display name, karma score, and member-since date as a clickable profile summary, and the current exchange status (PENDING / ACCEPTED / COMPLETED / CANCELLED) for that user. | High     | Owner view    |
+| FR-E31j | Clicking a user entry in the Interests panel shall navigate to that user's public profile page.                                                                                         | Medium   | Owner view    |
+| FR-E31k | The detail page shall include a Public Discussion tab hosting a comment section visible to all visitors; only authenticated users shall be able to post comments.                        | Medium   |               |
 
 ### Nonfunctional Requirements
 
@@ -713,46 +713,46 @@ The detail page also hosts a **Public Discussion** tab — a comment section vis
 ## 1. Standard Services Evaluation (Offers & Needs)
 > These requirements govern the 1-to-1 TimeBank transactions negotiated via the Handshake protocol.
 
-* **FR-SRV-EVAL-01 (Trigger Condition):** The system shall unlock the feedback module for both the Provider and the Receiver strictly upon the mutual confirmation of a completed Handshake.
-* **FR-SRV-EVAL-02 (Trait Selection):** The system shall require users to evaluate their counterpart using predefined categorical traits (Positive: Punctual, Helpful, Kind / Negative: Late, Unhelpful, Rude). (48 hours after the completed service?)
-* **FR-SRV-EVAL-03 (Negative Trait Privacy):** The system shall record submitted negative traits internally to impact the Hot Score but must strictly hide them from all public user profiles.
-* **FR-SRV-EVAL-04 (Comments):** The system shall allow users receiving the service to submit a written text review, which will be saved in a "post-transaction review" state and attached to the original service post.
-* **FR-SRV-EVAL-05 (Hot Score Application):** The system shall immediately recalculate and update the evaluated user's Hot Score using the standard formula upon the submission of a review.
+* **FR-SRV-EVAL-31 (Trigger Condition):** The system shall unlock the feedback module for both the Provider and the Receiver strictly upon the mutual confirmation of a completed Handshake.
+* **FR-SRV-EVAL-32 (Trait Selection):** The system shall require users to evaluate their counterpart using predefined categorical traits (Positive: Punctual, Helpful, Kind / Negative: Late, Unhelpful, Rude). (48 hours after the completed service?)
+* **FR-SRV-EVAL-33 (Negative Trait Privacy):** The system shall record submitted negative traits internally to impact the Hot Score but must strictly hide them from all public user profiles.
+* **FR-SRV-EVAL-34 (Comments):** The system shall allow users receiving the service to submit a written text review, which will be saved in a "post-transaction review" state and attached to the original service post.
+* **FR-SRV-EVAL-35 (Hot Score Application):** The system shall immediately recalculate and update the evaluated user's Hot Score using the standard formula upon the submission of a review.
 
 
 ## 2. Events Module Evaluation
 >These requirements dictate the asymmetric evaluation logic for Events.
 
-* **FR-EVT-EVAL-01 (Evaluation Access - Revised):** The system shall restrict access to the Event evaluation module strictly to participants whose status is ATTENDED. Users whose status remains in JOINED or CHECK-IN are strictly barred from submitting reviews.
-* **FR-EVT-ATT-02 (Manual Override - Revised):** The system shall provide the Organizer with a digital roster interface, allowing them to manually trigger a state transition for a participant from CHECK-IN to ATTENDED, bypassing the primary QR code scanning requirement.
-* **FR-EVT-ATT-03 (No-Show State Transition):** Upon the Organizer marking an Event as COMPLETED, the system shall automatically sweep all participants who are still in the CHECK-IN state (having failed to scan the QR code or receive manual verification) and transition their status to NO-SHOW.
-* **FR-EVT-ATT-04 (No-Show Penalty):** If a user accumulates three (3) NO-SHOW statuses within a rolling 90-day period, the system shall automatically restrict them from joining any future quota-limited events for a duration of 14 days.
-* **FR-EVT-EVAL-05 (Average Aggregation):** Upon the closure of an Event's feedback window, the system shall calculate the mathematical average of all submitted positive and negative traits from verified participants. 
+* **FR-EVT-EVAL-36 (Evaluation Access - Revised):** The system shall restrict access to the Event evaluation module strictly to participants whose status is ATTENDED. Users whose status remains in JOINED or CHECK-IN are strictly barred from submitting reviews.
+* **FR-EVT-ATT-37 (Manual Override - Revised):** The system shall provide the Organizer with a digital roster interface, allowing them to manually trigger a state transition for a participant from CHECK-IN to ATTENDED, bypassing the primary QR code scanning requirement.
+* **FR-EVT-ATT-38 (No-Show State Transition):** Upon the Organizer marking an Event as COMPLETED, the system shall automatically sweep all participants who are still in the CHECK-IN state (having failed to scan the QR code or receive manual verification) and transition their status to NO-SHOW.
+* **FR-EVT-ATT-39 (No-Show Penalty):** If a user accumulates three (3) NO-SHOW statuses within a rolling 90-day period, the system shall automatically restrict them from joining any future quota-limited events for a duration of 14 days.
+* **FR-EVT-EVAL-40 (Average Aggregation):** Upon the closure of an Event's feedback window, the system shall calculate the mathematical average of all submitted positive and negative traits from verified participants. 
 
 
 ## 3. System-Wide Evaluation Windows
 >These requirements define the temporal constraints for submitting feedback across the entire platform.
 
-* **FR-EVAL-WIN-01 (48-Hour Constraint):** The system shall enforce a strict 48-hour "Feedback Window" that commences immediately upon the mutually confirmed completion of a Service Handshake or the official closure of an Event.
-* **FR-EVAL-WIN-02 (Evaluation Lock):** The system shall permanently lock the evaluation module for a specific transaction or event exactly 48 hours after completion. No further reviews or trait selections shall be accepted.
-* **FR-EVAL-WIN-03 (Score Processing):** Upon the closure of the 48-hour window for an Event, the system shall execute the final average calculation of all submitted traits and apply it to the Organizer's profile.
-* **FR-EVAL-WIN-04 (Asynchronous Review Processing):** The system shall independently process and publish submitted reviews at the exact closure of the 48-hour Feedback Window. If User A submits a review but User B does not, the system shall successfully publish User A's review and update User B's Service Hot Score without requiring reciprocal feedback.
+* **FR-EVAL-WIN-41 (48-Hour Constraint):** The system shall enforce a strict 48-hour "Feedback Window" that commences immediately upon the mutually confirmed completion of a Service Handshake or the official closure of an Event.
+* **FR-EVAL-WIN-42 (Evaluation Lock):** The system shall permanently lock the evaluation module for a specific transaction or event exactly 48 hours after completion. No further reviews or trait selections shall be accepted.
+* **FR-EVAL-WIN-43 (Score Processing):** Upon the closure of the 48-hour window for an Event, the system shall execute the final average calculation of all submitted traits and apply it to the Organizer's profile.
+* **FR-EVAL-WIN-44 (Asynchronous Review Processing):** The system shall independently process and publish submitted reviews at the exact closure of the 48-hour Feedback Window. If User A submits a review but User B does not, the system shall successfully publish User A's review and update User B's Service Hot Score without requiring reciprocal feedback.
 
 ## 4. Event Hot Score & Comments
 >These requirements decouple Event reputation from the TimeBank economy.
 
-* **FR-EVT-HS-01 (Isolated Event Score):** The system shall maintain a distinct and separate "Event Hot Score" for users, which operates entirely independently from the standard TimeBank "Service Hot Score".
-* **FR-EVT-HS-02 (Score Calculation Isolation):** The system shall calculate the mathematical average of all submitted Event traits (from verified attendees) and apply it only to the Organizer's "Event Hot Score." No event evaluations shall impact the standard TimeBank Service Hot Score.
-* **FR-EVT-EVAL-07 (Optional Comments):** The system shall make text comments optional for participants evaluating an Event Organizer.
-* **FR-EVT-EVAL-08 (Public Comment Display):** The system shall display all submitted Event comments publicly on the Organizer's profile, chronologically attached to the specific Event's historical record, to foster community transparency.
+* **FR-EVT-HS-45 (Isolated Event Score):** The system shall maintain a distinct and separate "Event Hot Score" for users, which operates entirely independently from the standard TimeBank "Service Hot Score".
+* **FR-EVT-HS-46 (Score Calculation Isolation):** The system shall calculate the mathematical average of all submitted Event traits (from verified attendees) and apply it only to the Organizer's "Event Hot Score." No event evaluations shall impact the standard TimeBank Service Hot Score.
+* **FR-EVT-EVAL-47 (Optional Comments):** The system shall make text comments optional for participants evaluating an Event Organizer.
+* **FR-EVT-EVAL-48 (Public Comment Display):** The system shall display all submitted Event comments publicly on the Organizer's profile, chronologically attached to the specific Event's historical record, to foster community transparency.
 
 ## 7. Event Cancellation & Penalties
 >These requirements dictate the lifecycle of an Event prior to its start and enforce community accountability.
 
-* **FR-EVT-CANC-01 (Zero Participant Cancellation):** The system shall allow an Organizer to cancel an Event at any time without penalty if the number of verified RSVPs/participants is exactly zero.
-* **FR-EVT-CANC-02 (Standard Cancellation):** The system shall allow an Organizer to cancel an Event without penalty if there is at least one registered participant AND the cancellation occurs strictly more than 24 hours before the scheduled start time.
-* **FR-EVT-CANC-03 (Late Cancellation Penalty):** The system shall allow an Organizer to cancel an Event within 24 hours of the scheduled start time (when participants are registered); however, the system shall automatically trigger a penalty.
-* **FR-EVT-CANC-04 (Penalty Enforcement):** Upon a late cancellation penalty being triggered, the system shall automatically revoke the Organizer's privileges to create new Events for a period of exactly one month (30 days). Standard Services (Offers/Needs) shall remain unaffected by this ban.
+* **FR-EVT-CANC-49 (Zero Participant Cancellation):** The system shall allow an Organizer to cancel an Event at any time without penalty if the number of verified RSVPs/participants is exactly zero.
+* **FR-EVT-CANC-50 (Standard Cancellation):** The system shall allow an Organizer to cancel an Event without penalty if there is at least one registered participant AND the cancellation occurs strictly more than 24 hours before the scheduled start time.
+* **FR-EVT-CANC-51 (Late Cancellation Penalty):** The system shall allow an Organizer to cancel an Event within 24 hours of the scheduled start time (when participants are registered); however, the system shall automatically trigger a penalty.
+* **FR-EVT-CANC-52 (Penalty Enforcement):** Upon a late cancellation penalty being triggered, the system shall automatically revoke the Organizer's privileges to create new Events for a period of exactly one month (30 days). Standard Services (Offers/Needs) shall remain unaffected by this ban.
 
 
 —---------------------------------
@@ -810,44 +810,44 @@ negative review? Conversely, what if 0 participants show up?
 
 ## 5.1 Homepage & Interface Architecture
 
-- **FR-DIS-01 (Multi-Entity Dashboard):** The homepage shall feature three primary tabs: **Marketplace** (Offers/Needs), **Community** (Events), and **Discussions** (Forum).
+- **FR-DIS-53 (Multi-Entity Dashboard):** The homepage shall feature three primary tabs: **Marketplace** (Offers/Needs), **Community** (Events), and **Discussions** (Forum).
     
-- **FR-DIS-02 (Offline Resilience):** The mobile client shall cache data for active handshakes and joined events, ensuring users can access location details, instructions, and QR codes without an active internet connection.
+- **FR-DIS-54 (Offline Resilience):** The mobile client shall cache data for active handshakes and joined events, ensuring users can access location details, instructions, and QR codes without an active internet connection.
     
-- **FR-DIS-03 (Curation Layer):** Moderators shall have the ability to "Pin" or "Showcase" specific community events via the Admin Dashboard, placing them at the top of the "Featured" section.
+- **FR-DIS-55 (Curation Layer):** Moderators shall have the ability to "Pin" or "Showcase" specific community events via the Admin Dashboard, placing them at the top of the "Featured" section.
     
-- **FR-DIS-04 (Proximity-Based Discovery):** By default, the feed shall prioritize listings within a **10km radius** of the user's current GPS location.
+- **FR-DIS-56 (Proximity-Based Discovery):** By default, the feed shall prioritize listings within a **10km radius** of the user's current GPS location.
     
-- **FR-DIS-05 (Social Integration):** Users shall be able to **Follow** other members. Activity from followed users shall be highlighted in the discovery feed.
+- **FR-DIS-57 (Social Integration):** Users shall be able to **Follow** other members. Activity from followed users shall be highlighted in the discovery feed.
     
 
 ## 5.2 Ranking Logic & The Hot Score
 
 The platform uses a dynamic ranking engine to balance quality, urgency, and community impact.
 
-### FR-RANK-01: Service Hot Score (1-to-1)
+### FR-RANK-58: Service Hot Score (1-to-1)
 
 For standard offers and needs, ranking prioritizes established quality and successful exchanges:
 
 ScoreService​=(HoursExchanged​+2)1.5PositiveRep−NegativeRep+Comments​
 
-### FR-RANK-02: Event & Group Hot Score (1-to-Many)
+### FR-RANK-59: Event & Group Hot Score (1-to-Many)
 
 To prevent the "Long Event Penalty," the duration variable is fixed, and the formula focuses on verified community impact:
 
 ScoreEvent​=(1+2)1.5Avg(PositiveTraits)−Avg(NegativeTraits)+VerifiedParticipants​
 
-### FR-RANK-03: The "Filling the Gap" Multiplier
+### FR-RANK-60: The "Filling the Gap" Multiplier
 
 To maximize community utility, the system shall apply a **1.5x boost** to any listing (Event or Group Offer) that has reached **75% capacity** but is not yet full, flagging it as "Urgent: Last Spots."
 
-### FR-RANK-04: Recency & Frequency Decay
+### FR-RANK-61: Recency & Frequency Decay
 
 The system shall calculate a **Similarity Score** for recurring events. If an event occurs frequently but lacks "Verified Attendance" growth, its ranking weight shall decay by 10% weekly to ensure fresh content remains visible.
 
 ## 5.3 Advanced Search & Social Graph
 
-- **FR-SEA-01 (Weighted Semantic Search):** The search engine shall prioritize results based on a weighted hierarchy:
+- **FR-SEA-62 (Weighted Semantic Search):** The search engine shall prioritize results based on a weighted hierarchy:
     
     1. **Title Match** (Weight 1.0)
         
@@ -855,13 +855,13 @@ The system shall calculate a **Similarity Score** for recurring events. If an ev
         
     3. **Social Proximity** (Weight 0.5 — Boosts results if the provider is followed by the user or their friends).
         
-- **FR-SEA-02 (Graph-Powered Recommendations):** Utilizing a **Graph Database structure**, the recommendation engine shall suggest services based on "Friends-of-Friends" interactions and shared transaction histories.
+- **FR-SEA-63 (Graph-Powered Recommendations):** Utilizing a **Graph Database structure**, the recommendation engine shall suggest services based on "Friends-of-Friends" interactions and shared transaction histories.
     
 
 ## 5.4 Location-Based Visualization & Verification
 
-- **FR-VIS-01 (PostGIS Privacy Blur):** For discovery, the map shall display a 500m "fuzzed" radius for all in-person listings. Exact coordinates are never transmitted to the client until a handshake is accepted.
+- **FR-VIS-64 (PostGIS Privacy Blur):** For discovery, the map shall display a 500m "fuzzed" radius for all in-person listings. Exact coordinates are never transmitted to the client until a handshake is accepted.
     
-- **FR-VER-01 (Dual-Factor Attendance):** Attendance verification requires **both** a successful QR code scan and a **GPS proximity check**; the user must be within 100m of the event's defined PostGIS coordinates for the scan to be valid.
+- **FR-VER-65 (Dual-Factor Attendance):** Attendance verification requires **both** a successful QR code scan and a **GPS proximity check**; the user must be within 100m of the event's defined PostGIS coordinates for the scan to be valid.
     
-- **FR-NOT-01 (Proximity Push):** The system may trigger push notifications for "Hot Events" or "Urgent Needs" when a user is within 2km of the listing.
+- **FR-NOT-66 (Proximity Push):** The system may trigger push notifications for "Hot Events" or "Urgent Needs" when a user is within 2km of the listing.
