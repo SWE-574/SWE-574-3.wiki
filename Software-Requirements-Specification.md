@@ -480,6 +480,7 @@ The handshake unfolds as follows:
 5. **Completion is confirmed:**
    - *In-person:* The provider generates a unique QR code. The requester scans it during the session; this single action triggers the COMPLETED transition.
    - *Remote/online:* Both parties must independently confirm completion. After the first confirmation, the exchange enters an intermediate sub-state awaiting the second. Only after both have confirmed does the exchange reach COMPLETED.
+   - *Manual fallback* If the QR code scan fails (e.g., camera malfunction, battery depletion), the listing owner may manually mark the exchange as complete from the Interests panel. This triggers a "Confirm Completion" prompt sent to the requester; the state transition to COMPLETED occurs only after the requester confirms.
 6. **Exchange completed:** Blocked credits are transferred from requester to provider (for group offers, only the first participant's completion triggers a transfer; subsequent completions burn the blocked credits — see Feature 4). Both parties may now leave a reputation rating for each other.
 
 For **group offers**, the provider manages multiple simultaneous handshakes — one per participant. Each participant's handshake follows the same protocol independently. The provider has a consolidated view of all participants' progress.
@@ -495,6 +496,7 @@ For **group offers**, the provider manages multiple simultaneous handshakes — 
 - Approving shall transition the exchange to ACCEPTED; declining shall transition it to CANCELLED; requesting changes shall keep it PENDING.
 - For in-person ACCEPTED exchanges, completion shall be confirmed by the requester scanning the provider's QR code.
 - For remote ACCEPTED exchanges, completion shall require both parties to independently confirm; the exchange shall not reach COMPLETED until both have done so.
+- Given a QR code scan fails for an in-person ACCEPTED exchange, the listing owner shall be able to manually trigger a "Mark as Complete" action from the Interests panel; this shall dispatch a "Confirm Completion" prompt to the requester and transition the exchange to COMPLETED only upon requester confirmation.
 - After reaching COMPLETED, both parties shall be able to leave a reputation rating for each other.
 - For group offers, each participant shall have their own independent handshake, and the provider shall have a consolidated view of all participants' progress.
 
@@ -510,13 +512,14 @@ For **group offers**, the provider manages multiple simultaneous handshakes — 
 | FR-E27f | After the exchange reaches COMPLETED, both parties shall be able to leave a reputation rating for each other.                                                                                     | High     |                |
 | FR-E27g | For group offers, each participant's exchange shall follow the same handshake protocol independently; the provider shall have a consolidated view of all participants' handshake progress.        | High     | Group only     |
 | FR-E27h | Accepted participants of a group offer shall be able to see how many other participants have completed their individual exchange.                                                                  | Medium   | Group only     |
-| FR-E27i | The system shall allow the Provider to manually trigger the COMPLETED state for a 1-to-1 exchange if the QR scan fails; this action shall trigger a 'Confirm Completion' prompt for the Requester to finalize the credit transfer.
+| FR-E27i | **Manual Completion Override** The system shall provide a "Mark as Complete" action for listing owners and event organizers as a fallback when QR code scanning fails (e.g., camera malfunction, battery depletion). Activating this action from the Interests panel shall dispatch a "Confirm Completion" notification to the requester; the exchange shall transition to COMPLETED only upon the requester's explicit confirmation. | High     | In-person fallback |
 
 ### Nonfunctional Requirements
 
 | Type        | Description                                                                                           | Priority |
 |-------------|-------------------------------------------------------------------------------------------------------|----------|
 | Usability   | Each step of the handshake protocol shall make the required action and current state unambiguous to the relevant party. | High     |
+| Usability   | The manual completion action shall be clearly labelled as a fallback and require a secondary confirmation step to prevent accidental triggering. | High     |
 | Performance | Handshake state changes shall propagate to both parties in real-time without requiring a page refresh. | High     |
 
 ---
@@ -666,7 +669,9 @@ This feature covers the full detail page of a specific offer or request. The pag
 
 The action button is hidden when the listing is full, cancelled, or the viewer has already initiated an exchange on it.
 
-**Owner view:** When the listing owner visits their own offer or request detail page, instead of the action button they see an **Interests panel** — a list of all users who have expressed interest or responded, showing each user's clickable profile summary (name, karma, member since) and the current **exchange status** (PENDING / ACCEPTED / COMPLETED / CANCELLED) for that user. This gives the owner a full at-a-glance picture of all active and past engagements on their listing.
+**Location Privacy & Disclosure:** For all in-person listings, the exact location (street address, coordinates, or digital meeting link) is **not** disclosed on public feeds or the detail page. Instead, a **500m privacy blur** is applied — the map displays only an approximate area. Precise location details are revealed exclusively to users whose exchange or participation status has been updated to **ACCEPTED**.
+
+**Owner view:** When the listing owner visits their own offer or request detail page, instead of the action button they see an **Interests panel** — a list of all users who have expressed interest or responded, showing each user's clickable profile summary (name, karma, member since) and the current **exchange status** (PENDING / ACCEPTED / COMPLETED / CANCELLED) for that user. This gives the owner a full at-a-glance picture of all active and past engagements on their listing. The owner may also use the **"Mark as Complete"** fallback action against any ACCEPTED in-person exchange (see FR-E27i) directly from this panel.
 
 The detail page also hosts a **Public Discussion** tab — a comment section visible to all visitors and separate from private per-exchange chats.
 
@@ -684,6 +689,7 @@ The detail page also hosts a **Public Discussion** tab — a comment section vis
 - Each user entry in the Interests panel shall be a clickable profile summary showing the user's name, karma score, and member-since date.
 - The Interests panel shall show the current exchange status (PENDING / ACCEPTED / COMPLETED / CANCELLED) alongside each user.
 - Given an offer is full or cancelled, the action button shall be hidden for visitors.
+- Given an in-person listing is displayed on the public feed or detail page, the location shall be shown as a 500m approximate area only; precise coordinates, street addresses, or digital meeting links shall be revealed only after the viewer's exchange or participation status reaches ACCEPTED.
 - The detail page shall include a Public Discussion tab where authenticated users can post comments visible to all visitors.
 
 ### Functional Requirements
@@ -701,6 +707,8 @@ The detail page also hosts a **Public Discussion** tab — a comment section vis
 | FR-E31i | Each entry in the Interests panel shall show the user's display name, karma score, and member-since date as a clickable profile summary, and the current exchange status (PENDING / ACCEPTED / COMPLETED / CANCELLED) for that user. | High     | Owner view    |
 | FR-E31j | Clicking a user entry in the Interests panel shall navigate to that user's public profile page.                                                                                         | Medium   | Owner view    |
 | FR-E31k | The detail page shall include a Public Discussion tab hosting a comment section visible to all visitors; only authenticated users shall be able to post comments.                        | Medium   |               |
+| FR-E31l | **Location Privacy & Disclosure:** For all in-person listings, the system shall apply a 500m "privacy blur" on public feeds and the detail page — displaying only an approximate area on the map. Precise coordinates, street addresses, or digital meeting links shall remain hidden from all users until their specific exchange or participation status is updated to ACCEPTED. | High     | In-person only |
+| FR-E31m | The Interests panel shall include a **"Mark as Complete"** action (fallback per FR-E27i) next to each ACCEPTED in-person exchange, enabling the listing owner to manually trigger the COMPLETED state when QR code scanning is not possible. | High     | Owner view / In-person fallback |
 
 ### Nonfunctional Requirements
 
@@ -709,6 +717,7 @@ The detail page also hosts a **Public Discussion** tab — a comment section vis
 | Performance | The offer or request detail page shall load within 2 seconds under normal load.                   | High     |
 | Security    | Only authenticated users shall be able to initiate an exchange or post a public comment.          | High     |
 | Security    | The Interests panel shall be visible only to the listing owner; other users shall not see it.     | High     |
+| Security    | Precise location data for in-person listings shall never be transmitted to clients whose exchange status is below ACCEPTED. | High     |
 | Usability   | The detail page shall be responsive and accessible on desktop and mobile devices.                 | Medium   |
 
 ## 1. Standard Services Evaluation (Offers & Needs)
