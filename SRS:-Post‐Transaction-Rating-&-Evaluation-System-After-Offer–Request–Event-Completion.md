@@ -32,7 +32,7 @@ As a _community member who just completed a service exchange_, I want to _evalua
 **Nonfunctional Requirements**
 
 | **Type** | **Description** | **Priority** |
-| --- | --- | --- | --- |
+| --- | --- | --- |
 | Privacy | Negative traits shall never be exposed via API responses related to public profiles. | High |
 | Performance | The Hot Score recalculation shall complete within 1 second of submission. | High |
 
@@ -63,6 +63,7 @@ As a _community member who just completed a service exchange_, I want to _evalua
 **Nonfunctional Requirements**
 
 | **Type** | **Description** | **Priority** |
+| --- | --- | --- |
 | Reliability | The batch process sweeping CHECK-IN users to NO-SHOW must be completely atomic. | High |
 | Usability | The Organizer's digital roster must be easily usable on mobile devices during events. | Medium |
 
@@ -82,6 +83,7 @@ As a _community member who just completed a service exchange_, I want to _evalua
 **Functional Requirements**
 
 | **ID** | **Requirement** | **Priority** | **Notes** |
+| --- | --- | --- | --- |
 | FR-F03a | The system shall enforce a strict 48-hour "Feedback Window" that commences immediately upon the mutually confirmed completion of a Service Handshake or the official closure of an Event. | High | 48-Hour Constraint |
 | FR-F03b | The system shall permanently lock the evaluation module for a specific transaction or event exactly 48 hours after completion. No further reviews or trait selections shall be accepted. | High | Evaluation Lock |
 | FR-F03c | Upon the closure of the 48-hour window for an Event, the system shall execute the final average calculation of all submitted traits and apply it to the Organizer's profile. | High | Score Processing |
@@ -91,6 +93,7 @@ As a _community member who just completed a service exchange_, I want to _evalua
 **Nonfunctional Requirements**
 
 | **Type** | **Description** | **Priority** |
+| --- | --- | --- |
 | Maintainability | Scheduled tasks managing the 48-hour locks must gracefully handle server restarts. | High |
 | Security | API endpoints for submitting reviews must reject requests arriving past the 48-hour deadline. | High |
 
@@ -109,6 +112,7 @@ As a _community member who just completed a service exchange_, I want to _evalua
 **Functional Requirements**
 
 | **ID** | **Requirement** | **Priority** | **Notes** |
+| --- | --- | --- | --- |
 | FR-F04a | The system shall maintain a distinct and separate "Event Hot Score" for users, which operates entirely independently from the standard TimeBank "Service Hot Score". | High | Isolated Score |
 | FR-F04b | The system shall calculate the mathematical average of all submitted Event traits (from verified attendees) and apply it only to the Organizer's "Event Hot Score." No event evaluations shall impact the standard TimeBank Service Hot Score. | High | Calculation Isolation |
 | FR-F04c | The system shall make text comments (reviews) optional for participants evaluating an Event Organizer. | Medium | Optional Comments |
@@ -117,6 +121,7 @@ As a _community member who just completed a service exchange_, I want to _evalua
 **Nonfunctional Requirements**
 
 | **Type** | **Description** | **Priority** |
+| --- | --- | --- |
 | Performance | Profile page loads must query and render chronological event comments in under 2 seconds. | High |
 
 ### Feature 5 - Event Cancellation & Penalties
@@ -135,6 +140,7 @@ As a _community member who just completed a service exchange_, I want to _evalua
 **Functional Requirements**
 
 | **ID** | **Requirement** | **Priority** | **Notes** |
+| --- | --- | --- | --- |
 | FR-F05a | The system shall allow an Organizer to cancel an Event at any time without penalty if the number of verified RSVPs/participants is exactly zero. | High | Zero Participant |
 | FR-F05b | The system shall allow an Organizer to cancel an Event without penalty if there is at least one registered participant AND the cancellation occurs strictly more than 24 hours before the scheduled start time. | High | Standard Cancellation |
 | FR-F05c | The system shall allow an Organizer to cancel an Event within 24 hours of the scheduled start time (when participants are registered); however, the system shall automatically trigger a penalty. | High | Late Penalty |
@@ -173,7 +179,6 @@ As a _community member who just completed a service exchange_, I want to _evalua
 | **Type** | **Description** | **Priority** |
 | --- | --- | --- |
 | Performance | Real-time WebSocket notifications must be delivered within 500ms of the triggering event. | High |
-| --- | --- | --- |
 
 ### Feature 7 - Evaluation & Moderation Edge Cases
 
@@ -192,14 +197,12 @@ As a _community member who just completed a service exchange_, I want to _evalua
 | --- | --- | --- | --- |
 | FR-F07a | If an Event Organizer triggers a late cancellation penalty resulting in a 30-day ban, the system shall automatically flag any other upcoming events created by that Organizer for Administrator review, preventing a cascading series of late cancellations. | High | Cascading Ban |
 | FR-F07b | For standard 1-to-1 Services, the system shall keep User A's submitted review completely hidden from User B until either User B submits their own review or the 48-hour window expires. This blind evaluation prevents revenge-rating. | High | Retaliation Prevention |
-| --- | --- | --- | --- |
 
 **Nonfunctional Requirements**
 
 | **Type** | **Description** | **Priority** |
 | --- | --- | --- |
 | Security | API endpoints retrieving reviews must enforce the blind evaluation constraint on the backend before returning data. | High |
-| --- | --- | --- |
 
 
 -------------------------------------------------------------------------------------------------------------------------------------
