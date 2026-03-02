@@ -136,3 +136,84 @@ Friend & User Onboarding: Friend logic and user onboarding user feature need to 
 Repository Rules: Contributing.md and repository ruleset need to be created by Selman.
 
 Issue Tracking: Everyone must open their own specific issues on GitHub if they are work something on.
+
+
+
+
+## Date: March 2, 2026  
+**Course:** SWE 574  
+**Attendees:** Yasemin, Selman, Zeynep, Dicle, Yusuf  
+**Location:** Class
+
+---
+
+## Agenda
+- Customer presentation preparation
+- Overall development progress
+- Milestone status review
+- Authentication strategy for Web and Mobile
+
+---
+
+## Discussion Points
+
+### 1. Customer Presentation Structure
+The team discussed how the customer presentations should be conducted.
+
+Roles during the presentation were clarified:
+- **Presenter:** Responsible for explaining the project and demonstrating the system.
+- **Observer:** Responsible for observing the customer’s facial expressions and reactions to understand feedback or confusion points.
+- **Note Taker:** Responsible for taking notes during the presentation, especially customer comments, questions, and suggestions.
+
+This structure aims to ensure effective communication with the customer and capture valuable feedback during the presentation.
+
+---
+
+### 2. Overall Development Process
+The overall development progress of the project was discussed.
+
+The team reviewed:
+- Current development status
+- Tasks completed so far
+- Remaining work before the next milestone
+
+The importance of staying aligned with the planned development timeline was emphasized.
+
+---
+
+### 3. Milestone Status
+Current project milestones were reviewed and discussed.
+
+The team evaluated:
+- Which milestones have been completed
+- Which milestones are currently in progress
+- What tasks need to be prioritized for the upcoming milestone
+
+This discussion helped clarify the current progress of the project and align the team on the next steps.
+
+---
+
+### 4. Authentication Strategy
+Authentication mechanisms for different platforms were finalized.
+
+- **Web Application:**  
+  The web application will use **cookie-based authentication**.
+
+- **Mobile Application:**  
+  The mobile application will use **JWT (JSON Web Token) based authentication**.
+
+This separation allows the project to follow common best practices for authentication across platforms.
+
+---
+
+## Decisions Made
+- Customer presentations will follow a **role-based structure** (Presenter, Observer, Note Taker).
+- **Cookie-based authentication** will be used for the **web platform**.
+- **JWT token authentication** will be used for the **mobile application**.
+
+---
+
+## Action Items
+- Prepare customer presentation roles before the next presentation.
+- Continue development according to the defined milestones.
+- Implement authentication strategies according to the decided architecture.
