@@ -170,7 +170,7 @@ As a _community member who just completed a service exchange_, I want to _evalua
 
 | **ID** | **Requirement** | **Priority** | **Notes** |
 | --- | --- | --- | --- |
-| FR-F06a | The system shall immediately dispatch an in-app notification and email to all eligible participants the moment a Service Handshake is mutually confirmed or an Event is officially closed, prompting them to leave a review. | High | Unlock Prompt |
+| FR-F06a | The system shall immediately dispatch an in-app notification to all eligible participants the moment a Service Handshake is mutually confirmed or an Event is officially closed, prompting them to leave a review. | High | Unlock Prompt |
 | FR-F06b | For standard Services, when User A evaluates User B, the system shall notify User B only if public/positive traits or a text comment were submitted. The system must silently process negative-only reviews without alerting the recipient. | High | Positive Alert |
 | FR-F06c | The system shall notify an Event Organizer exactly once when their 48-hour Event feedback window closes and their aggregated Hot Score update has been calculated and applied to their profile. | Medium | Event Score Alert |
 
