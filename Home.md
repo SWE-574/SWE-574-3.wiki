@@ -13,10 +13,10 @@ This wiki is the central documentation hub for project requirements, scenarios, 
 ### Core Requirements
 
 - [Software Requirements Specification (Main)](<Software-Requirements-Specification.md>)
-- [SRS: Auth, Profile, Admin Panel, Forum](<SRS:-Auth,-Profile,-Admin-Panel,-Forum.md>)
+- [SRS: Auth, Profile, Admin Panel, Forum](https://github.com/SWE-574/SWE-574-3/wiki/SRS:-Auth,-Profile,-Admin-Panel,-Forum)
 - [SRS: Ranking and Search](<SRS-‐-Ranking-and-Search.md>)
 - [SRS: Offer, Request, Event and Chat Features](<SRS-–-Offer,-Request,-Event-&-Chat-Features.md>)
-- [SRS: Post-Transaction Rating and Evaluation](<SRS:-Post‐Transaction-Rating-&-Evaluation-System-After-Offer–Request–Event-Completion.md>)
+- [SRS: Post-Transaction Rating and Evaluation](https://github.com/SWE-574/SWE-574-3/wiki/SRS:-Post%E2%80%90Transaction-Rating-&-Evaluation-System-After-Offer–Request–Event-Completion)
 
 ### Scenarios and Stories
 
@@ -30,24 +30,6 @@ This wiki is the central documentation hub for project requirements, scenarios, 
 - [Course Notes](<Course-Notes.md>)
 - [Elicitation Questions](<Elicitation-Questions.md>)
 - [Issue Labels](<Issue-Labels.md>)
-
-## Suggested Reading Order
-
-1. Start with [Software Requirements Specification (Main)](<Software-Requirements-Specification.md>) to understand the high-level baseline.
-2. Continue with feature-specific SRS pages:
-	- [Auth/Profile/Admin/Forum](<SRS:-Auth,-Profile,-Admin-Panel,-Forum.md>)
-	- [Ranking and Search](<SRS-‐-Ranking-and-Search.md>)
-	- [Offer/Request/Event/Chat](<SRS-–-Offer,-Request,-Event-&-Chat-Features.md>)
-	- [Post-Transaction Evaluation](<SRS:-Post‐Transaction-Rating-&-Evaluation-System-After-Offer–Request–Event-Completion.md>)
-3. Review scenario pages for behavior and lifecycle clarity:
-	- [User Interactions and Scenarios](<User-Interactions-&-Scenarios.md>)
-	- [User Scenarios (1-to-1)](<User-Scenarios-1‐1.md>)
-	- [User Stories: Post-Transaction Rating and Evaluation](<User-Stories-of-Post‐Transaction-Rating-&-Evaluation-System-After-Offer–Request–Event-Completion.md>)
-4. Use process docs for alignment and governance:
-	- [Meeting Notes](<Meeting-Notes.md>)
-	- [Course Notes](<Course-Notes.md>)
-	- [Elicitation Questions](<Elicitation-Questions.md>)
-	- [Issue Labels](<Issue-Labels.md>)
 
 ## Document Purpose Map
 
@@ -71,4 +53,4 @@ This wiki is the central documentation hub for project requirements, scenarios, 
 - When requirements change, update both SRS and related scenario pages to stay consistent.
 - Maintain traceability by keeping requirement IDs stable where possible.
 
-Last updated: **2026-03-06**
+Last updated: **2026-03-07**
