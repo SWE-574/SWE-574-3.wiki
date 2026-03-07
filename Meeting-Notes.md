@@ -217,3 +217,37 @@ This separation allows the project to follow common best practices for authentic
 - Prepare customer presentation roles before the next presentation.
 - Continue development according to the defined milestones.
 - Implement authentication strategies according to the decided architecture.
+
+
+## Date: March 3, 2026  
+**Course:** SWE 574  
+**Location:** Online
+
+---
+
+## Discussion Points
+
+### 1. Group Offer & Credit Transfer Mechanism
+- **Transfer logic:** The credit of the first person to complete the task will be transferred exactly as defined (for example, 3 hours transfers as 3 hours, 1 hour transfers as 1 hour).
+- **Excess credits:** Any additional credits on the provider side will be burned/discarded and will not be received by the recipient.
+
+---
+
+### 2. Upcoming Technical Implementations
+- **User flow:** Authentication, Registration, and Onboarding processes will be implemented.
+- **New feature:** Image Upload functionality will be added to the system.
+- **Updates:** The Messaging system will be updated.
+
+---
+
+## Decisions Made
+- Group offer credit transfer follows exact completed-task credit values.
+- Provider-side excess credits are discarded and not transferred.
+- Authentication, Registration, Onboarding, Image Upload, and Messaging updates are part of the upcoming implementation scope.
+
+---
+
+## Action Items
+- Implement Authentication, Registration, and Onboarding user flows.
+- Add Image Upload functionality.
+- Update the Messaging system.

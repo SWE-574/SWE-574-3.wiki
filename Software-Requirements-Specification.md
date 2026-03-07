@@ -155,7 +155,9 @@ This feature allows members to publish services they can provide. Offers can be 
 ### Acceptance Criteria
 - Given required fields are valid, an offer shall be published to the feed.
 - Given required fields are missing, creation shall fail with clear validation errors.
-- Given no exchange is in ACCEPTED or COMPLETED, the owner shall be able to edit the offer.
+- Given an offer owner edits an offer while applications or interest records exist and no completed exchange exists yet, the edit shall be allowed.
+- Given applications or interest records exist, all affected applicants shall be notified after a successful offer edit.
+- Given at least one approved session reaches COMPLETED state, further offer edits shall be blocked.
 - Given active PENDING or ACCEPTED exchanges exist, cancellation shall be blocked.
 - Given a group offer reaches capacity, it shall be hidden from public discovery.
 
@@ -167,13 +169,14 @@ This feature allows members to publish services they can provide. Offers can be 
 | FR-E05b | A registered user shall be able to upload one or more images for an offer. | Medium | |
 | FR-E05c | A registered user shall be able to configure group offers by setting participant quota greater than 1. | High | Group |
 | FR-E05d | The system shall enforce required fields and reject invalid payloads with field-level errors. | High | Validation |
-| FR-E05e | The owner shall be able to edit their own offer while no related exchange is in ACCEPTED or COMPLETED state. | High | Service editing |
-| FR-E05f | The system shall prevent editing of an offer when any related exchange is in ACCEPTED or COMPLETED state. | High | Lock rule |
+| FR-E05e | The owner shall be able to edit their own offer while the listing is active, including cases where related applications or interest records exist, until the first exchange reaches COMPLETED state. | High | Service editing |
+| FR-E05f | When an offer edit is saved and related applicants exist, the system shall notify affected applicants in-app in real time with a summary of changed fields. | High | Notification |
 | FR-E05g | The owner shall be able to cancel their own offer only when there are no PENDING or ACCEPTED exchanges. | High | |
 | FR-E05h | The system shall require a confirmation step before cancellation. | Medium | |
 | FR-E05i | For one-to-one offers, at most one exchange shall be in ACCEPTED state at a time. | High | 1-to-1 |
 | FR-E05j | For group offers, up to person_count exchanges shall be in ACCEPTED state concurrently. | High | Group |
 | FR-E05k | A group offer shall be hidden from public discovery when accepted plus completed participants reach person_count. | High | Visibility |
+| FR-E05l | Offer edits shall remain subject to owner-only authorization and existing event-only timing locks where applicable. | High | Authorization |
 
 ### Nonfunctional Requirements
 
@@ -197,8 +200,9 @@ This feature allows members to publish requests for help. Time credits are reser
 ### Acceptance Criteria
 - Given valid input and sufficient credits, a request shall be published.
 - Given insufficient credits, creation shall be blocked with a clear message.
-- Given no related exchange is in ACCEPTED or COMPLETED, the owner shall be able to edit the request.
-- Given an exchange reaches ACCEPTED, request edits shall be blocked.
+- Given a request owner edits a request while applications or interest records exist and no completed exchange exists yet, the edit shall be allowed.
+- Given applications or interest records exist, all affected applicants shall be notified after a successful request edit.
+- Given at least one approved session reaches COMPLETED state, further request edits shall be blocked.
 - Given request cancellation before any exchange is initiated, reserved credits shall be returned immediately.
 
 ### Functional Requirements
@@ -209,13 +213,14 @@ This feature allows members to publish requests for help. Time credits are reser
 | FR-E06b | A registered user shall be able to upload one or more images for a request. | Medium | |
 | FR-E06c | Before request creation, the system shall verify available credits are greater than or equal to request duration. | High | TimeBank |
 | FR-E06d | Upon request creation, the system shall reserve credits equal to request duration from the requester's available balance. | High | TimeBank |
-| FR-E06e | The owner shall be able to edit their own request while no related exchange is in ACCEPTED or COMPLETED state. | High | Service editing |
-| FR-E06f | The system shall prevent request editing once any related exchange reaches ACCEPTED or COMPLETED state. | High | Lock rule |
+| FR-E06e | The owner shall be able to edit their own request while the listing is active, including cases where related applications or interest records exist, until the first exchange reaches COMPLETED state. | High | Service editing |
+| FR-E06f | When a request edit is saved and related applicants exist, the system shall notify affected applicants in-app in real time with a summary of changed fields. | High | Notification |
 | FR-E06g | A user shall be able to respond to a request, creating a PENDING exchange where the responder becomes provider. | High | |
 | FR-E06h | The owner shall be able to cancel their own request only if no exchange has been initiated. | High | |
 | FR-E06i | Upon valid request cancellation, reserved credits shall be returned to available balance immediately. | High | TimeBank |
 | FR-E06j | Requests shall be discoverable in the public feed subject to visibility rules. | High | |
 | FR-E06k | The system shall reject empty required fields with field-level validation errors. | High | Validation |
+| FR-E06l | Request edits shall remain subject to owner-only authorization and existing event-only timing locks where applicable. | High | Authorization |
 
 ### Nonfunctional Requirements
 
@@ -394,6 +399,7 @@ This feature allows members to organize events without TimeBank credit exchange.
 ### Acceptance Criteria
 - Given valid event input, event shall be published to public feed.
 - Given event has quota, participation shall close when quota is reached.
+- Given event start time is more than 24 hours away, the organizer shall be able to edit event details.
 - Given check-in window opens, event edit operations shall be locked.
 - Given organizer cancels event, participants shall receive cancellation reason.
 
@@ -414,6 +420,8 @@ This feature allows members to organize events without TimeBank credit exchange.
 | FR-E11k | Participant cancellation shall be allowed only before check-in window opens. | High | |
 | FR-E11l | Organizer event cancellation shall require reason input and notify JOINED and CHECK-IN participants. | High | |
 | FR-E11m | Cancelled events shall be removed from public discovery feeds. | High | Visibility |
+| FR-E11n | Organizer shall be able to edit event content only before the check-in window opens (more than 24 hours before start time). | High | Edit window |
+| FR-E11o | When event details are edited and the event has JOINED or CHECK-IN participants, the system shall notify all such participants through in-app real-time notifications with a summary of changed fields. | High | Notification |
 
 ### Nonfunctional Requirements
 
