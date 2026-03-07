@@ -99,3 +99,26 @@ Protect the Core: The main branch must be protected at all times.
 Repository Organization: Create separate repositories for Mobile and Backend/Frontend. Link these within a master/main repository.
 
 The Main Repo README: The main repository must include a comprehensive explanation: "Who are we?", an introduction to the repo structure, instructions on how to download/install, and all vital project details.
+
+
+# 02.03.2026 - Software Project Guidelines & Course Notes
+## 1. Presenting to Customers vs. Deliverables
+Purpose: The main goal of presenting to a customer is to gather feedback, while deliverables focus on requirements, design, and deployment.
+
+Presentation Strategy: It is crucial to decide what to show, which features to highlight, and how to present them. A good presentation should be clear, step-by-step, and easy to follow.
+
+Feedback Loop: Present even the points you are uncertain about to get the customer's perspective. The earlier you receive feedback, the better the final project will be.
+
+## 2. Scenario-Based Presentations
+Context: Scenarios should include details like when, how, and on which device the application is used (for example, if the PC is not working, show how it works on a phone).
+
+User Experience (UX): Instead of just listing features, show them through a lived experience (for example, demonstrating track history within a realistic usage context).
+
+Creative Storytelling: Write scenarios based on how the user would actually imagine and interact with the application under specific conditions.
+
+## 3. Milestones and Project Evaluation
+Milestone Management: Set clear milestones and document what has been completed versus what is still pending.
+
+Status Assessment: Conduct regular evaluations to see what was overlooked or not initially accounted for.
+
+Inferences: Record and present the key takeaways and conclusions reached during the process.
