@@ -12,24 +12,24 @@ This wiki is the central documentation hub for project requirements, scenarios, 
 
 ### Core Requirements
 
-- [Software Requirements Specification (Main)](<Software-Requirements-Specification.md>)
+- [Software Requirements Specification (Main)](https://github.com/SWE-574/SWE-574-3/wiki/Software-Requirements-Specification)
 - [SRS: Auth, Profile, Admin Panel, Forum](https://github.com/SWE-574/SWE-574-3/wiki/SRS:-Auth,-Profile,-Admin-Panel,-Forum)
-- [SRS: Ranking and Search](<SRS-‐-Ranking-and-Search.md>)
-- [SRS: Offer, Request, Event and Chat Features](<SRS-–-Offer,-Request,-Event-&-Chat-Features.md>)
+- [SRS: Ranking and Search](https://github.com/SWE-574/SWE-574-3/wiki/SRS-%E2%80%90-Ranking-and-Search)
+- [SRS: Offer, Request, Event and Chat Features](https://github.com/SWE-574/SWE-574-3/wiki/SRS-%E2%80%93-Offer,-Request,-Event-%26-Chat-Features)
 - [SRS: Post-Transaction Rating and Evaluation](https://github.com/SWE-574/SWE-574-3/wiki/SRS:-Post%E2%80%90Transaction-Rating-&-Evaluation-System-After-Offer–Request–Event-Completion)
 
 ### Scenarios and Stories
 
-- [User Interactions and Scenarios](<User-Interactions-&-Scenarios.md>)
-- [User Scenarios (1-to-1)](<User-Scenarios-1‐1.md>)
-- [User Stories: Post-Transaction Rating and Evaluation](<User-Stories-of-Post‐Transaction-Rating-&-Evaluation-System-After-Offer–Request–Event-Completion.md>)
+- [User Interactions and Scenarios](https://github.com/SWE-574/SWE-574-3/wiki/User-Interactions-&-Scenarios)
+- [User Scenarios (1-to-1)](https://github.com/SWE-574/SWE-574-3/wiki/User-Scenarios-1%E2%80%901)
+- [User Stories: Post-Transaction Rating and Evaluation](https://github.com/SWE-574/SWE-574-3/wiki/User-Stories-of-Post%E2%80%90Transaction-Rating-&-Evaluation-System-After-Offer%E2%80%93Request%E2%80%93Event-Completion)
 
 ### Process and Planning
 
-- [Meeting Notes](<Meeting-Notes.md>)
-- [Course Notes](<Course-Notes.md>)
-- [Elicitation Questions](<Elicitation-Questions.md>)
-- [Issue Labels](<Issue-Labels.md>)
+- [Meeting Notes](https://github.com/SWE-574/SWE-574-3/wiki/Meeting-Notes)
+- [Course Notes](https://github.com/SWE-574/SWE-574-3/wiki/Course-Notes)
+- [Elicitation Questions](https://github.com/SWE-574/SWE-574-3/wiki/Elicitation-Questions)
+- [Issue Labels](https://github.com/SWE-574/SWE-574-3/wiki/Issue-Labels)
 
 ## Document Purpose Map
 
@@ -45,7 +45,7 @@ This wiki is the central documentation hub for project requirements, scenarios, 
 
 - Core SRS modules exist and are detailed.
 - Scenario coverage exists for forum, events, offers/requests, and evaluations.
-- Open clarifications are tracked in [Elicitation Questions](<Elicitation-Questions.md>).
+- Open clarifications are tracked in [Elicitation Questions](https://github.com/SWE-574/SWE-574-3/wiki/Elicitation-Questions).
 
 ## Maintenance Notes
 
