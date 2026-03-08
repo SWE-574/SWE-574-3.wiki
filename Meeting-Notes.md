@@ -251,3 +251,133 @@ This separation allows the project to follow common best practices for authentic
 - Implement Authentication, Registration, and Onboarding user flows.
 - Add Image Upload functionality.
 - Update the Messaging system.
+
+
+## Date: March 8, 2026  
+**Course:** SWE 574  
+**Attendees:** Yasemin, Selman, Zeynep, Dicle, Yusuf  
+**Location:** Online  
+
+---
+
+## Agenda
+- Final Milestone 1 preparation
+- Customer presentation scenario planning
+- Presentation role confirmation
+- Pre-release preparation
+- Distribution of missing deliverable work
+
+---
+
+## Discussion Points
+
+### 1. Final Milestone 1 Preparation
+The team held a final preparation meeting before the Customer Milestone 1 presentation.
+
+The discussion focused on:
+- Ensuring the demo scenario works smoothly
+- Verifying that the core user flows are functional
+- Identifying last-minute issues that could affect the demo
+- Preparing a realistic user journey for the customer presentation
+
+The importance of presenting a **stable and understandable product flow** was emphasized.
+
+---
+
+### 2. Customer Presentation Scenario
+The team finalized the **Hive MVP presentation scenario** that demonstrates the main platform capabilities through a real-life use case.
+
+The scenario includes:
+
+- Forum discussions
+- Creating a group service offer
+- Users requesting a service
+- Automatic group chat creation
+- Mobile interaction during the service
+- Completing the transaction
+- Leaving reviews
+- Reporting inappropriate behavior
+- Admin moderation
+- Creating a community event
+
+The scenario centers around **users learning board games together** through a group service offer.
+
+---
+
+### 3. Presentation Role Distribution
+Roles for the presentation were finalized to support the scenario demonstration.
+
+| Member | Role |
+|------|------|
+| Yusuf | Presenter / Narrator |
+| Zeynep | User looking for help |
+| Selman | Interested participant |
+| Yasemin | Interested participant |
+| Dicle | Board game expert / Service provider |
+
+The presenter will guide the scenario while other members **act as platform users** interacting with the system.
+
+---
+
+### 4. Missing Deliverables Distribution
+The team reviewed the **Customer Milestone 1 Deliverables Specification** and identified missing sections.
+
+Work was distributed across members including:
+
+- Documentation sections for the milestone report
+- Weekly meeting notes
+- Links to UML diagrams in the wiki
+- Scenario and mockup references
+- Milestone reflection sections
+- Individual contribution summaries
+
+This ensured that remaining work was clearly assigned.
+
+---
+
+### 5. Pre-release Creation
+The team discussed preparation of the required **pre-release software version**.
+
+Planned steps included:
+
+- Preparing a clean project state for release
+- Creating a GitHub release with the required tag
+- Ensuring the software can be built and run correctly
+- Including instructions for deployment
+
+The required release configuration:
+
+Release Name: **0.1.0-alpha**  
+Tag Name: **customer-milestone-1**  
+Release Type: **Pre-release**
+
+The release will represent the **current MVP state demonstrated during the presentation**.
+
+---
+
+## Decisions Made
+- The Hive MVP demo will follow the **board game learning scenario**.
+- Presentation roles were finalized for the customer milestone.
+- Remaining milestone deliverables were distributed across team members.
+- A pre-release version of the software will be prepared before the presentation deadline.
+
+---
+
+## Action Items
+- Finalize the demo scenario flow.
+- Complete remaining documentation sections.
+- Prepare the pre-release version of the software.
+- Verify demo stability before the customer presentation.
+
+---
+
+## Summary
+This meeting focused on final preparations for the **Customer Milestone 1 presentation**.  
+The team finalized the presentation scenario, confirmed member roles for the live demo, distributed remaining deliverable tasks, and discussed the preparation of the required pre-release software version. The goal of the meeting was to ensure that both the **demo and milestone submission** would be complete and aligned with the instructor’s expectations.
+
+---
+
+## Open Issues & Pending Tasks
+- Final checks of documentation and wiki links are still required.
+- The pre-release package must include all required build and deployment instructions.
+- Demo stability must be verified before the presentation.
