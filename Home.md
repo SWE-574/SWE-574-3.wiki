@@ -61,7 +61,10 @@ This wiki is the central documentation hub for project requirements, scenarios, 
 | RAM | [RAM (RACI) Matrix](https://github.com/SWE-574/SWE-574-3/wiki/RAM-(RACI)-Matrix) |
 | Weekly reports & meeting notes | [Weekly Status Reports](https://github.com/SWE-574/SWE-574-3/wiki/Weekly-Status-Reports), [Meeting Notes](https://github.com/SWE-574/SWE-574-3/wiki/Meeting-Notes) |
 | Milestone report | Repo: `reports/m1_group3.md` |
-| Pre-release | Tag: `customer-milestone-1`, Release: `0.1.0-alpha` |
+| Repository (backend/frontend) | [SWE-574-3](https://github.com/SWE-574/SWE-574-3/) |
+| Repository (mobile) | [mobile-client](https://github.com/SWE-574/mobile-client) |
+| Pre-release (backend/frontend) | Tag: `customer-milestone-1`, Release: [0.1.0-alpha](https://github.com/SWE-574/SWE-574-3/releases/tag/customer-milestone-1) |
+| Pre-release (mobile) | Tag: `customer-milestone-1`, Release: [0.1.0-alpha](https://github.com/SWE-574/mobile-client/releases/tag/customer-milestone-1) |
 
 ## Document Purpose Map
 
