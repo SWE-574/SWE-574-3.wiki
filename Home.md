@@ -30,6 +30,38 @@ This wiki is the central documentation hub for project requirements, scenarios, 
 - [Course Notes](https://github.com/SWE-574/SWE-574-3/wiki/Course-Notes)
 - [Elicitation Questions](https://github.com/SWE-574/SWE-574-3/wiki/Elicitation-Questions)
 - [Issue Labels](https://github.com/SWE-574/SWE-574-3/wiki/Issue-Labels)
+- [Project Plan (Milestone 1)](https://github.com/SWE-574/SWE-574-3/wiki/Project-Plan-(Milestone-1))
+- [Communication Plan](https://github.com/SWE-574/SWE-574-3/wiki/Communication-Plan)
+- [RAM (RACI) Matrix](https://github.com/SWE-574/SWE-574-3/wiki/RAM-(RACI)-Matrix)
+- [Weekly Status Reports](https://github.com/SWE-574/SWE-574-3/wiki/Weekly-Status-Reports)
+- [Mockups and Storyboard Index](https://github.com/SWE-574/SWE-574-3/wiki/Mockups-and-Storyboard-Index)
+
+### Design (UML)
+
+- [Use Case Diagram](https://github.com/SWE-574/SWE-574-3/wiki/Use-Case-Diagram)
+- [Class Diagram — Core Domain Model](https://github.com/SWE-574/SWE-574-3/wiki/Class-Diagram-—-Core-Domain-Model-(The-Hive))
+- [Component Diagram — System Architecture](https://github.com/SWE-574/SWE-574-3/wiki/Component-Diagram-—-System-Architecture)
+- [Deployment Diagram — Docker Services](https://github.com/SWE-574/SWE-574-3/wiki/Deployment-Diagram-—-Docker-Services)
+- [State Diagram — Handshake Lifecycle](https://github.com/SWE-574/SWE-574-3/wiki/State-Diagram-—-Handshake-Lifecycle)
+- [State Diagram — Service Lifecycle](https://github.com/SWE-574/SWE-574-3/wiki/State-Diagram-—-Service-Lifecycle)
+- [Sequence Diagram — Offer/Need Handshake](https://github.com/SWE-574/SWE-574-3/wiki/Sequence-Diagram-—-Offer-Need-handshake-(initiate-→-approve-→-complete))
+- [Sequence Diagram — Event Join, Check-In, Complete](https://github.com/SWE-574/SWE-574-3/wiki/Sequence-Diagram-—-Event-Join-CheckIn-Complete)
+- [Sequence Diagram — Authentication Flow](https://github.com/SWE-574/SWE-574-3/wiki/Sequence-Diagram-—-Authentication-Flow)
+- [Activity Diagram — Evaluation Window Flow](https://github.com/SWE-574/SWE-574-3/wiki/Activity-Diagram-—-Evaluation-Window-Flow)
+
+### Milestone 1 Deliverables Matrix
+
+| Deliverable | Wiki / repo link |
+|-------------|------------------|
+| SRS | [Software Requirements Specification](https://github.com/SWE-574/SWE-574-3/wiki/Software-Requirements-Specification) (+ linked SRS modules above) |
+| Software Design (UML) | Design section above |
+| Scenarios and Mockups | [User Interactions & Scenarios](https://github.com/SWE-574/SWE-574-3/wiki/User-Interactions-&-Scenarios), [User Scenarios 1-to-1](https://github.com/SWE-574/SWE-574-3/wiki/User-Scenarios-1%E2%80%901), [Customer Milestone 1](https://github.com/SWE-574/SWE-574-3/wiki/Customer-Milestone-1), [Mockups and Storyboard Index](https://github.com/SWE-574/SWE-574-3/wiki/Mockups-and-Storyboard-Index) |
+| Project Plan | [Project Plan (Milestone 1)](https://github.com/SWE-574/SWE-574-3/wiki/Project-Plan-(Milestone-1)) |
+| Communication Plan | [Communication Plan](https://github.com/SWE-574/SWE-574-3/wiki/Communication-Plan) |
+| RAM | [RAM (RACI) Matrix](https://github.com/SWE-574/SWE-574-3/wiki/RAM-(RACI)-Matrix) |
+| Weekly reports & meeting notes | [Weekly Status Reports](https://github.com/SWE-574/SWE-574-3/wiki/Weekly-Status-Reports), [Meeting Notes](https://github.com/SWE-574/SWE-574-3/wiki/Meeting-Notes) |
+| Milestone report | Repo: `reports/m1_group3.md` |
+| Pre-release | Tag: `customer-milestone-1`, Release: `0.1.0-alpha` |
 
 ## Document Purpose Map
 
@@ -53,4 +85,4 @@ This wiki is the central documentation hub for project requirements, scenarios, 
 - When requirements change, update both SRS and related scenario pages to stay consistent.
 - Maintain traceability by keeping requirement IDs stable where possible.
 
-Last updated: **2026-03-07**
+Last updated: **2026-03-08**
