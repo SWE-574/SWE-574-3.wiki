@@ -1,5 +1,5 @@
 ---
-title: Sequence Diagram — Handshake Flow (Offer/Need)
+Sequence Diagram — Handshake Flow (Offer/Need)
 ---
 ```mermaid
 sequenceDiagram
