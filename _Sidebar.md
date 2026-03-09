@@ -34,5 +34,5 @@
   - [Weekly Status Reports](https://github.com/SWE-574/SWE-574-3/wiki/Weekly-Status-Reports)
 
 ---
+<img width="150" height="150" alt="Boğaziçi_Üniversitesi_Logo" src="https://github.com/user-attachments/assets/7bc5dfa5-df78-4072-8c54-d0c27e07e7e7" />
 
-![Boğaziçi Üniversitesi](https://github.com/SWE-574/SWE-574-3/wiki/Bo%C4%9Fazi%C3%A7i_%C3%9Cniversitesi_Logo.png)
