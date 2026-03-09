@@ -17,7 +17,7 @@
 
 Today we will demonstrate the **Hive platform** through a real-life scenario.
 
-Hive is a **time-banking platform** where users exchange services using **hours instead of money**.
+Hive is a **time-sharing platform** where users exchange services using **hours instead of money**.
 
 Users can:
 - Offer services
