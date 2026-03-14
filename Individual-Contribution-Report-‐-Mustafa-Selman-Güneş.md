@@ -1,4 +1,4 @@
-# Individual Contribution Report — Mustafa Selman Güneş
+# Individual Contribution Report- Mustafa Selman Güneş
 
 **Member:** Mustafa Selman Güneş (`sgunes16`, `citizenduck`)  
 **Project:** SWE-574-3 / The Hive
