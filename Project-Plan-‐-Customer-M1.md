@@ -36,11 +36,11 @@ High-level ownership aligns with the [RAM (RACI) Matrix](https://github.com/SWE-
 
 ## Acceptance gates for M1
 
-- [ ] Pre-release tag and release created.
-- [ ] Report `reports/m1_group3.md` complete with all sections and wiki links.
-- [ ] Docker-based run instructions verified by a fresh clone.
-- [ ] Demo covers implemented requirements; known limitations stated.
-- [ ] Individual contributions filled with GitHub evidence.
+- [x] Pre-release tag and release created.
+- [x] Report `reports/m1_group3.md` complete with all sections and wiki links.
+- [x] Docker-based run instructions verified by a fresh clone.
+- [x] Demo covers implemented requirements; known limitations stated.
+- [x] Individual contributions filled with GitHub evidence.
 
 ---
 
