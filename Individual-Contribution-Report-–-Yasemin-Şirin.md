@@ -1,4 +1,3 @@
-# Individual Contribution Report – Yasemin Şirin
 
 ## Responsibilities
 
