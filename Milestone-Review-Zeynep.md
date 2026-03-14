@@ -5,7 +5,11 @@ This report is a synthesis and reflection of your work so far. It should be base
 
 ### Project Overview
 
-**The Hive** is a community-driven time-banking and service exchange platform. Members offer and request skills and services — teaching a language, helping with a repair, organising a workshop — and the value of each exchange is tracked in time credits rather than money. The goal is to lower barriers to mutual aid and build trust within a community.
+**The Hive** is a community-driven time sharing and service exchange platform. Members offer and request skills and services — teaching a instrument, helping with a repair, organising a workshop — and the value of each exchange is tracked in time credits rather than money. The goal is to lower barriers to mutual aid and build trust within a community.
+
+For the next phase, we are adjusting both structure and scope. First, we will convert the project to a monorepo by bringing the mobile client into the main repository. Second, we will expand mobile contribution across the team, with several members taking smaller implementation tasks rather than full mobile ownership. Third, to present a more connected and stable scenario, we will reduce feature breadth in the next milestone and focus on tighter integration of the most important flows. Finally, we will begin designing and implementing the HiveMind Engine — a hybrid recommendation pipeline combining proximity-based filtering, semantic search, and a Hot Score ranking formula — alongside probabilistic re-ranking to ensure ecosystem fairness for new users.
+
+
 
 This report covers **Customer Milestone 1 (M1)**, delivered in March 2026 as part of the SWE 574 course. M1 represents the first pre-release of the platform, demonstrating end-to-end functionality across the core user journeys and providing a working deployment for the customer demo.
 
@@ -30,22 +34,6 @@ The following capabilities were implemented and verified through a full end-to-e
 | **Dockerised Deployment** | Full-stack deployment with Docker Compose (development and production configurations). A production environment is live and demo-ready. |
 
 > **Mobile client**: The React Native mobile app is scaffolded and partially functional but is not fully integrated for M1. It will be completed in a subsequent milestone.
-
-The demo scenario walks through a realistic time-banking exchange — a group of users discovering and learning board games from a community member — and exercises all of the above features in sequence.
-
----
-
-### Current Deployment State
-
-The platform is deployed using Docker Compose with three configurations:
-
-- **Local development**: infrastructure (database, cache, storage) runs in Docker; backend and frontend run natively for fast iteration
-- **Full Docker development**: entire stack containerised, matching production topology
-- **Production**: multi-stage build with HTTPS termination, Daphne ASGI server, and Nginx reverse proxy
-
-The technology stack is: Django 4.2 (backend API and WebSocket server), React 19 with TypeScript (web frontend), PostgreSQL 15 with PostGIS (relational data and geolocation), Redis 7 (caching and real-time channel layer), MinIO (file/image storage), and Nginx (reverse proxy).
-
-Setup and deployment instructions are documented in `DEPLOYMENT.md`. A `Makefile` provides short commands for common developer tasks (`make dev`, `make test`, `make setup-demo`, etc.).
 
 ---
 
@@ -125,7 +113,11 @@ Progress after M1 is grouped into five themes. Exact sequencing will be adjusted
 - Audit the alignment between frontend `user.is_admin` and backend `role == 'admin'` / `is_staff` checks to ensure no privilege escalation path exists at any boundary.
 - Review per-endpoint throttle policies and ensure sensitive write operations (profile update, password change) have stricter limits than safe read operations.
 
-**6. Customer Feedback Integration**
+**6. Search & Discovery — HiveMind Engine**
+- Design and implement a hybrid recommendation pipeline that combines proximity-based filtering, semantic search (via Wikidata tags), and a Hot Score ranking formula.
+- Introduce probabilistic re-ranking to ensure ecosystem fairness, giving new users visibility alongside established ones.
+
+**7. Customer Feedback Integration**
 - Gather structured feedback from the M1 demo.
 - Triage feedback into M2 requirements, distinguishing between must-have adjustments and enhancements for later milestones.
 - Update the SRS and project plan accordingly before committing to M2 scope.
