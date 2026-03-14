@@ -381,3 +381,86 @@ The team finalized the presentation scenario, confirmed member roles for the liv
 - Final checks of documentation and wiki links are still required.
 - The pre-release package must include all required build and deployment instructions.
 - Demo stability must be verified before the presentation.
+
+
+# Meeting Notes – SWE 574 Project Meeting
+
+**Date:** March 14, 2026  
+**Project:** The Hive 
+
+---
+
+# Attendees
+
+- Yasemin
+- Yusuf
+- Selman
+- Zeynep
+- Dicle
+
+---
+
+# Milestone Report Responsibilities
+
+| Section | Responsible |
+|-------|-------------|
+| A summary of the project status and any changes planned for moving forward | Zeynep |
+| A summary of the customer feedback and reflections | Yasemin |
+| List and status of deliverables | Yasemin |
+| Evaluation of the status of deliverables and its impact on the project plan (reflection) | Yusuf, Selman, Dicle |
+| Evaluation of tools and processes used to manage the team project | Yusuf, Selman, Dicle |
+| The requirements addressed in this milestone | Yusuf, Selman, Dicle |
+| Individual contributions | Yasemin, Zeynep, Yusuf, Selman, Dicle |
+
+---
+
+# Topics Discussed
+
+## MVP Presentation Review
+
+The team reviewed the **MVP presentation that was recently completed**.  
+Feedback and observations from the presentation were discussed, and the team reflected on how clearly the system functionality was demonstrated.
+
+The team agreed that presenting the system through a **real-life scenario** helped explain the platform effectively.
+
+---
+
+## Current Development Status
+
+The current status of the system was reviewed.  
+Team members shared updates regarding the components and features they are currently working on.
+
+The discussion focused on identifying remaining development tasks and improving certain features based on feedback.
+
+---
+
+## Feature Improvement Discussions
+
+The team discussed potential improvements for some of the platform features.
+
+Key ideas included:
+
+- Improving the **Event feature** to make event participation and scheduling clearer for users.
+- Evaluating whether **Group Offers should allow multiple date options** instead of forcing a single mandatory date.
+
+
+These ideas will be evaluated for implementation in the next development iterations.
+
+---
+
+# Next Steps
+
+- Continue development of the **Event feature**
+- Evaluate improvements for **Group Offer scheduling**
+- Prepare and organize the **milestone report sections**
+- Review deliverables and ensure they align with milestone requirements
+
+---
+
+# Action Items
+
+| Task | Responsible |
+|------|-------------|
+| Prepare milestone report sections | Assigned members |
+| Continue development of Event feature | Development team |
+| Evaluate improvements for Group Offers | Development team |
