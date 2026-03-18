@@ -63,7 +63,7 @@ This feature allows users to manage their profile information and view public pr
 | FR-02c | The system shall validate profile inputs before persisting updates. | High | |
 | FR-02d | The public profile view shall hide sensitive fields such as email, role internals, and security metadata. | High | Privacy |
 | FR-02e | The profile shall display account status and role badge where applicable. | Medium | |
-| FR-02f | Admin users shall be able to modify role or status according to admin permissions. | High | Admin-only |
+| FR-02f | Admin users shall be able to modify user account status according to admin permissions. | High | Admin-only; role assignment is governed by FR-03d |
 
 ### Nonfunctional Requirements
 
@@ -105,7 +105,6 @@ This feature provides moderation and governance tools for platform operators. It
 |---|---|---|---|
 | NFR-03a | Security | Admin endpoints shall require admin authorization on the backend regardless of client state. | High |
 | NFR-03b | Reliability | Audit logs shall be append-only and retained according to policy. | High |
-| NFR-03c | Performance | Admin searches and moderation actions shall respond within 2 seconds under normal load. | High |
 
 ---
 
@@ -665,6 +664,7 @@ This feature defines cancellation rules, accountability, and abuse prevention fo
 - Given event has participants and cancellation occurs more than 24 hours before start, cancellation shall be penalty-free.
 - Given event has participants and cancellation occurs within 24 hours, cancellation shall be allowed but penalty shall apply.
 - Given user accumulates three NO-SHOW entries in rolling 90 days, quota-limited join access shall be suspended for 14 days.
+- Given an admin opens penalty management, the system shall provide a dedicated penalty-events list that includes reason, active start, active end, and status.
 
 ### Functional Requirements
 
@@ -675,7 +675,7 @@ This feature defines cancellation rules, accountability, and abuse prevention fo
 | FR-18c | Organizer shall be able to cancel event within 24 hours before start time; system shall apply late-cancellation penalty automatically. | High | Allowed-with-penalty |
 | FR-18d | Late-cancellation penalty shall disable organizer's ability to create new events for 30 days while not affecting offer or request features. | High | Event-only ban |
 | FR-18e | Users with three NO-SHOW statuses in a rolling 90-day window shall be prevented from joining quota-limited events for 14 days. | High | No-show penalty |
-| FR-18f | The system shall record penalty events with reason and active period and expose them to admins. | High | Admin visibility |
+| FR-18f | The system shall record penalty events with reason and active period and expose them to admins through a dedicated penalty-events listing contract. | High | Admin visibility; explicit fields: reason, active_from, active_until, is_active |
 
 ### Nonfunctional Requirements
 
@@ -698,7 +698,7 @@ This feature defines discovery interface structure, resilience, curation tools, 
 ### Acceptance Criteria
 - Given homepage opens, marketplace, community, and discussions tabs shall be available.
 - Given user is offline, active handshakes and joined events shall remain readable from cache.
-- Given moderator pins content, featured placements shall reflect curation priorities.
+- Given an authorized platform operator pins or showcases content, featured placements shall reflect curation priorities.
 - Given location-based discovery, default radius and privacy constraints shall be enforced.
 
 ### Functional Requirements
@@ -707,7 +707,7 @@ This feature defines discovery interface structure, resilience, curation tools, 
 |---|---|---|---|
 | FR-19a | Homepage shall provide three primary tabs: Marketplace, Community, and Discussions. | High | IA |
 | FR-19b | Mobile client shall cache active handshakes and joined events for offline access to essential details. | High | Offline |
-| FR-19c | Moderators shall be able to pin or showcase selected events in featured sections from admin interfaces. | High | Curation |
+| FR-19c | Authorized platform operators (admin role; optional moderator role if configured) shall be able to pin or showcase selected events in featured sections from admin interfaces. | High | Curation |
 | FR-19d | Discovery feeds shall prioritize listings within 10 km of user location by default. | High | Proximity |
 | FR-19e | Users shall be able to follow other users; followed-user activity shall receive feed boost. | Medium | Social |
 | FR-19f | Search ranking shall use weighted matching in this order: title, tag semantics, social proximity. | High | Weighted search |
@@ -741,7 +741,8 @@ This feature defines discovery interface structure, resilience, curation tools, 
 | **Participants & Roles** | Requester | The user seeking a service and responsible for the hour transfer upon exchange completion. |
 | **Participants & Roles** | Organizer | The user who creates and manages an event, including attendance verification and lifecycle transitions. |
 | **Participants & Roles** | Participant | A user who has joined an event. |
-| **Participants & Roles** | Admin / Moderator | A platform operator with elevated permissions granting access to the admin panel, user management, content moderation, and audit logs. |
+| **Participants & Roles** | Admin | A platform operator role with elevated permissions granting access to the admin panel, user management, content moderation, and audit logs. |
+| **Participants & Roles** | Moderator | Optional platform operator role. When enabled, moderator permissions shall be explicitly defined by RBAC policy; otherwise moderation duties are performed by admins. |
 | **Participants & Roles** | RBAC (Role-Based Access Control) | The authorization model ensuring users can only access features and data permitted by their assigned role. |
 | **Exchange & Handshake** | Exchange | A bilateral service interaction between a provider and a requester, progressing through defined states from PENDING to COMPLETED or CANCELLED. |
 | **Exchange & Handshake** | Handshake | The structured protocol governing service detail submission, requester review, and completion confirmation between exchange parties. Covers remote (dual-confirmation) flows. |
