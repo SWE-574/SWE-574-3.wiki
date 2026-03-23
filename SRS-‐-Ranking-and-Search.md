@@ -57,3 +57,23 @@ The system shall calculate a **Similarity Score** for recurring events. If an ev
 - **FR-VER-01 (Dual-Factor Attendance):** Attendance verification requires **both** a successful QR code scan and a **GPS proximity check**; the user must be within 100m of the event's defined PostGIS coordinates for the scan to be valid.
     
 - **FR-NOT-01 (Proximity Push):** The system may trigger push notifications for "Hot Events" or "Urgent Needs" when a user is within 2km of the listing.
+
+M1 FR to FR Matrix for Requirements
+
+
+| Requirement                                    | Backend     | Web     | Mobile  | Main Gap                                                                                |
+| ---------------------------------------------- | ----------- | ------- | ------- | --------------------------------------------------------------------------------------- |
+| FR-DIS-01 Multi-Entity Dashboard               | Partial     | Partial | Partial | No strict Marketplace/Community/Discussions homepage IA as specified                    |
+| FR-DIS-02 Offline Resilience (mobile)          | N/A         | N/A     | Missing | No offline cache for active handshakes, joined events, QR/location instructions         |
+| FR-DIS-03 Curation Layer (Pin/Showcase)        | Implemented | Partial | Missing | Backend event pin exists; no full Featured/Showcase product experience in clients       |
+| FR-DIS-04 Proximity Discovery (10km default)   | Partial     | Partial | Missing | 10km behavior depends on lat/lng input; not consistently enforced end-to-end            |
+| FR-DIS-05 Social Integration (Follow)          | Missing     | Missing | Missing | No follow graph model/API/UI and no followed-user highlight                             |
+| FR-RANK-01 Service Hot Score (1-to-1)          | Partial     | Partial | Partial | Formula variables and usage differ from SRS wording and exposure                        |
+| FR-RANK-02 Event/Group Hot Score (1-to-many)   | Partial     | Missing | Missing | Event ranking behavior does not fully match SRS formula in discovery feed               |
+| FR-RANK-03 Filling the Gap Multiplier          | Partial     | Partial | Missing | Event multiplier present, but group offer coverage and UX labeling are incomplete       |
+| FR-RANK-04 Recency/Frequency Decay             | Missing     | Missing | Missing | No weekly decay model tied to recurring-event growth                                    |
+| FR-SEA-01 Weighted Semantic Search             | Partial     | Partial | Partial | No explicit weighted hierarchy (title/tag/social proximity)                             |
+| FR-SEA-02 Graph-Powered Recommendations        | Missing     | Missing | Missing | No graph-driven recommendation pipeline                                                 |
+| FR-VIS-01 PostGIS Privacy Blur                 | Partial     | Partial | Missing | Backend fuzzing exists, but wording/behavior consistency and mobile flow are incomplete |
+| FR-VER-01 Dual-Factor Attendance (QR+GPS 100m) | Missing     | Missing | Missing | Check-in flow lacks dual verification controls                                          |
+| FR-NOT-01 Proximity Push (2km)                 | Missing     | Partial | Missing | Notification system exists, but no geofence/proximity push logic                        |
