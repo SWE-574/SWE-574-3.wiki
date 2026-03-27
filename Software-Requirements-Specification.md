@@ -792,4 +792,48 @@ This feature defines discovery interface structure, resilience, curation tools, 
 | **Discovery & Chat** | Group chat thread | A shared real-time messaging channel at the offer level, open to all participants whose exchanges are in ACCEPTED state. |
 | **Discovery & Chat** | WebSocket | The real-time transport protocol used for chat message delivery and exchange state change notifications. |
 
+# Feature 20 - Follow System
 
+## Description
+
+This feature enables users to follow and unfollow other users, view follower and following lists, and optionally receive updates from followed users. It supports social interaction and user discovery within the platform.
+
+## User Story
+
+As a user, I want to follow other users so that I can keep track of their activities and stay connected within the community.
+
+## Acceptance Criteria
+
+- Given a user views another user's profile, the system shall allow them to follow or unfollow that user.
+- Given a user follows another user, the system shall update the follower and following counts accordingly.
+- Given a user unfollows a user, the system shall update the follower and following counts accordingly.
+- Given a user opens their profile, the system shall display follower and following lists.
+- Given a user tries to follow the same user twice, the system shall prevent duplicate follow relationships.
+- Given a user tries to follow themselves, the system shall prevent this action.
+
+---
+
+## Functional Requirements
+
+| ID      | Requirement                                                                 | Priority | Notes |
+|--------|-----------------------------------------------------------------------------|----------|------|
+| FR-20a | A user shall be able to follow another user.                                 | High     |      |
+| FR-20b | A user shall be able to unfollow a previously followed user.                 | High     |      |
+| FR-20c | The system shall maintain follower and following relationships.              | High     |      |
+| FR-20d | The system shall display follower and following counts on user profiles.     | Medium   |      |
+| FR-20e | The system shall allow users to view lists of followers and following users. | Medium   |      |
+| FR-20f | The system shall prevent duplicate follow relationships.                     | High     | Data integrity |
+| FR-20g | The system shall prevent users from following themselves.                    | High     | Validation |
+| FR-20h | The system shall update follower and following counts after a successful follow action. | Medium | UX consistency |
+| FR-20i | The system shall update follower and following counts after a successful unfollow action. | Medium | UX consistency |
+
+---
+
+## Nonfunctional Requirements
+
+| ID       | Type        | Description                                                                 | Priority |
+|---------|------------|-----------------------------------------------------------------------------|----------|
+| NFR-20a | Performance | Follow and unfollow operations shall complete within 2 seconds under normal load. | High     |
+| NFR-20b | Consistency | Follower and following counts shall remain consistent across all views.      | High     |
+| NFR-20c | Security    | Users shall only be able to manage their own follow and unfollow actions.    | High     |
+| NFR-20d | Usability   | Follow and unfollow actions shall be easily accessible from profile views.   | Medium   |
