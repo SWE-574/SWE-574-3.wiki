@@ -371,18 +371,21 @@ This feature provides real-time messaging for exchange coordination. It includes
 | ID | Requirement | Priority | Notes |
 |---|---|---|---|
 | FR-10a | Upon exchange creation in PENDING, the system shall open a private requester-provider chat thread automatically. | High | Private |
-| FR-10b | The system shall auto-send an opening message on behalf of requester when the private thread is created. | High | Private |
+| FR-10b | The system shall auto-send and persist an opening message on behalf of requester when the private thread is created; this opening message shall be emitted to authorized chat members via the private chat WebSocket channel in the same flow. | High | Private |
 | FR-10c | Private chat threads shall remain accessible after COMPLETED or CANCELLED states. | High | Private |
-| FR-10d | For group offers, a group chat thread shall exist at offer level; only participants whose exchanges are ACCEPTED shall be members. | High | Group |
+| FR-10d |For group offers:
+(a) for One-Time schedules, a group chat thread shall exist at offer level;
+(b) for Recurrent schedules, group chat shall be session-scoped per occurrence (session_id/scheduled occurrence).
+Only participants whose exchanges are ACCEPTED for the relevant scope (offer/session) shall be members. | High | Group |
 | FR-10e | Group offer participants shall retain independent private threads with provider; participants shall not access each other's private threads. | High | Security |
-| FR-10f | Chat messages shall be delivered in real time through WebSocket transport. | High | Both |
+| FR-10f | All chat messages (including system auto-opening messages and user-sent messages) shall be delivered in real time through WebSocket transport to authorized members of the corresponding private/group channel. | High | Both |
 
 ### Nonfunctional Requirements
 
 | ID | Type | Description | Priority |
 |---|---|---|---|
 | NFR-10a | Performance | Chat messages shall be delivered within 1 second under normal load. | High |
-| NFR-10b | Security | Only authorized conversation members shall read or send messages in that thread. | High |
+| NFR-10b | Security | Chat history shall survive reconnects and temporary network interruptions.  | High |
 | NFR-10c | Reliability | Chat history shall survive reconnects and temporary network interruptions. | High |
 
 ---
