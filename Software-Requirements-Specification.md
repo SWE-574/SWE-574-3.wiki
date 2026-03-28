@@ -168,7 +168,7 @@ This feature allows members to publish services they can provide. Offers can be 
 | FR-05b | A registered user shall be able to upload one or more images for an offer. | Medium | |
 | FR-05c | A registered user shall be able to configure group offers by setting participant quota greater than 1. | High | Group |
 | FR-05d | The system shall enforce required fields and reject invalid payloads with field-level errors. | High | Validation |
-| FR-05e | The owner shall be able to edit their own offer while the listing is active, including cases where related applications or interest records exist, until the first exchange reaches COMPLETED state. | High | Service editing |
+| FR-05e | The owner shall be able to edit their own offer while the listing is active, including cases where related applications or interest records exist, until the first exchange reaches APPROVED state. | High | Service editing |
 | FR-05f | When an offer edit is saved and related applicants exist, the system shall notify affected applicants in-app in real time with a summary of changed fields. | High | Notification |
 | FR-05g | The owner shall be able to cancel their own offer only when there are no PENDING or ACCEPTED exchanges. | High | |
 | FR-05h | The system shall require a confirmation step before cancellation. | Medium | |
@@ -212,7 +212,7 @@ This feature allows members to publish requests for help. Time hours are reserve
 | FR-06b | A registered user shall be able to upload one or more images for a request. | Medium | |
 | FR-06c | Before request creation, the system shall verify available hours are greater than or equal to request duration. | High | Time Share |
 | FR-06d | Upon request creation, the system shall reserve hours equal to request duration from the requester's available balance. | High | Time Share |
-| FR-06e | The owner shall be able to edit their own request while the listing is active, including cases where related applications or interest records exist, until the first exchange reaches COMPLETED state. | High | Service editing |
+| FR-06e | The owner shall be able to edit their own request while the listing is active, including cases where related applications or interest records exist, until the first exchange reaches APPROVED state. | High | Service editing |
 | FR-06f | When a request edit is saved and related applicants exist, the system shall notify affected applicants in-app in real time with a summary of changed fields. | High | Notification |
 | FR-06g | A user shall be able to respond to a request, creating a PENDING exchange where the responder becomes provider. | High | |
 | FR-06h | The owner shall be able to cancel their own request only if no exchange has been initiated. | High | |
