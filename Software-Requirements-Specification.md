@@ -624,12 +624,17 @@ This feature defines ranking and scoring formulas for service and event contexts
 
 ### User Story
 > As a user, I want ranking to represent both quality and relevance so that trustworthy and useful listings are easier to discover.
+> As a user, I want the discovery feed to surface relevant and trustworthy listings fairly, including new providers and people in my network — so that the platform remains diverse and useful over time.
 
 ### Acceptance Criteria
 - Service and event scores shall be calculated with separate formulas.
 - Event scoring shall not use event duration as a denominator variable.
 - Scores shall update after evaluation window closure.
 - Capacity urgency and recency logic shall influence listing ranking.
+- Given a discovery feed request, 20% of requests shall include at least one listing from a low-history provider.
+- Given the same reputation inputs, a provider with more total interactions shall rank higher than one with fewer.
+- Given a search query, services from users the requester has transacted with shall appear higher.
+- Given a discovery feed response, distance values shall be rounded to 500m unless a handshake is accepted.
 
 ### Functional Requirements
 
@@ -643,6 +648,10 @@ This feature defines ranking and scoring formulas for service and event contexts
 | FR-17f | Recurring listings lacking attendance or completion growth shall receive weekly 10 percent ranking decay to prevent stale dominance. | Medium | Recency |
 | FR-17g | Search ranking shall weight title match above tags and social proximity in default ordering. | High | Search weight |
 | FR-17h | Score recalculations shall execute after Feature 16 window closure and update profile aggregates. | High | Processing |
+| FR-17i | The system shall route approximately 80% of discovery feed requests to high-score results and 20% to listings from users with fewer than a configurable number of completed transactions. | High | Thompson Sampling; exploration threshold is a Django setting |
+| FR-17j | Service Hot Score numerators shall use the Wilson Score lower-bound confidence interval instead of raw positive reputation counts. | High | Prevents low-volume users from outranking high-volume providers; z=1.96 |
+| FR-17k | The system shall compute a social neighbour set for authenticated users (up to 2 hops via completed handshakes) and apply a 0.5 weight boost to search results from users in that set. | Medium | Anonymous users receive boost of 0; result cached per user with configurable TTL |
+| FR-17l | Distance values in discovery feed responses shall be rounded to the nearest 500m for services where no accepted handshake exists between the requester and the provider. | High | Real PostGIS distance still used internally for ranking and proximity filtering |
 
 ### Nonfunctional Requirements
 
@@ -651,6 +660,9 @@ This feature defines ranking and scoring formulas for service and event contexts
 | NFR-17a | Performance | Ranking queries shall return sorted results within 1 second under normal load. | High |
 | NFR-17b | Reliability | Formula execution shall be deterministic for identical inputs. | High |
 | NFR-17c | Transparency | Score inputs and update timestamps shall be auditable for support and moderation use. | Medium |
+| NFR-17d | Fairness | The exploration bucket shall be configurable without a code deploy; the 80/20 split and transaction threshold shall be Django settings. | High |
+| NFR-17e | Privacy | Provider exact coordinates shall never be derivable from repeated feed distance queries prior to handshake acceptance. | High |
+| NFR-17f | Performance | Social neighbour graph lookup shall complete within 200ms for a user with up to 500 transaction partners; result shall be cached. | Medium |
 
 ---
 
