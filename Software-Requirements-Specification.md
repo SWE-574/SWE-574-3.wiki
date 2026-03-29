@@ -722,7 +722,7 @@ This feature defines discovery interface structure, resilience, curation tools, 
 |---|---|---|---|
 | FR-19a | Homepage shall provide three primary tabs: Marketplace, Community, and Discussions. | High | IA |
 | FR-19b | Mobile client shall cache active handshakes and joined events for offline access to essential details. | High | Offline |
-| FR-19c | Authorized platform operators (admin role; optional moderator role if configured) shall be able to pin or showcase selected events in featured sections from admin interfaces. | High | Curation |
+| FR-19c | Authorized platform operators (moderator role with different levels) shall be able to pin or showcase selected events in featured sections from admin interfaces. | High | Curation |
 | FR-19d | Discovery feeds shall prioritize listings within 10 km of user location by default. | High | Proximity |
 | FR-19e | Users shall be able to follow other users; followed-user activity shall receive feed boost. | Medium | Social |
 | FR-19f | Search ranking shall use weighted matching in this order: title, tag semantics, social proximity. | High | Weighted search |
