@@ -720,7 +720,7 @@ This feature defines discovery interface structure, resilience, curation tools, 
 
 | ID | Requirement | Priority | Notes |
 |---|---|---|---|
-| FR-19a | Homepage shall provide three primary tabs: Marketplace, Community, and Discussions. | High | IA |
+| FR-19a | The platform shall provide a dedicated event discovery page where users can browse, filter, and search Event-type listings independently of offers and needs. | High | IA |
 | FR-19b | Mobile client shall cache active handshakes and joined events for offline access to essential details. | High | Offline |
 | FR-19c | Authorized platform operators (moderator role with different levels) shall be able to pin or showcase selected events in featured sections from admin interfaces. | High | Curation |
 | FR-19d | Discovery feeds shall prioritize listings within 10 km of user location by default. | High | Proximity |
@@ -729,6 +729,9 @@ This feature defines discovery interface structure, resilience, curation tools, 
 | FR-19g | Recommendation engine shall support graph-based signals such as friend-of-friend and shared interaction history. | Medium | Graph |
 | FR-19h | In-person listing maps shall apply 500m blur until ACCEPTED status and then reveal precise coordinates to authorized participants only. | High | Privacy |
 | FR-19i | Attendance verification for events shall require both valid QR scan and proximity check within 100m of event coordinates when GPS checks are enabled. | High | Dual-factor |
+| FR-19j | Authorized platform operators shall be able to pin forum topics to the top of their category feed from the admin interface. | High | Already implemented; formalises existing behaviour in ForumTopic.is_pinned |
+| FR-19k | The system shall support an optional sub-moderator role; when enabled via configuration, moderator-role users shall be able to pin events and forum topics and shall have their actions recorded in the audit log. | Medium | Resolves FR-19c ambiguity; not yet implemented |
+| FR-19l | Event check-in shall only be available within a configurable window before the event start time; the default window is 24 hours. | High | Already implemented in EventHandshakeService.checkin(); formalises the lockdown window |
 
 ### Nonfunctional Requirements
 
@@ -737,7 +740,8 @@ This feature defines discovery interface structure, resilience, curation tools, 
 | NFR-19a | Performance | Initial discovery feed shall load within 2 seconds under normal load. | High |
 | NFR-19b | Reliability | Offline cache shall gracefully recover and resync when connectivity returns. | High |
 | NFR-19c | Security | Precise geolocation data shall be access-controlled and encrypted in transit. | High |
-
+| NFR-19d | Security | QR tokens issued for event check-in shall be single-use and shall expire at event start time. | High |
+| NFR-19e | Privacy | Participant GPS coordinates submitted during check-in shall not be stored; they shall be used only for the proximity check and discarded. | High |
 ---
 
 ## Glossary
