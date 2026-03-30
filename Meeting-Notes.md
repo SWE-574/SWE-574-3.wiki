@@ -464,3 +464,108 @@ These ideas will be evaluated for implementation in the next development iterati
 | Prepare milestone report sections | Assigned members |
 | Continue development of Event feature | Development team |
 | Evaluate improvements for Group Offers | Development team |
+
+
+---
+
+# Meeting Notes – SWE 574 Project Meeting
+
+**Date:** March 27, 2026
+**Project:** The Hive
+
+---
+
+# Attendees
+
+- Yasemin
+- Selman
+- Zeynep
+- Dicle
+- Yusuf
+
+---
+
+# Agenda
+
+- Requirements review and validation process
+- Assignment of requirements to team members
+- Progress check on implemented features
+- Mobile client gap analysis
+
+---
+
+# Discussion Points
+
+## Requirements Review & Validation Process
+
+The team agreed that all system requirements must be reviewed and validated before the upcoming milestone deadline.
+
+The process defined:
+- Each requirement will be assigned to a responsible team member.
+- The responsible member will review the requirement and verify whether it has been **fully implemented** in the system.
+- Related functionality will be **tested** by the reviewer.
+- If any requirement is **missing or incomplete**, the reviewer must create a new GitHub issue describing the problem.
+- If the requirement **lacks sufficient testing**, a separate test issue must be created to track adding automated or manual tests.
+
+---
+
+## Requirements Assignment by Feature
+
+Requirements were distributed across team members as follows:
+
+| Feature | Assignee |
+|---------|----------|
+| Feature 1 | @mzyavuz |
+| Feature 2 | @yaseminsirin |
+| Feature 3 | @mzyavuz |
+| Feature 4 | @mzyavuz |
+| Feature 5 | @sgunes16 |
+| Feature 6 | @sgunes16 |
+| Feature 7 | @sgunes16 |
+| Feature 8 | @sgunes16 |
+| Feature 9 | @sgunes16 |
+| Feature 10 | @yusufizzetmurat |
+| Feature 11 | @yusufizzetmurat |
+| Feature 12 | @yusufizzetmurat |
+| Feature 13 | @sgunes16 |
+| Feature 14 | @mzyavuz |
+| Feature 15 | @mzyavuz |
+| Feature 16 | @mzyavuz |
+| Feature 17 | @yusufizzetmurat |
+| Feature 18 | @mzyavuz + @yaseminsirin |
+| Feature 19 | @yusufizzetmurat |
+
+---
+
+## Mobile Client Gap Analysis
+
+**@diclenaz7** was assigned the responsibility of reviewing **all missing features from the mobile client perspective** and creating GitHub issues for any functionality that is absent or incomplete on mobile.
+
+This ensures the mobile application is tracked separately, as some backend-complete features may still lack full mobile implementation.
+
+---
+
+# Decisions Made
+
+- All system requirements must be reviewed and validated before the milestone deadline.
+- Each reviewer is responsible for creating GitHub issues for any missing implementation or test coverage gaps.
+- @dicle will review the mobile client specifically and open issues for all mobile-side gaps.
+
+---
+
+# Action Items
+
+| Task | Responsible |
+|------|-------------|
+| Review assigned requirements and verify implementation | @mzyavuz, @yaseminsirin, @sgunes16, @yusufizzetmurat |
+| Create GitHub issues for any missing/incomplete implementations | All members |
+| Create GitHub issues for any missing/insufficient tests | All members |
+| Review all mobile client gaps and create GitHub issues | @dicle |
+
+---
+
+# Summary
+
+This meeting focused on establishing a structured **requirements review and validation process** ahead of the milestone deadline. All system requirements were distributed among team members, each of whom is responsible for verifying implementation completeness and test coverage. @dicle was additionally assigned to audit the mobile client for feature gaps and track them through new GitHub issues.
+
+---
