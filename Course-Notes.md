@@ -122,3 +122,26 @@ Milestone Management: Set clear milestones and document what has been completed 
 Status Assessment: Conduct regular evaluations to see what was overlooked or not initially accounted for.
 
 Inferences: Record and present the key takeaways and conclusions reached during the process.
+
+
+# 30.03.2026 - Software Project Guidelines & Course Notes
+
+## 1. Customer Presentation Fundamentals
+Requirements, design, planning, and elicitation remain critical — these fundamentals are still essential even at the customer presentation stage.
+
+## 2. Elicitation & Feature Clarifications
+Messaging Constraint: Messaging will only be allowed through services. Users will NOT be able to send direct messages to someone they simply follow — communication must happen in the context of a service interaction.
+
+## 3. Recommendation Algorithm
+Follow Relationships: Users that someone follows are highly important signals and must be heavily utilized within the recommendation algorithm.
+
+Service History: Past interactions with services — such as tags used, people involved, etc. — are also critical inputs for the recommendation engine. Prior service engagement must be factored into recommendations.
+
+## 4. Demo Data Quality
+Realistic Data: The demo must contain a realistic and sufficient amount of data — services, people, reviews, messages, and all other entities must be populated meaningfully.
+
+No Test Artifacts: Any test users, test data, or placeholder entries (e.g., "test", "test user", "fdsafads") must be completely removed before the demo.
+
+Scenario-Aligned Data: All data present in the demo must be coherent with and support the demo scenario. Irrelevant or inconsistent data undermines the presentation.
+
+Scenario Reset Capability: The system must support the ability to reset the demo scenario and start fresh if needed.
