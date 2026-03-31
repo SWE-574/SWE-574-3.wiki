@@ -6,7 +6,7 @@ It uses a unified feature template and resolves prior conflicts and duplicates.
 ## Feature 1 - Login / Authentication
 
 ### Description
-This feature provides secure access control, session management, and role-based authorization. It defines login, logout, optional registration and password reset, and route protection behavior for users and admins.
+This feature provides secure access control, session management, and role-based authorization. It defines login, logout, registration, password reset, and route protection behavior for users and admins.
 
 ### User Story
 > As a visitor or member, I want secure authentication and correct access boundaries so that I can safely use the platform features I am permitted to access.
@@ -22,19 +22,19 @@ This feature provides secure access control, session management, and role-based 
 
 | ID | Requirement | Priority | Notes |
 |---|---|---|---|
-| FR-01a | A user shall be able to log in with email or username and password. | High | |
-| FR-01b | Upon successful login, the system shall create an authenticated session using secure cookies or JWT and redirect to the requested route or default landing page. | High | |
+| FR-01a | A user shall be able to log in with email and password. | High | Username login is not supported; email is the sole login identifier. |
+| FR-01b | Upon successful login, the system shall create an authenticated session using JWT issued as HttpOnly cookies and redirect to the requested route or default landing page. | High | |
 | FR-01c | A user shall be able to log out; the system shall invalidate the session and redirect to a public page. | High | |
 | FR-01d | The system shall enforce route protection for authenticated and admin-only areas. | High | RBAC |
-| FR-01e | The system shall support user registration with unique email and username constraints when registration is enabled. | Medium | Optional |
-| FR-01f | The system shall support password reset via expiring email token when password reset is enabled. | Medium | Optional |
+| FR-01e | The system shall support user registration with a unique email constraint. | High | |
+| FR-01f | The system shall support password reset via expiring email token. | High | |
 
 ### Nonfunctional Requirements
 
 | ID | Type | Description | Priority |
 |---|---|---|---|
 | NFR-01a | Security | Passwords shall be hashed using industry-standard algorithms and never stored in plaintext. | High |
-| NFR-01b | Security | Authentication responses shall not reveal whether username or password was incorrect. | High |
+| NFR-01b | Security | Authentication responses shall not reveal whether the email is unknown or the password is incorrect. | High |
 | NFR-01c | Performance | Login and logout operations shall complete within 2 seconds under normal load. | High |
 | NFR-01d | Reliability | Session state shall persist across page refreshes until expiration or logout. | High |
 
