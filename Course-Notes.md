@@ -145,3 +145,30 @@ No Test Artifacts: Any test users, test data, or placeholder entries (e.g., "tes
 Scenario-Aligned Data: All data present in the demo must be coherent with and support the demo scenario. Irrelevant or inconsistent data undermines the presentation.
 
 Scenario Reset Capability: The system must support the ability to reset the demo scenario and start fresh if needed.
+
+
+# 06.04.2026 - Software Project Guidelines & Course Notes
+
+## 1. Mobile-First UX Design
+Design UX by leveraging the unique advantages of mobile devices — a pocket-sized tool that can display maps, send messages, and capture photos on the spot.
+
+## 2. Photo Sharing as a Community Driver
+Photo sharing is essential for fostering community growth. For example, if a user posted a cookie-baking service and shared a photo of the freshly baked cookies with tea visible in the background, another user might think "this kind of activity would be great for a Saturday" — and be motivated to use the app. Organic, real-life photos drive engagement and discovery far more effectively than plain text.
+
+## 3. Handshake Flow Must Be Seamless on Both Platforms
+The full handshake process (the end-to-end lifecycle of a service interaction) must feel fluid and well-designed on both mobile and web. A smooth handshake UX gives users a positive feeling, encourages them to share what they've provided/received through the app, and strengthens the community.
+
+## 4. Prompt Post-Service Reviews
+Reviews should be written immediately after a service is completed, while the experience is still fresh. The longer users wait, the less detail and genuine emotion they can recall. Earlier reviews are more detailed, more impactful, and more useful for the community.
+
+## 5. Transaction History Page UX
+The personal transaction history page (visible only to the user) is equally important from a UX perspective. A user who has been on the platform for years should be able to explore:
+- Which services they received or provided
+- What reviews they wrote or received
+- Who they interacted with
+- What photos they uploaded
+- How many hours they gave and received per month/year
+
+**Visualization:** Graphs are more effective than plain lists for showing this kind of historical data.
+
+**Filtering:** Collapsing all filters into a single button (years, reviews, events, etc.) simplifies the page and makes it much easier to navigate.

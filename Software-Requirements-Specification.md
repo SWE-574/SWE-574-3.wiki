@@ -536,7 +536,7 @@ This feature defines bilateral post-transaction evaluation for service exchanges
 | FR-14c | Negative trait selections shall be stored for score calculation but shall not be publicly displayed on profiles. | High | Privacy |
 | FR-14d | Service receiver and provider shall be able to submit optional text review comments. | Medium | Optional comment |
 | FR-14e | Submitted service evaluations shall attach to the related completed exchange and remain auditable. | High | Traceability |
-| FR-14f | Service Hot Score shall be recalculated when evaluation window closes per Feature 16 and Feature 17 rules. | High | Score pipeline |
+
 
 ### Nonfunctional Requirements
 
@@ -572,7 +572,6 @@ This feature defines post-vent organizer evaluation by verified attendees and pr
 | FR-15d | When organizer marks event COMPLETED, remaining CHECK-IN participants shall be transitioned to NO-SHOW automatically. | High | Lifecycle |
 | FR-15e | Event evaluation comments shall be optional and, when provided, publicly visible on organizer profile under event history. | Medium | Transparency |
 | FR-15f | Event trait submissions shall affect only Event Hot Score and shall not affect Service Hot Score. | High | Score isolation |
-| FR-15g | The system shall apply no-show penalty rules defined in Feature 18. | High | Penalty link |
 
 ### Nonfunctional Requirements
 
@@ -605,7 +604,7 @@ This feature defines strict timing rules for evaluation submission and publicati
 | FR-16b | Evaluation submission shall be rejected after window expiration for the related entity. | High | Lock |
 | FR-16c | Submitted evaluations shall be finalized and published at window close, not before. | High | Publish timing |
 | FR-16d | Non-reciprocal submissions shall be allowed; if only one party submits, that submission shall still be processed and published at window close. | High | Asymmetric |
-| FR-16e | Score recalculation jobs for Service Hot Score and Event Hot Score shall execute at evaluation window close using finalized submissions. | High | Batch update |
+| FR-16e | Score recalculation jobs for Users' Karma shall execute at evaluation window close using finalized submissions. | High | Batch update |
 
 ### Nonfunctional Requirements
 
