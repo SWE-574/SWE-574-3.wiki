@@ -536,6 +536,8 @@ This feature defines bilateral post-transaction evaluation for service exchanges
 | FR-14c | Negative trait selections shall be stored for score calculation but shall not be publicly displayed on profiles. | High | Privacy |
 | FR-14d | Service receiver and provider shall be able to submit optional text review comments. | Medium | Optional comment |
 | FR-14e | Submitted service evaluations shall attach to the related completed exchange and remain auditable. | High | Traceability |
+| FR-14f | Users shall be able to attach up to 3 photos (JPG, PNG, GIF, or WebP; max 10 MB each) to a review comment during or after trait submission, within the open evaluation window. | Medium | Photo attachment |
+| FR-14g | Review photos shall be stored in object storage and displayed as thumbnails on the service detail page; clicking a thumbnail shall open a full-screen lightbox viewer. | Medium | Photo display |
 
 
 ### Nonfunctional Requirements
@@ -545,6 +547,7 @@ This feature defines bilateral post-transaction evaluation for service exchanges
 | NFR-14a | Security | Only users party to a completed exchange shall submit evaluations for that exchange. | High |
 | NFR-14b | Reliability | Evaluation submissions shall be idempotent per user per exchange. | High |
 | NFR-14c | Usability | Evaluation forms shall clearly indicate mandatory and optional inputs. | Medium |
+| NFR-14d | Usability | Photo upload errors shall not block evaluation submission; the system shall save the evaluation and notify the user of the upload failure separately. | Medium |
 
 ---
 
@@ -572,6 +575,8 @@ This feature defines post-vent organizer evaluation by verified attendees and pr
 | FR-15d | When organizer marks event COMPLETED, remaining CHECK-IN participants shall be transitioned to NO-SHOW automatically. | High | Lifecycle |
 | FR-15e | Event evaluation comments shall be optional and, when provided, publicly visible on organizer profile under event history. | Medium | Transparency |
 | FR-15f | Event trait submissions shall affect only Event Hot Score and shall not affect Service Hot Score. | High | Score isolation |
+| FR-15g | Attendees shall be able to attach up to 3 photos to an event evaluation comment, subject to the same constraints as FR-14f. | Medium | Photo attachment |
+| FR-15h | Event evaluation reviews shall be visible immediately after submission and shall not be suppressed by blind-review rules, as the organizer does not submit a reciprocal evaluation. | High | Visibility |
 
 ### Nonfunctional Requirements
 
