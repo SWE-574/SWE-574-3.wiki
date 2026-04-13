@@ -7,14 +7,14 @@
 ## Characters
 
 ### 1. Zeynep — Organizer / Presenter
-- **Profile:** Math Teacher. One of the architects behind the Kovan project.
+- **Profile:** Math Teacher. One of the architects behind the Hive project.
 - **Family:** Married, has a 5-year-old daughter. Highly values neighborhood culture for her daughter's development and socialization.
 - **Role:** Creates the event, brings the community together, and demonstrates the application's **Organizer** cycle.
 
 ### 2. Ayşe — Participant 1
 - **Profile:** Works at an architecture office, has a demanding work schedule. Prone to creative projects and handicrafts.
 - **Family:** Has a 6-year-old son.
-- **Role:** A social and supportive participant who discovers the event on Kovan and takes on the face painting task.
+- **Role:** A social and supportive participant who discovers the event on Hive and takes on the face painting task.
 
 ### 3. Burak — Participant 2
 - **Profile:** An entrepreneur working on e-commerce infrastructures and a new lighting brand. Practical, quick to find solutions for logistical issues. His spacious car makes material transport easy.
@@ -27,7 +27,7 @@
 - **Role:** A user who wants to participate but cannot come due to a last-minute crisis — tests the application's **No-Show** rule.
 
 ### 5. Moderator — System Narrator
-- **Role:** Facilitates transitions between characters on stage and explains the **State Machine** rules and technical architecture behind Kovan to the jury.
+- **Role:** Facilitates transitions between characters on stage and explains the **State Machine** rules and technical architecture behind Hive to the jury.
 
 ---
 
@@ -36,9 +36,9 @@
 
 **Moderator:** "Today, we are going to an event created by Zeynep to see Hive's potential in the neighborhood."
 
-**Zeynep:** "My daughter has turned 5, and I want her to experience the joy of the old holidays. I opened the Kovan app and created an April 23rd Festival in Göktürk Özgecan Aslan Park. I set the capacity to 20 children/families. In the description, I wrote: *'We will play street games, we are doing this by imece (cooperation/communal effort).'*"
+**Zeynep:** "My daughter has turned 5, and I want her to experience the joy of the old holidays. I opened the Hive app and created an April 23rd Festival in Göktürk Özgecan Aslan Park. I set the capacity to 20 children/families. In the description, I wrote: *'We will play street games, we are doing this by imece (cooperation/communal effort).'*"
 
-**Ayşe:** "While browsing the Kovan app, I saw this event within a **500-meter blurred area**. The concept is fantastic! I immediately press the **JOIN** button for my 6-year-old son."
+**Ayşe:** "While browsing the Hive app, I saw this event within a **500-meter blurred area**. The concept is fantastic! I immediately press the **JOIN** button for my 6-year-old son."
 
 **Burak:** "I also say **JOIN** to participate with my two daughters."
 
@@ -60,9 +60,9 @@
 ## Scene 2: Last 24 Hours and Check-in Window
 **Simulation Date: April 22, 14:00**
 
-**Moderator:** "Time has quickly passed. There are exactly 24 hours left until the event. Kovan's most critical mechanism is activated: the **Check-in Window** opens.
+**Moderator:** "Time has quickly passed. There are exactly 24 hours left until the event. Hive's most critical mechanism is activated: the **Check-in Window** opens.
 
-> *Why does Kovan have a Check-in status at all?*
+> *Why does Hive have a Check-in status at all?*
 >
 > Think about it from the organizer's perspective: Zeynep bought materials and arranged the park space for a specific number of families. If half the participants silently drop out on the last day, the event falls apart. The Check-in step — available only in the final 24 hours before the event — forces participants to make a conscious, active confirmation: *'I am definitely coming.'* This transforms a soft RSVP into a binding commitment. It also enables the No-Show tracking system: anyone who checked in but did not appear is automatically flagged by the State Machine, creating accountability and discouraging casual sign-ups that waste organizers' effort. The event is now **locked** — the right to cancel has ended."
 
@@ -103,13 +103,13 @@
 ## Scene 5: Instant Evaluation and Conclusion
 **Simulation Date: April 23, 17:05**
 
-**Ayşe:** "Just as we are leaving the park, a notification drops from Kovan: *'Event completed, would you like to evaluate it?'* While the excitement is still fresh, I immediately open the app and evaluate Zeynep as the organizer."
+**Ayşe:** "Just as we are leaving the park, a notification drops from Hive: *'Event completed, would you like to evaluate it?'* While the excitement is still fresh, I immediately open the app and evaluate Zeynep as the organizer."
 
 **Moderator:** "Notice the evaluation traits Ayşe sees: **Well-organized, Engaging, Welcoming** on the positive side, and **Disorganized, Boring, Unwelcoming** on the negative side.
 
 > *Why these six specific traits, and not generic stars?*
 >
-> Kovan uses separate evaluation systems for services and events because they measure fundamentally different things. A one-to-one skill exchange — say, a plumber fixing your sink — deserves traits like Punctual, Helpful, and Kind. But a community event is judged by a completely different standard. Did the organizer make every family feel like they belonged there? That is **Welcoming**. Did the activities hold the children's attention for three hours? That is **Engaging**. Did the schedule, materials, and space come together seamlessly? That is **Well-organized**. These three dimensions map directly onto how Kovan calculates the **Event Hot Score** — which determines how prominently an event surfaces in neighborhood discovery feeds. A well-organized and welcoming organizer earns higher visibility for their future events. The negative counterparts (**Disorganized, Boring, Unwelcoming**) are kept private — only visible to the organizer — so the system incentivizes improvement without public shaming."
+> Hive uses separate evaluation systems for services and events because they measure fundamentally different things. A one-to-one skill exchange — say, a plumber fixing your sink — deserves traits like Punctual, Helpful, and Kind. But a community event is judged by a completely different standard. Did the organizer make every family feel like they belonged there? That is **Welcoming**. Did the activities hold the children's attention for three hours? That is **Engaging**. Did the schedule, materials, and space come together seamlessly? That is **Well-organized**. These three dimensions map directly onto how Hive calculates the **Event Hot Score** — which determines how prominently an event surfaces in neighborhood discovery feeds. A well-organized and welcoming organizer earns higher visibility for their future events. The negative counterparts (**Disorganized, Boring, Unwelcoming**) are kept private — only visible to the organizer — so the system incentivizes improvement without public shaming."
 
 **Ayşe:** "I give Zeynep the **'Welcoming'** and **'Well-organized'** traits. And I want to share this memory — I instantly upload the photo of that wonderful moment I captured during the kids' sack race to the review!"
 
@@ -131,19 +131,19 @@
 
 **Zeynep (Closing Remarks):**
 
-> "Kovan is not just an event finding application — it is a **digital bridge** that brings together families or individuals who live in a neighborhood, have similar lifestyles, and are looking for a reliable community. Thanks to our rules like Check-in and No-Show, planned events do not fall through; and with instant evaluations and shared photos, the neighborhood's digital memory is also created. Thank you for listening."
+> "Hive is not just an event finding application — it is a **digital bridge** that brings together families or individuals who live in a neighborhood, have similar lifestyles, and are looking for a reliable community. Thanks to our rules like Check-in and No-Show, planned events do not fall through; and with instant evaluations and shared photos, the neighborhood's digital memory is also created. Thank you for listening."
 
 ---
 
 ## Turkish version 
 1. Zeynep (Organizatör - Sunucu)
-Profil: Matematik Öğretmeni. Kovan projesinin arkasındaki mimarlardan biri.
+Profil: Matematik Öğretmeni. Hive projesinin arkasındaki mimarlardan biri.
 Aile: Evli, 5 yaşında bir kızı var. Kızının gelişimi ve sosyalleşmesi için mahalle kültürünü çok önemsiyor.
 Rolü: Etkinliği oluşturan, topluluğu bir araya getiren ve uygulamanın "Organizer" döngüsünü sergileyen kişi.
 2. Ayşe (Katılımcı 1)
 Profil: Mimarlık ofisinde çalışıyor, yoğun bir iş temposu var. Yaratıcı projelere ve el işlerine yatkın.
 Aile: 6 yaşında bir oğlu var.
-Rolü: Kovan'da etkinliği keşfedip yüz boyama görevini üstlenen, sosyal ve destekleyici katılımcı.
+Rolü: Hive's etkinliği keşfedip yüz boyama görevini üstlenen, sosyal ve destekleyici katılımcı.
 3. Burak (Katılımcı 2)
 Profil: E-ticaret altyapıları ve yeni bir aydınlatma markası üzerine çalışan bir girişimci. Pratik, lojistik konularda hızlı çözüm üreten biri. Arabası geniş olduğu için malzeme taşımak onun için kolay.
 Aile: 5 ve 7 yaşlarında iki kızı var.
@@ -153,7 +153,7 @@ Profil: Kurumsal bir şirkette finans analisti. Hafta sonu ve tatil planlarını
 Aile: 4 yaşında bir oğlu var.
 Rolü: Etkinliğe katılmak isteyen ancak son dakika gelişen bir kriz nedeniyle gelemeyen ve uygulamanın "No-Show" kuralını test eden kullanıcı.
 5. Moderatör (Sistem Anlatıcı)
-Rolü: Sahnede karakterler arası geçişi sağlayan, Kovan'ın arkasında çalışan "State Machine" kurallarını ve teknik mimariyi jüriye anlatan teknik kişi.
+Rolü: Sahnede karakterler arası geçişi sağlayan, Hive arkasında çalışan "State Machine" kurallarını ve teknik mimariyi jüriye anlatan teknik kişi.
 
 ### 🎬 Demo Senaryosu: Göktürk'te 23 Nisan Şenliği
 (Demo sunumu sırasında tarihlerin üzerinden hızlıca geçildiği, simüle edilmiş bir zaman akışı kullanılır.)
