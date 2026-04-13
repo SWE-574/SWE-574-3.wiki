@@ -34,7 +34,7 @@
 ## Scene 1: Discovery and Cooperation (İmece)
 **Simulation Date: April 15**
 
-**Moderator:** "Today, we are going to an event created by Zeynep to see Kovan's potential in the neighborhood. According to the system status, the event is currently in the **EDITABLE** stage."
+**Moderator:** "Today, we are going to an event created by Zeynep to see Hive's potential in the neighborhood."
 
 **Zeynep:** "My daughter has turned 5, and I want her to experience the joy of the old holidays. I opened the Kovan app and created an April 23rd Festival in Göktürk Özgecan Aslan Park. I set the capacity to 20 children/families. In the description, I wrote: *'We will play street games, we are doing this by imece (cooperation/communal effort).'*"
 
