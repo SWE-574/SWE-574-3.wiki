@@ -2,7 +2,7 @@ Member: M.Zeynep Çakmakcı (mzyavuz)
 
 Responsibilities:
 - Admin panel completions: user profile detail view and role assignment (FR-03b, FR-03d)
-- Test gap analysis and implementation across Features 1, 3, 4, 14, 15, 16, 17 (authentication, admin panel, forum, service evaluation, event evaluation, evaluation window rules, ranking)
+- Test gap analysis and implementation across Features 1, 3, 4, 14, 15, 16 (authentication, admin panel, forum, service evaluation, event evaluation, evaluation window rules)
 - Full forum module implementation in the mobile client (FR-04, React Native)
 - Event review improvements: visibility fixes and photo attachment support in reviews
 - Report handling fixes (report flow for services and events, event participant removal)
@@ -113,5 +113,5 @@ Additional information:
 - **Forum sort bug fix:** While writing the forum E2E tests in PR #346, identified and fixed a backend bug in `ForumTopicViewSet` where the "most active" sort was not correctly ordering results. The fix was included in the same PR alongside the tests.
 - **Inline forum topic editing (backend):** Implemented inline editing for forum topics including server-side validation in serializers, discovered during the mobile forum implementation work (included in PR #346 scope).
 - **Customer Milestone 2 demo scenario:** Designed and wrote the full demo scenario for the Customer Milestone 2 presentation (wiki: `Milestone-2-scenario.md`), collaborating with Selman and Yusuf on the implementation. The scenario covers characters, scenes, and end-to-end user flows demonstrated during the April 14 presentation. Enhanced it the day before the demo with detailed check-in window explanation and evaluation trait walkthroughs.
-- **SRS updates:** Updated `Software-Requirements-Specification.md` to document the new photo attachment requirement for reviews/evaluations (Apr 11), and refined login/registration/password-reset requirements and evaluation score recalculation rules (Apr 7).
+- **SRS updates:** Updated `Software-Requirements-Specification.md` to document the new photo attachment requirement for reviews/evaluations (Apr 11), and refined login/registration/password-reset requirements and event evaluation score recalculation rules (Apr 7).
 - **Meeting and course notes:** Documented the March 27 team meeting notes (requirements review process and feature assignments) and contributed two rounds of course notes covering customer presentation fundamentals, mobile-first UX design principles, recommendation algorithm details, and feature clarifications (Mar 30, Apr 7).
