@@ -7,11 +7,12 @@ To successfully balance immediate geographic relevance, semantic intent, establi
 ---
 
 ## 2. Phase 1: Spatio-Temporal Filtering & Indexing
-Before any complex heuristics or machine learning calculations occur, the system geographically and temporally filters the data to ensure physical viability for the community.
+Before any heuristic or scoring runs, the system geographically and temporally filters the candidate pool to listings the requester can actually act on.
 
-* **Proximity-Based Discovery:** By default, the recommendation feed prioritizes listings within a 10km radius of the user's current GPS location.
-* **PostGIS Privacy Blur:** To protect users, the engine calculates real distances using PostGIS but strictly transmits a 500m "fuzzed" radius to the client frontend until a handshake is accepted.
-* **Recency & Frequency Decay:** The system calculates a Similarity Score for recurring events. If an event occurs frequently but lacks "Verified Attendance" growth, its ranking weight is mathematically decayed by 10% weekly to ensure fresh content remains visible to the community.
+* **Proximity-Based Discovery:** The feed prioritises listings within a 10km radius of the user's current GPS location by default; the radius is overridable per request.
+* **PostGIS Privacy Blur:** Real distances are computed in PostGIS but the frontend only ever receives a 500m fuzzed radius until a handshake is accepted.
+* **Capacity and Time Filters:** Listings at 100% capacity are excluded (not actionable). Events whose `scheduled_time` is in the past are excluded.
+* **Recurring Stale Flag (was: 10% weekly decay):** Earlier drafts proposed a 10% weekly decay of `hot_score` for recurring listings without engagement growth. That was rejected after customer feedback that established services with quiet weeks were vanishing from the feed. The current model leaves `hot_score` untouched and instead flags stale recurring services with `is_stale_recurring=True` (set by a daily job comparing the last 7-day completion count against the prior 7-day window). The flag is consumed by Phase 3 as one of the exploration sub-buckets, so stale services rotate back into the feed periodically rather than being permanently buried.
 
 ---
 
@@ -19,26 +20,54 @@ Before any complex heuristics or machine learning calculations occur, the system
 Once candidates are geographically filtered, the system calculates their base ranking value using predefined semantic weights and the platform's core economic engine: the "Hot Score."
 
 ### 3.1 Weighted Semantic & Social Search
-The search engine processes explicit user queries based on a strict weighted hierarchy:
-1. **Title Match (Weight 1.0):** Direct keyword matching via BM25/TF-IDF.
-2. **Wikidata Tag Match (Weight 0.8):** Semantic vector matching using Wikidata categories to understand the intent behind the query.
-3. **Social Proximity (Weight 0.5):** Utilizing a Graph Database structure, the engine tracks user transactions to map relationships and boosts services based on "Friends-of-Friends" interactions.
+Explicit search queries are scored by match-quality tier, with ties broken by Hot Score:
+
+1. **Title match — weight 1.0:** Direct keyword match against the listing title.
+2. **Wikidata Tag match — weight 0.8:** Semantic match against the Wikidata tags attached to the listing.
+3. **Description match — weight 0.4:** Substring match against the listing body.
+4. **Social Proximity — weight 0.5 (placeholder):** Reserved for the follow-graph boost. The constant is wired through to the search code but evaluates to `0.0` until the social graph (FR-DIS-05) ships.
 
 ### 3.2 The Hot Score Engine
-The platform dynamically calculates a Hot Score to balance quality and impact, separating standard 1-to-1 services from 1-to-Many events to prevent formula dilution.
+Two separate formulas run in Phase 2: one for 1-to-1 listings (Offers and Needs), one for 1-to-Many Events. Splitting them was deliberate — Events fill against a hard date and want a short relevance window, while Offers and Needs accumulate value over time.
 
-* **Service Hot Score (1-to-1):** Prioritizes established quality and successful exchanges using the formula: $Score_{Service} = (HoursExchanged + 2)^{1.5} \times (PositiveRep - NegativeRep + Comments)$. 
-  > **Note:** Negative traits are strictly hidden from public profiles but are secretly used in this backend calculation.
-* **Event & Group Hot Score (1-to-Many):** To prevent the "Long Event Penalty" where a long duration artificially dilutes the score, the duration variable is fixed. The isolated formula is: $Score_{Event} = (1 + 2)^{1.5} \times (Avg(PositiveTraits) - Avg(NegativeTraits)) + VerifiedParticipants$.
-* **The "Filling the Gap" Multiplier:** To maximize community utility, the system applies a 1.5x mathematical boost to any listing (Event or Group Offer) that has reached 75% capacity but is not yet full, officially flagging it as "Urgent: Last Spots".
+* **Service Hot Score (Offers and Needs):** A product of three factors:
+
+  ```
+  Score_service = Quality × Activity × CapacityMultiplier
+
+  Quality            = WilsonLowerBound(positive_rep, positive_rep + negative_rep)
+  Activity           = log2(2 + HoursExchanged) + 0.5 × log2(2 + comment_count)
+  CapacityMultiplier = 1.5 if 0.75 ≤ accepted/max_participants < 1.0 (group Offers); else 1.0
+  ```
+
+  - `HoursExchanged` is the sum of `provisioned_hours` over completed handshakes for *this* service. Not time-since-creation, not the owner's lifetime exchanges.
+  - `Quality` uses the Wilson lower bound at `z = 1.96` so a small sample of perfect ratings cannot outrank a large sample of strong-but-imperfect ratings. See §4.
+  - `Activity` is log-scaled. A service with ten times the exchanges of another scores roughly twice as high, not thirty times — sublinear, deliberate, and prevents the "rich get richer" runaway that an exponent in earlier drafts produced.
+  - **No time-decay term.** Customer feedback rejected an earlier draft that decayed score by `exp(-days_since_last_engagement / 14)`. Established services with quiet weeks were being buried with no path back. Rotation of long-lived listings is Phase 3's job (see §4), not Phase 2's.
+  - Negative traits are hidden from public profiles but contribute to the backend Quality calculation.
+
+* **Event Hot Score:** Velocity-based, not lifetime-based:
+
+  ```
+  Score_event = log2(2 + RSVPs_last_7d) × OrganiserQuality × CapacityMultiplier
+  ```
+
+  - `RSVPs_last_7d` is the count of `accepted` / `checked_in` / `attended` handshakes created in the past 7 days. An event filling fast this week dominates one that drew the same crowd over a year.
+  - `OrganiserQuality` is the Wilson bound on the organiser's *Event-only* reputation. A great workshop runner is not penalised for never having posted an Offer; conversely, a strong Offer reputation does not artificially inflate that user's Events.
+
+* **The "Filling the Gap" Multiplier:** Listings between 75% and 99% fill receive a `1.5x` multiplier on their Hot Score, surfacing them as "Urgent: Last Spots." Applies to Events and to Group Offers (`max_participants > 1`); solo Offers and Needs are not capacitated and never receive the boost. A 100% full listing drops back to `1.0x` and is removed by the Phase 1 capacity filter anyway.
 
 ---
 
 ## 4. Phase 3: Probabilistic Re-Ranking & Ecosystem Fairness
-A purely deterministic system (like the Hot Score) creates a "rich get richer" loop where established users dominate the feed. The HiveMind engine mitigates this using probabilistic statistics to integrate new users.
+A purely deterministic Phase 2 creates a "rich get richer" loop: established providers dominate the top of every feed and new arrivals never get organic visibility. Phase 3 is the structural fix.
 
-* **Probabilistic User Visibility:** The recommendation algorithm utilizes probability and statistics to highlight new users while still predictably rewarding power users (frequent service providers).
-* **Algorithmic Implementation (Multi-Armed Bandit Routing):** The system employs an exploration vs. exploitation routing model (e.g., Thompson Sampling). 
-    * **Exploitation (80% routing):** Routes standard traffic to listings with the highest calculated Hot Scores and highest Semantic matches.
-    * **Exploration (20% routing):** Deliberately boosts listings from users with zero or low transaction histories, allowing them to gain visibility, complete handshakes, and begin accumulating Karma and positive traits.
-* **Karma & Trait Confidence Interval:** To ensure fairness in the Reputation component of the Hot Score, the system evaluates the accumulation of positive traits and Karma points using a lower-bound confidence interval (e.g., Wilson Score). This prevents a new user who received a few positive traits (like "Punctual" and "Helpful") on a single exchange from mathematically outranking a power user who has consistently earned a high Karma score and hundreds of positive traits over many verified transactions.
+* **Per-request exploration coin flip.** With probability `RANKING_EXPLORATION_RATE` (default `0.20`), one slot in the feed is replaced with an exploration candidate. The slot is at a fixed configurable index (default position 5), so admins debugging "why is X here?" know what they're looking at. Randomisation is per-request, not per-session — a single random pick must not be pinned across viewers, so cache layers skip when exploration is enabled.
+
+* **Three exploration sub-buckets, sampled uniformly.** The exploration candidate is drawn from one of three pools, picked at random per request:
+
+    1. **Cold-start providers.** Owners with fewer than `RANKING_COLDSTART_THRESHOLD` (default `5`) lifetime completed handshakes. Gives new providers a path to visibility before they have any rep to score on.
+    2. **Under-shown quality services.** Services with `Quality ≥ RANKING_UNDERSHOWN_QUALITY_THRESHOLD` (default `0.4`) that have had no completed handshake in the last `RANKING_UNDERSHOWN_STALE_DAYS` (default `14`) days. This is the structural answer to the customer concern that established services with quiet weeks were getting buried under Phase 2 alone — they now have a guaranteed rotation slot.
+    3. **Stale recurring services.** Services flagged by the daily `check_recurring_growth` job (see §2). This replaces the rejected 10%-weekly-decay design — instead of penalising stale recurrings, we route them through exploration.
+
+* **Wilson-Bounded Reputation (used inside Phase 2's Quality factor).** Reputation in both Hot Score formulas is the Wilson lower-bound at 95% confidence (`z = 1.96`) of the positive-trait ratio, not the raw count. A provider with 3/3 positives scores around `0.29`; a provider with 95/100 scores around `0.93`. A small lucky sample cannot outrank a large reliable one. The function returns `0.0` for zero observations — no signal, not an undefined ratio. Negative traits remain hidden from public profiles but contribute to the backend calculation.
