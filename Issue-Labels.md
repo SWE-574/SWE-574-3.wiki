@@ -17,7 +17,7 @@ help wanted |	Extra attention is needed
 initialization |	Initial project setup and configuration tasks
 invalid |	This doesn't seem right
 javascript | Pull requests that update javascript code
-mobil-app | Related to mobile-client 
+mobil-app | Related to the mobile client (mobile-client/ in the monorepo) 
 p0: critical | Highest priority. Must be fixed immediately. Blocks release or core functionality.
 p1: high | High priority. Important feature or major bug that should be addressed in the current sprint.
 p2: medium | Medium priority. General tasks or minor bugs that need to be handled soon but aren't urgent.

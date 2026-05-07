@@ -2,8 +2,7 @@
 
 Documentation for **The Hive**, the SWE 574 group project: a community-driven offer / request / event platform with ranking, search, handshake, chat, and post-transaction evaluation.
 
-- Repository (backend, frontend): [SWE-574-3](https://github.com/SWE-574/SWE-574-3)
-- Repository (mobile): [mobile-client](https://github.com/SWE-574/mobile-client)
+- Repository: [SWE-574-3](https://github.com/SWE-574/SWE-574-3) - backend, frontend, and mobile in one monorepo (mobile was merged in after M1).
 - Deployment: [apiary.selmangunes.com](https://apiary.selmangunes.com/)
 
 ## Getting started
