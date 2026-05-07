@@ -418,7 +418,7 @@ This feature allows members to organize events without any hour exchange. Event 
 | FR-11g | Organizer shall generate event QR code for attendance verification during event runtime. | High | Attendance |
 | FR-11h | CHECK-IN participants scanning valid QR in allowed window shall transition to ATTENDED. | High | Attendance |
 | FR-11i | Organizer shall be able to manually mark CHECK-IN participants as ATTENDED as fallback when QR scanning fails. | High | Manual override |
-| FR-11j | Organizer shall be able to mark event as COMPLETED; ATTENDED participants shall transition to COMPLETED. | High | Lifecycle |
+| FR-11j | Organizer shall be able to mark event as COMPLETED; ATTENDED participants shall transition to COMPLETED, and any remaining CHECK-IN participants shall be swept to NO-SHOW (see FR-15d). | High | Lifecycle |
 | FR-11k | Participant cancellation shall be allowed only before check-in window opens. | High | |
 | FR-11l | Organizer event cancellation shall require reason input and notify JOINED and CHECK-IN participants. | High | |
 | FR-11m | Cancelled events shall be removed from public discovery feeds. | High | Visibility |
@@ -624,18 +624,18 @@ This feature defines strict timing rules for evaluation submission and publicati
 ## Feature 17 - Ranking and Hot Score
 
 ### Description
-This feature defines ranking and scoring formulas for service and event contexts. Service and event scores are explicitly separated to prevent long-vent dilution and preserve fair comparability.
+This feature defines the ranking pipeline for service and event listings. Service and event scores are calculated by distinct formulas that share three building blocks (Quality, Activity, CapacityMultiplier) but use different inputs so an event with no completed-hours history is not penalised against a long-running service. The pipeline runs in three phases: candidate filtering, Hot Score scoring, and a probabilistic re-rank that mixes exploration candidates into a small share of feed requests so newcomers, under-shown providers, and stale-recurring listings remain discoverable.
 
 ### User Story
 > As a user, I want ranking to represent both quality and relevance so that trustworthy and useful listings are easier to discover.
-> As a user, I want the discovery feed to surface relevant and trustworthy listings fairly, including new providers and people in my network — so that the platform remains diverse and useful over time.
+> As a user, I want the discovery feed to surface relevant and trustworthy listings fairly, including new providers and people in my network - so that the platform remains diverse and useful over time.
 
 ### Acceptance Criteria
 - Service and event scores shall be calculated with separate formulas.
 - Event scoring shall not use event duration as a denominator variable.
 - Scores shall update after evaluation window closure.
-- Capacity urgency and recency logic shall influence listing ranking.
-- Given a discovery feed request, 20% of requests shall include at least one listing from a low-history provider.
+- Capacity urgency and stale-flag logic shall influence listing ranking.
+- Given a discovery feed request, the configured share of requests shall include one exploration listing drawn from cold-start, under-shown, or stale-recurring providers.
 - Given the same reputation inputs, a provider with more total interactions shall rank higher than one with fewer.
 - Given a search query, services from users the requester has transacted with shall appear higher.
 - Given a discovery feed response, distance values shall be rounded to 500m unless a handshake is accepted.
@@ -645,28 +645,30 @@ This feature defines ranking and scoring formulas for service and event contexts
 | ID | Requirement | Priority | Notes |
 |---|---|---|---|
 | FR-17a | The system shall maintain separate score variables: Service Hot Score and Event Hot Score. | High | Isolation |
-| FR-17b | Service Hot Score formula shall be: (PositiveRep - NegativeRep + CommentCount) / ((HoursExchanged + 2) ^ 1.5). | High | Service formula |
-| FR-17c | Event Hot Score formula shall be: (AvgPositiveTraits - AvgNegativeTraits + VerifiedParticipants) / ((1 + 2) ^ 1.5). | High | Event formula |
-| FR-17d | Event duration shall not be used as denominator input for Event Hot Score. | High | Conflict resolution |
-| FR-17e | Listings at or above 75 percent capacity and below full capacity shall receive urgency multiplier 1.5 in ranking. | High | Filling-the-gap |
-| FR-17f | Recurring listings lacking attendance or completion growth shall receive weekly 10 percent ranking decay to prevent stale dominance. | Medium | Recency |
-| FR-17g | Search ranking shall weight title match above tags and social proximity in default ordering. | High | Search weight |
+| FR-17b | Service Hot Score shall be calculated as `Score_service = Quality × Activity × CapacityMultiplier × NewcomerBoost`, where `Quality = WilsonLowerBound(positive_rep, positive_rep + negative_rep)` with z = 1.96, `Activity = log2(2 + HoursExchanged) + 0.5 × log2(2 + comment_count)`, `CapacityMultiplier = 1.5×` for an Event or group Offer (`max_participants > 1`) at 75-99% capacity and 1.0× otherwise, and `NewcomerBoost = 1.2×` when the listing owner's account is younger than 30 days. | High | Service formula (v2.1, 2026-05). NewcomerBoost is applied probabilistically per `RANKING_NEWCOMER_BOOST_PROBABILITY` (default 0.2); CapacityMultiplier per `RANKING_CAPACITY_BOOST_PROBABILITY` (default 0.5). |
+| FR-17c | Event Hot Score shall be calculated as `Score_event = log2(2 + RSVPs_last_7d) × OrganiserQuality × CapacityMultiplier`, where `OrganiserQuality` is the Wilson lower bound on Event-only reputation for the organiser and `RSVPs_last_7d` counts handshakes in `accepted | checked_in | attended` created in the last seven days. | High | Event formula (v2b). Velocity-based, scoped to event reputation only. |
+| FR-17d | Event duration shall not be used as a denominator input for Event Hot Score. | High | Conflict resolution |
+| FR-17e | Listings at or above 75 percent capacity and below 100 percent capacity shall receive urgency multiplier 1.5 in ranking; full listings shall not be boosted. The multiplier applies to Events and group Offers only. Solo Offers and Needs (`max_participants ≤ 1`) shall never receive this multiplier. | High | Filling-the-gap |
+| FR-17f | Recurring listings whose completed-handshake count over the last 7 days is less than or equal to the prior 7-day count shall be flagged `is_stale_recurring`. The flag does not decay `hot_score`; it routes the listing into the Phase 3 exploration bucket (FR-17i). The flag shall be re-evaluated at most once every 7 days per service. | Medium | Replaces the earlier 10% weekly decay. |
+| FR-17g | Search ranking shall weight title match above tags above description above social proximity in default ordering. | High | Search weight |
 | FR-17h | Score recalculations shall execute after Feature 16 window closure and update profile aggregates. | High | Processing |
-| FR-17i | The system shall route approximately 80% of discovery feed requests to high-score results and 20% to listings from users with fewer than a configurable number of completed transactions. | High | Thompson Sampling; exploration threshold is a Django setting |
-| FR-17j | Service Hot Score numerators shall use the Wilson Score lower-bound confidence interval instead of raw positive reputation counts. | High | Prevents low-volume users from outranking high-volume providers; z=1.96 |
-| FR-17k | The system shall compute a social neighbour set for authenticated users (up to 2 hops via completed handshakes) and apply a 0.5 weight boost to search results from users in that set. | Medium | Anonymous users receive boost of 0; result cached per user with configurable TTL |
-| FR-17l | Distance values in discovery feed responses shall be rounded to the nearest 500m for services where no accepted handshake exists between the requester and the provider. | High | Real PostGIS distance still used internally for ranking and proximity filtering |
+| FR-17i | After Hot Score ordering, with probability `RANKING_EXPLORATION_RATE` (default 0.20) per request, the slot at index `RANKING_EXPLORATION_INDEX` (default 5) shall be replaced by a candidate drawn uniformly from three buckets: cold-start providers (fewer than `RANKING_COLDSTART_THRESHOLD` lifetime completed handshakes, default 5), under-shown high-quality providers (`Quality ≥ RANKING_UNDERSHOWN_QUALITY_THRESHOLD` (default 0.4) with no completion in the last `RANKING_UNDERSHOWN_STALE_DAYS` (default 14) days), and stale-recurring listings flagged per FR-17f. The coin flip is per request, not per session. | High | Three-bucket exploration; replaces the earlier 80/20 wording. |
+| FR-17j | Service Hot Score numerators shall use the Wilson Score lower-bound confidence interval instead of raw positive reputation counts. | High | Prevents low-volume users from outranking high-volume providers; z=1.96. Codified in FR-17b. |
+| FR-17k | The system shall compute a social neighbour set for authenticated users (up to 2 hops via completed handshakes) and apply a 0.5 weight boost to search results from users in that set. | Medium | Anonymous users receive boost of 0; result cached per user with configurable TTL. |
+| FR-17l | Distance values in discovery feed responses shall be rounded to the nearest 500m for services where no accepted handshake exists between the requester and the provider. | High | Real PostGIS distance still used internally for ranking and proximity filtering. |
+| FR-17m | For authenticated viewers, the discovery feed shall add a personalisation term on top of `hot_score`, composed of: (a) tag overlap (Jaccard with viewer skills, including parent QID), (b) follow affinity (1.0 first-degree, 0.5 second-degree), (c) k-anonymous co-occurrence with completed handshakes (minimum 3 viewers), (d) recency penalty (exponential decay). Weights are Django settings (`RANKING_PERSONALIZATION_*`). Anonymous viewers shall receive `hot_score` only. | High | For-You feed; implemented in `ranking_personalized.py`. |
 
 ### Nonfunctional Requirements
 
 | ID | Type | Description | Priority |
 |---|---|---|---|
 | NFR-17a | Performance | Ranking queries shall return sorted results within 1 second under normal load. | High |
-| NFR-17b | Reliability | Formula execution shall be deterministic for identical inputs. | High |
+| NFR-17b | Reliability | Formula execution shall be deterministic for identical inputs except where stochastic boosts (capacity, newcomer) and the per-request exploration coin flip apply. | High |
 | NFR-17c | Transparency | Score inputs and update timestamps shall be auditable for support and moderation use. | Medium |
-| NFR-17d | Fairness | The exploration bucket shall be configurable without a code deploy; the 80/20 split and transaction threshold shall be Django settings. | High |
+| NFR-17d | Fairness | The exploration bucket shall be configurable without a code deploy; the exploration rate, index, and bucket thresholds shall be Django settings. | High |
 | NFR-17e | Privacy | Provider exact coordinates shall never be derivable from repeated feed distance queries prior to handshake acceptance. | High |
 | NFR-17f | Performance | Social neighbour graph lookup shall complete within 200ms for a user with up to 500 transaction partners; result shall be cached. | Medium |
+| NFR-17g | Auditability | Every `hot_score` recalculation shall be recorded in `ScoreAuditLog` with all factor values (Quality, Activity, capacity flag, newcomer flag, final score) and the formula version, retained for 30 days. The admin debug dashboard shall read this log when `PlatformSetting.ranking_debug_enabled` is true. | High | Implements NFR-17c at production-grade. |
 
 ---
 
@@ -716,7 +718,7 @@ This feature defines discovery interface structure, resilience, curation tools, 
 
 ### Acceptance Criteria
 - Given homepage opens, marketplace, community, and discussions tabs shall be available.
-- Given user is offline, active handshakes and joined events shall remain readable from cache.
+- Given the user is offline, recently fetched feeds and the cached user profile shall remain readable; all write operations shall return a clear offline error.
 - Given an authorized platform operator pins or showcases content, featured placements shall reflect curation priorities.
 - Given location-based discovery, default radius and privacy constraints shall be enforced.
 
@@ -725,14 +727,14 @@ This feature defines discovery interface structure, resilience, curation tools, 
 | ID | Requirement | Priority | Notes |
 |---|---|---|---|
 | FR-19a | The platform shall provide a dedicated event discovery page where users can browse, filter, and search Event-type listings independently of offers and needs. | High | IA |
-| FR-19b | Mobile client shall cache active handshakes and joined events for offline access to essential details. | High | Offline |
+| FR-19b | Mobile client shall cache the authenticated user snapshot and recently fetched feeds (Home, Messages, Service Detail) so they remain readable when offline. All write operations shall be blocked offline with a clear error. | High | Offline (read-only). Implemented in `mobile-client/src/cache/offlineCache.ts`. |
 | FR-19c | Authorized platform operators (moderator role with different levels) shall be able to pin or showcase selected events in featured sections from admin interfaces. | High | Curation |
 | FR-19d | Discovery feeds shall prioritize listings within 10 km of user location by default. | High | Proximity |
 | FR-19e | Users shall be able to follow other users; followed-user activity shall receive feed boost. | Medium | Social |
 | FR-19f | Search ranking shall use weighted matching in this order: title, tag semantics, social proximity. | High | Weighted search |
 | FR-19g | Recommendation engine shall support graph-based signals such as friend-of-friend and shared interaction history. | Medium | Graph |
 | FR-19h | In-person listing maps shall apply 500m blur until ACCEPTED status and then reveal precise coordinates to authorized participants only. | High | Privacy |
-| FR-19i | Attendance verification for events shall require both valid QR scan and proximity check within 100m of event coordinates when GPS checks are enabled. | High | Dual-factor |
+| FR-19i | Attendance verification for events shall be by single-use, time-bound QR token (`EventQRToken`) or by a 6-character attendance-code fallback. GPS proximity is not enforced. | High | QR + manual code; matches `EventHandshakeService.checkin()`. |
 | FR-19j | Authorized platform operators shall be able to pin forum topics to the top of their category feed from the admin interface. | High | Already implemented; formalises existing behaviour in ForumTopic.is_pinned |
 | FR-19k | The system shall support an optional sub-moderator role; when enabled via configuration, moderator-role users shall be able to pin events and forum topics and shall have their actions recorded in the audit log. | Medium | Resolves FR-19c ambiguity; not yet implemented |
 | FR-19l | Event check-in shall only be available within a configurable window before the event start time; the default window is 24 hours. | High | Already implemented in EventHandshakeService.checkin(); formalises the lockdown window |
@@ -745,7 +747,7 @@ This feature defines discovery interface structure, resilience, curation tools, 
 | NFR-19b | Reliability | Offline cache shall gracefully recover and resync when connectivity returns. | High |
 | NFR-19c | Security | Precise geolocation data shall be access-controlled and encrypted in transit. | High |
 | NFR-19d | Security | QR tokens issued for event check-in shall be single-use and shall expire at event start time. | High |
-| NFR-19e | Privacy | Participant GPS coordinates submitted during check-in shall not be stored; they shall be used only for the proximity check and discarded. | High |
+| NFR-19e | Privacy | The check-in endpoint shall accept only the QR token or attendance code. No participant GPS is requested or stored at check-in. | High |
 ---
 
 ## Glossary
@@ -795,11 +797,11 @@ This feature defines discovery interface structure, resilience, curation tools, 
 | **Evaluation & Reputation** | Eligible evaluator (service) | The provider or requester of a COMPLETED exchange. |
 | **Evaluation & Reputation** | Eligible evaluator (event) | A participant with ATTENDED or COMPLETED participation status. |
 | **Evaluation & Reputation** | Trait | A predefined feedback attribute (positive or negative) selected during evaluation. Positive traits are publicly visible on profiles; negative traits are stored privately for score calculation only. |
-| **Evaluation & Reputation** | Service Hot Score | A composite reputation score for service exchanges, calculated as: `(PositiveRep - NegativeRep + CommentCount) / ((HoursExchanged + 2) ^ 1.5)`. |
-| **Evaluation & Reputation** | Event Hot Score | A composite reputation score for events, calculated as: `(AvgPositiveTraits - AvgNegativeTraits + VerifiedParticipants) / ((1 + 2) ^ 1.5)`. Event duration is intentionally excluded from the denominator. |
+| **Evaluation & Reputation** | Service Hot Score | A composite reputation score for service exchanges, calculated as `Quality × Activity × CapacityMultiplier × NewcomerBoost`. See FR-17b for full definitions. |
+| **Evaluation & Reputation** | Event Hot Score | A composite reputation score for events, calculated as `log2(2 + RSVPs_last_7d) × OrganiserQuality × CapacityMultiplier`. Velocity-based; event duration is intentionally excluded. See FR-17c. |
 | **Evaluation & Reputation** | Karma | A public aggregate reputation indicator derived from evaluation scores, displayed on user profiles. |
 | **Evaluation & Reputation** | Ranking decay | A 10% weekly penalty applied to recurring listings lacking recent attendance or completion growth, preventing stale content from dominating discovery feeds. |
-| **Evaluation & Reputation** | Urgency multiplier | A 1.5× ranking boost applied to listings that have reached 75%–99% of their participant capacity, surfacing nearly-full listings to interested users. |
+| **Evaluation & Reputation** | Urgency multiplier | A 1.5× ranking boost applied to listings that have reached 75%-99% of their participant capacity, surfacing nearly-full listings to interested users. |
 | **Attendance & Verification** | QR code | A unique per-exchange or per-event code generated by the provider or organizer for attendance or completion verification. Expires immediately after successful use, cancellation, or scheduled session end. |
 | **Attendance & Verification** | Check-in window | The 24-hour period before an event's start time during which participants transition to CHECK-IN status and QR scanning is active. Event edits are locked once this window opens. |
 | **Attendance & Verification** | Manual override / Fallback | An organizer or listing owner action to mark participants as ATTENDED (or mark an exchange as complete) when QR verification is not possible. Requires secondary confirmation to prevent accidental use. |
@@ -860,3 +862,201 @@ As a user, I want to follow other users so that I can keep track of their activi
 | NFR-20b | Consistency | Follower and following counts shall remain consistent across all views.      | High     |
 | NFR-20c | Security    | Users shall only be able to manage their own follow and unfollow actions.    | High     |
 | NFR-20d | Usability   | Follow and unfollow actions shall be easily accessible from profile views.   | Medium   |
+
+---
+
+## Feature 21 - Badges and Achievements
+
+### Description
+Members earn badges by hitting deterministic milestones in the platform - completing a first service, accumulating positive traits, hitting tenure markers. Badges are visible on the public profile, drive a separate `karma_score`, and let members highlight up to two earned badges as their identity on the feed.
+
+### User Story
+> As a member, I want recognition for my contributions so that other users can quickly see what I am known for and trust me before transacting.
+
+### Acceptance Criteria
+- Given a user meets the unlock rule for a badge, the system shall award the badge once and record the timestamp.
+- Given a hidden badge has not been earned, the system shall not surface it on the profile or in the badge progress endpoint.
+- Given a user has earned at least one badge, they shall be able to feature up to two on their profile.
+- Given a re-evaluation of badge progress runs, no previously earned badge shall be revoked.
+
+### Functional Requirements
+
+| ID | Requirement | Priority | Notes |
+|---|---|---|---|
+| FR-21a | The system shall maintain a fixed catalogue of achievement badges (`first-service`, `10-offers`, `kindness-hero`, `super-helper`, `punctual-pro`, `community-voice`, `time-giver-bronze`, `trusted-member`, `perfect-record`, `top-rated`) with deterministic unlock rules. | High | See `backend/api/badge_utils.py`. |
+| FR-21b | The system shall award tenure badges and karma at 3, 6, and 9 months and at 1, 2, and 3+ years from registration. | High | Auto-evaluated. |
+| FR-21c | A user may feature up to two earned badges on their profile via `User.featured_badges`; the system shall reject attempts to feature unowned or duplicate badges. | High | Validated in `User.clean()`. |
+| FR-21d | Hidden badges (`perfect-record`, `top-rated`) shall remain invisible until earned and shall then become visible on the profile and in `GET /api/users/<id>/badge-progress/`. | High | Privacy-by-default for hidden achievements. |
+| FR-21e | Badge progress for a user shall be retrievable via `GET /api/users/<id>/badge-progress/`, returning the list of earned badges and progress towards unearned ones. | High | |
+| FR-21f | Awarding a badge shall increment the recipient's `karma_score` by the badge's karma value as defined in the catalogue. | High | |
+
+### Nonfunctional Requirements
+
+| ID | Type | Description | Priority |
+|---|---|---|---|
+| NFR-21a | Reliability | Badge evaluation shall be deterministic and idempotent - repeated evaluation cannot revoke an earned badge. | High |
+| NFR-21b | Performance | Badge progress endpoint shall return within 1 second under normal load. | High |
+
+---
+
+## Feature 22 - Notifications and Preferences
+
+### Description
+The platform produces in-app notifications for state changes that affect a user (handshake transitions, new chat messages, evaluations, follows, admin actions, reports). Users choose which categories to receive and may disable push delivery without losing their per-category settings. Push delivery to mobile devices uses Expo.
+
+### User Story
+> As a member, I want fine-grained control over what reaches me - and a single switch to mute push entirely on a noisy day - so that the platform stays useful without becoming intrusive.
+
+### Acceptance Criteria
+- Given a user-affecting event occurs, a `Notification` row shall be created with a stable type drawn from a fixed enumeration.
+- Given a user opens their notifications, they shall be able to mark notifications read individually or in bulk.
+- Given a user disables a notification category, the system shall not deliver in-product or push notifications of that category to them.
+- Given a user disables the master push toggle, the system shall stop delivering push notifications regardless of category settings; in-app notifications shall continue.
+- Given a user logs out on a device, the device's push token shall be deactivated.
+
+### Functional Requirements
+
+| ID | Requirement | Priority | Notes |
+|---|---|---|---|
+| FR-22a | The system shall create a `Notification` row whenever an event affects a user, with a stable `type` drawn from a fixed enumeration including `handshake_request`, `handshake_accepted`, `handshake_denied`, `handshake_cancellation_requested`, `handshake_cancellation_rejected`, `handshake_cancelled`, `service_updated`, `chat_message`, `service_reminder`, `service_confirmation`, `positive_rep`, `admin_warning`, `dispute_resolved`, `user_followed`, `new_report`, `report_received`, `report_resolved`, `report_dismissed`. | High | Stable enum so clients can localise. |
+| FR-22b | Users shall be able to mark notifications read individually or in bulk; an unread-count endpoint shall expose the current unread total. | High | |
+| FR-22c | Per-category opt-out and a master push toggle shall live in `User.notification_preferences` (JSON map). The default shall be all categories on with push enabled. | High | Disabling the master push toggle does not clear per-category settings. |
+| FR-22d | Push delivery to mobile clients shall use Expo via the `DevicePushToken` model. Tokens shall be registered when the client authenticates and deregistered when the client logs out. | High | |
+| FR-22e | An anonymous user without a registered device shall not receive any push notifications, regardless of their saved preferences. | High | |
+
+### Nonfunctional Requirements
+
+| ID | Type | Description | Priority |
+|---|---|---|---|
+| NFR-22a | Performance | A notification row shall be persisted within 2 seconds of the source event under normal load. | High |
+| NFR-22b | Security | Push tokens shall be scoped per user and platform; logging out shall invalidate the active row. | High |
+| NFR-22c | Reliability | Push delivery failures (token rejected, device unreachable) shall not block the in-app notification from being created. | High |
+
+---
+
+## Feature 23 - Profile Media
+
+### Description
+A profile may carry richer media than just an avatar: a banner image, a short video introduction (uploaded or linked), and up to five portfolio images. All media uploads share the same allowed formats and size limits as evaluation photos.
+
+### User Story
+> As a member, I want to show what I do - not just my name and a pixelated photo - so that other users can decide whether to engage me before reading every word.
+
+### Functional Requirements
+
+| ID | Requirement | Priority | Notes |
+|---|---|---|---|
+| FR-23a | A profile may include avatar, banner, video introduction (URL or uploaded file), and up to five portfolio images stored in `User.portfolio_images`. | High | |
+| FR-23b | Media uploads shall accept JPG, PNG, GIF, and WebP formats, each capped at 10 MB. | High | Same as evaluation photos (FR-14f). |
+| FR-23c | Public viewers shall see only public profile fields; private metadata (email, role internals, security flags) shall never leave the server. | High | |
+| FR-23d | Removing a portfolio image shall be reversible only by re-uploading; the system shall not retain a hidden trash bin of removed media. | Medium | |
+
+### Nonfunctional Requirements
+
+| ID | Type | Description | Priority |
+|---|---|---|---|
+| NFR-23a | Performance | Profile media GET shall return within 2 seconds under normal load. | High |
+| NFR-23b | Security | Media files shall be served from object storage (MinIO/S3) with access constraints matching the requesting user's role. | High |
+
+---
+
+## Feature 24 - Account Lockout
+
+### Description
+After a small number of consecutive failed login attempts, the system locks the account for a fixed window. The lock is enforced server-side and cannot be lifted by client retries; legitimate users recover via a successful login (which clears the counter) or by waiting the window out.
+
+### User Story
+> As a security-conscious user, I want my account to lock automatically after repeated failed login attempts so that brute-force attacks have a hard ceiling.
+
+### Functional Requirements
+
+| ID | Requirement | Priority | Notes |
+|---|---|---|---|
+| FR-24a | After 5 consecutive failed login attempts on a user account, the system shall set `User.locked_until` to a configured cooldown in the future and reject subsequent login attempts during that window with the same generic auth error. | High | Counter and lock window enforced server-side. |
+| FR-24b | A successful login shall reset `User.failed_login_attempts` to zero. | High | |
+| FR-24c | The auth response while locked shall not reveal whether the account is locked or simply has the wrong credentials. | High | Avoids enumeration. |
+
+### Nonfunctional Requirements
+
+| ID | Type | Description | Priority |
+|---|---|---|---|
+| NFR-24a | Security | Lockout state shall be persisted on the user record and never relied on from client state. | High |
+
+---
+
+## Feature 25 - Saved Services
+
+### Description
+Members may bookmark any service for later, privately. Saves do not affect ranking and the listing owner is not notified.
+
+### Functional Requirements
+
+| ID | Requirement | Priority | Notes |
+|---|---|---|---|
+| FR-25a | Authenticated users shall be able to save and unsave any service. Saves shall be private to the user, shall not affect ranking, and shall not notify the owner. | High | `SavedService` model. |
+| FR-25b | Duplicate saves shall be rejected by a uniqueness constraint on `(user, service)`; unsaving a non-saved service shall be a no-op. | High | |
+| FR-25c | The list of a user's saved services shall be retrievable via the saved-services endpoint and shall be ordered by most recently saved first. | High | |
+
+### Nonfunctional Requirements
+
+| ID | Type | Description | Priority |
+|---|---|---|---|
+| NFR-25a | Privacy | Saves shall be visible only to the user who created them; admins shall have no special access to saved-service lists. | High |
+
+---
+
+## Feature 26 - Endorsements (deferred)
+
+### Description
+Endorsements let one user publicly vouch for another's listing. The `Endorsement` data model is in place but the surfacing UI and ranking integration are deferred.
+
+### Functional Requirements
+
+| ID | Requirement | Priority | Notes |
+|---|---|---|---|
+| FR-26a | The system shall persist `Endorsement` records linking an endorser, a recipient, and an optional service. The model is in place; rendering and ranking integration are deferred to a future release. | Medium | Tracked under the broader ranking redesign. |
+
+---
+
+## Feature 27 - Ranking Audit and Debug
+
+### Description
+Every Hot Score recalculation appends an audit row capturing the inputs, factors, and final score. An admin debug dashboard reads this log when explicitly enabled, providing a transparent view into why a listing ranks where it does.
+
+### Functional Requirements
+
+| ID | Requirement | Priority | Notes |
+|---|---|---|---|
+| FR-27a | Every `hot_score` recalculation shall append a `ScoreAuditLog` row containing every factor value (Quality, Activity, capacity flag, newcomer flag, final score), the formula version, and the formula kind (`Service` / `Event`). | High | |
+| FR-27b | `ScoreAuditLog` rows shall be retained for 30 days, then pruned by the daily score-update job. | High | |
+| FR-27c | The admin ranking-debug endpoint shall be enabled or disabled at runtime via the `PlatformSetting.ranking_debug_enabled` singleton; when disabled, the endpoint shall return 404 even to admins. | High | Doubles as a kill switch for the debug surface. |
+
+### Nonfunctional Requirements
+
+| ID | Type | Description | Priority |
+|---|---|---|---|
+| NFR-27a | Privacy | Audit log access shall be limited to admin and super-admin roles. | High |
+
+---
+
+## Feature 28 - Mobile Client Specifics
+
+### Description
+The mobile client (Expo / React Native) carries platform-specific behaviour the web client does not: token-on-querystring WebSocket auth, secure-store credential storage, platform-specific API URLs, a dedicated notification preferences screen, and offline read fallback. This section documents those differences so they are not lost in code.
+
+### Functional Requirements
+
+| ID | Requirement | Priority | Notes |
+|---|---|---|---|
+| FR-28a | WebSocket connections from mobile shall pass the access token as a `?token=` query parameter on the WebSocket URL. The web client shall continue to use cookie auth. | High | Cookies do not cross origins on mobile. |
+| FR-28b | The mobile client shall store access and refresh tokens in `expo-secure-store`. AsyncStorage shall not be used for credentials. | High | Platform secure enclave. |
+| FR-28c | Mobile API base URL shall be platform-specific: iOS simulator `http://localhost:8000/api`, Android emulator `http://10.0.2.2:8000/api`. The base URL shall be configured via `EXPO_PUBLIC_API_URL` and `mobile-client/app.config.ts`. | High | |
+| FR-28d | The mobile client shall provide a dedicated Notification Preferences screen exposing the per-category toggles defined in FR-22c. The web client does not currently expose this UI. | High | |
+| FR-28e | The mobile client shall capture device GPS (with foreground permission) to populate discovery filters and `exact_location` when proposing a handshake. GPS shall not be used for event check-in (see FR-19i). | High | |
+
+### Nonfunctional Requirements
+
+| ID | Type | Description | Priority |
+|---|---|---|---|
+| NFR-28a | Reliability | All write operations on mobile shall be blocked when the device is offline (raise `OfflineMutationError`). Reads shall fall back to the on-device cache (FR-19b). | High |
+| NFR-28b | Privacy | GPS coordinates captured for discovery shall be sent to the backend only when the user submits a discovery request or handshake proposal; idle background tracking is prohibited. | High |

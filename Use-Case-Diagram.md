@@ -1,5 +1,5 @@
 ---
-title: Use Case Diagram — The Hive TimeBank Platform
+title: Use Case Diagram - The Hive TimeBank Platform
 ---
 ```mermaid
 flowchart LR

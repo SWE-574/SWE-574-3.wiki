@@ -1,4 +1,4 @@
-# Sequence Diagram — Authentication Flow
+# Sequence Diagram - Authentication Flow
 
 Login, token refresh, and logout. Auth uses JWT in cookies (and optional Bearer header). Aligns with backend [CustomTokenObtainPairView](https://github.com/SWE-574/SWE-574-3/blob/main/backend/api/views.py), refresh, and logout.
 

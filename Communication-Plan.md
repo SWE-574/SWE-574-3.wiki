@@ -1,6 +1,6 @@
 # Communication Plan
 
-This page describes how the team communicates and reports progress for **SWE 574 — The Hive**.
+This page describes how the team communicates and reports progress for **SWE 574 - The Hive**.
 
 ## Stakeholders
 

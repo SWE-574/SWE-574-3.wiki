@@ -15,7 +15,7 @@ The Response: Ayşe sees the request and says, "I can help!" An exchange is crea
 The Safety Net: If Ayşe flakes and they never meet, Mert cancels the request, and his 2 credits are instantly unblocked and returned to his available balance.
 
 Scene 3: The Community Pulse (Can’s Park Cleanup)
-The Setup: Can wants to organize a "Neighborhood Cleanup." He creates an Event. This is different—no credits are involved.
+The Setup: Can wants to organize a "Neighborhood Cleanup." He creates an Event. This is different-no credits are involved.
 
 The Crowd: 15 people join. 24 hours before the start, everyone gets a notification to 'Check-in' to confirm they are actually coming.
 

@@ -1,4 +1,4 @@
-# Sequence Diagram — Event Join, Check-In, and Complete
+# Sequence Diagram - Event Join, Check-In, and Complete
 
 Flow for an **Event**: participant joins, checks in within the 24-hour window, organiser marks attendance, then organiser completes the event. Events do not use TimeBank credits.
 

@@ -28,13 +28,13 @@ Location: Online
 
 
 ### Key Decisions Made
-✅ Stack: Backend: Django | Frontend: React Native | DB: PostgreSQL | Infrastructure: DigitalOcean.
+- Stack: Backend: Django | Frontend: React Native | DB: PostgreSQL | Infrastructure: DigitalOcean.
 
-✅ Version Control: GitHub will be used with mandatory branch protection and CI/CD pipelines.
+- Version Control: GitHub will be used with mandatory branch protection and CI/CD pipelines.
 
-✅ Methodology: "Iterative Development" – focus on core features in the first 4 weeks to avoid over-engineering.
+- Methodology: "Iterative Development" - focus on core features in the first 4 weeks to avoid over-engineering.
 
-✅ Communication: Weekly sync-ups are scheduled for every Friday.
+- Communication: Weekly sync-ups are scheduled for every Friday.
 
 ### Role Assignment
 Name | Roles
@@ -98,13 +98,13 @@ Location: Online
 * Design Documents: Every team member will create the necessary diagrams for their own specific parts.
 
 ### Key Decisions Made
-✅ Documentation: Agile SRS format will be strictly followed.
+- Documentation: Agile SRS format will be strictly followed.
 
-✅ SRS: Identified conflicts will be resolved, and additional sections will be added as needed.
+- SRS: Identified conflicts will be resolved, and additional sections will be added as needed.
 
-✅ Design: Each member is completely responsible for the use case, scenario (happy/alternative), mockup, and diagram of their assigned feature.
+- Design: Each member is completely responsible for the use case, scenario (happy/alternative), mockup, and diagram of their assigned feature.
 
-✅ Infrastructure: Tech Stack is identified for the project.
+- Infrastructure: Tech Stack is identified for the project.
 
 ### Role Assignment
 Name | Roles
@@ -383,7 +383,7 @@ The team finalized the presentation scenario, confirmed member roles for the liv
 - Demo stability must be verified before the presentation.
 
 
-# Meeting Notes – SWE 574 Project Meeting
+# Meeting Notes - SWE 574 Project Meeting
 
 **Date:** March 14, 2026  
 **Project:** The Hive 
@@ -468,7 +468,7 @@ These ideas will be evaluated for implementation in the next development iterati
 
 ---
 
-# Meeting Notes – SWE 574 Project Meeting
+# Meeting Notes - SWE 574 Project Meeting
 
 **Date:** March 27, 2026
 **Project:** The Hive

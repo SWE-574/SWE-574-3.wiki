@@ -37,10 +37,10 @@ flowchart LR
 
 ## Volumes (persistence)
 
-- `postgres_data` — database files  
-- `redis_data` — Redis persistence  
-- `minio_data` — uploaded objects  
-- `media_data` — backend media mount  
+- `postgres_data` - database files  
+- `redis_data` - Redis persistence  
+- `minio_data` - uploaded objects  
+- `media_data` - backend media mount  
 
 ---
 

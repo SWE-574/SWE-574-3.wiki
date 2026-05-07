@@ -1,10 +1,10 @@
 # Weekly Status Reports
 
-Summaries of progress and blockers for **SWE 574 — The Hive**. Detailed meeting outcomes are in [Meeting Notes](https://github.com/SWE-574/SWE-574-3/wiki/Meeting-Notes).
+Summaries of progress and blockers for **SWE 574 - The Hive**. Detailed meeting outcomes are in [Meeting Notes](https://github.com/SWE-574/SWE-574-3/wiki/Meeting-Notes).
 
 ---
 
-## Week of 2026-02-09 — 2026-02-15
+## Week of 2026-02-09 - 2026-02-15
 
 **Planned:**
 - Define project scope and system concept.
@@ -36,7 +36,7 @@ Summaries of progress and blockers for **SWE 574 — The Hive**. Detailed meetin
 
 ---
 
-## Week of 2026-02-16 — 2026-02-22
+## Week of 2026-02-16 - 2026-02-22
 
 **Planned:**
 - Prepare SRS documentation.
@@ -68,7 +68,7 @@ Summaries of progress and blockers for **SWE 574 — The Hive**. Detailed meetin
 
 ---
 
-## Week of 2026-02-23 — 2026-03-01
+## Week of 2026-02-23 - 2026-03-01
 
 **Planned:**
 - Begin implementation of core backend services.
@@ -95,7 +95,7 @@ Summaries of progress and blockers for **SWE 574 — The Hive**. Detailed meetin
 
 ---
 
-## Week of 2026-03-02 — 2026-03-08
+## Week of 2026-03-02 - 2026-03-08
 
 **Planned:**
 - Prepare the Customer Milestone 1 presentation.

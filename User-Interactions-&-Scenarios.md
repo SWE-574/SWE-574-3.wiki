@@ -1,4 +1,4 @@
-## Forum & Community Module — Scenario-Based User Stories
+## Forum & Community Module - Scenario-Based User Stories
 
 ### Scenario 1: A Community Member Creates an Event Post
 
@@ -27,7 +27,7 @@ All community members can now:
 * Join (if authenticated).
 * See remaining slots (e.g., 3/15).
 
-Because this is a community event — not a service exchange — no TimeBank hours are reserved or transferred.
+Because this is a community event - not a service exchange - no TimeBank hours are reserved or transferred.
 The event lifecycle is initialized in the OPEN state.
 
 ### Scenario 2: A User Joins a Quota-Limited Event
@@ -123,7 +123,7 @@ However, attendance records are permanently stored for:
 In an alternative path, Lina must cancel the event due to severe weather.
 She selects “Cancel Event.”
 The system requires a mandatory cancellation reason:
-“Heavy rain forecast — unsafe conditions.”
+“Heavy rain forecast - unsafe conditions.”
 
 Upon confirmation:
 
@@ -158,7 +158,7 @@ If removed, the event status becomes:
 REMOVED BY MODERATION
 Participants are notified of the administrative action.
 
-## Forum / Community Module — Scenario-Based User Stories
+## Forum / Community Module - Scenario-Based User Stories
 
 ### Scenario 1: A User Creates a Forum Post
 In this scenario, Emma (an authenticated User) wants to start a discussion about improving community engagement.
@@ -265,7 +265,7 @@ Posts and comments previously created by the user now display:
 Author: “Deleted User”
 All moderation, reporting, and structural relationships remain intact.
 
-## User Stories of Post‐Transaction Rating & Evaluation System After Offer–Request–Event Completion
+## User Stories of Post‐Transaction Rating & Evaluation System After Offer-Request-Event Completion
 
 ### Scenario 1: The Receiver Evaluates the Provider
 In this scenario, Alice (the Provider) has just finished delivering a 2-hour tutoring session (an "Offer") to Bob (the Receiver).
@@ -329,7 +329,7 @@ In this parallel scenario, Mark (the Organizer) is managing the conclusion of th
 
 ---
 
-## Group Offer Module — Scenario-Based User Stories
+## Group Offer Module - Scenario-Based User Stories
 
 ### Scenario 1: A Provider Creates a Group Offer and All Participants Complete In-Person (Happy Path)
 
@@ -338,39 +338,39 @@ In this scenario, Tarık (the Provider) is a certified yoga instructor who wants
 - Offer Creation: Tarık fills in the title ("Morning Yoga"), category, duration (1 hour), and sets the participant quota to 3. The system publishes the offer to the public feed with 0/3 slots filled.
 - Participants Express Interest: Ece, Mert, and Sude each click "Interest Offer" For each, the system verifies available time credits, blocks 1 credit from their TimeBank, creates an individual exchange in PENDING state, and auto-opens a private chat thread with the message "Hi! I'm interested in your service: Morning Yoga."
 - Slots Filled: All 3 slots are now occupied. The system hides the offer from the public discovery feed. Tarık's Interests Panel shows all three participants in PENDING state.
-- Handshake — Provider Submits Details: While each exchange is PENDING, Tarık submits the location ("Beşiktaş Kültür Parkı"), scheduled time (Saturday 09:00), and duration for all three exchanges.
+- Handshake - Provider Submits Details: While each exchange is PENDING, Tarık submits the location ("Beşiktaş Kültür Parkı"), scheduled time (Saturday 09:00), and duration for all three exchanges.
 - Participants Approve: Ece, Mert, and Sude each review the details and click Approve. All three exchanges transition to ACCEPTED. Each participant is immediately added to the Group Chat thread at the offer level, where they can coordinate with Tarık and each other.
-- QR Code Completion: On Saturday morning, Tarık generates a unique QR code. Ece scans first — her exchange moves to COMPLETED and her 1 blocked credit is transferred to Tarık. Mert and Sude scan next — their exchanges also complete, but their credits are burned without being transferred to Tarık, as the first-completion rule was already triggered by Ece.
+- QR Code Completion: On Saturday morning, Tarık generates a unique QR code. Ece scans first - her exchange moves to COMPLETED and her 1 blocked credit is transferred to Tarık. Mert and Sude scan next - their exchanges also complete, but their credits are burned without being transferred to Tarık, as the first-completion rule was already triggered by Ece.
 - Post-Completion: All three exchanges are COMPLETED. Tarık and each participant are prompted to leave a reputation rating for each other. Tarık's Hot Score increases based on the positive feedback received.
 
 ### Scenario 2: A Provider Runs a Remote Group Session with Dual Confirmation (Happy Path)
 
 In this scenario, Berna (the Provider) wants to help others practice conversational English. She creates a Group Offer for an online session with a participant quota of 4 and location type set to Remote.
 
-- Offer Creation: Berna fills in the title ("Conversational English Practice — B1/B2 Level"), category, and duration (1 hour). The offer is published to the public feed with 0/4 slots filled.
+- Offer Creation: Berna fills in the title ("Conversational English Practice - B1/B2 Level"), category, and duration (1 hour). The offer is published to the public feed with 0/4 slots filled.
 - Participants Express Interest: Ahmet, Lale, Ozan, and Nil each click "Interest Offer" over the next two days. The system blocks 1 credit from each participant's TimeBank, creates individual PENDING exchanges, and opens private chat threads with auto-sent opening messages. All four slots are filled and the offer is hidden from the public feed.
-- Handshake — Provider Submits Details: Berna submits the Zoom meeting link and the scheduled time (Sunday 20:00) for all four exchanges. Each participant receives a notification and reviews the details.
+- Handshake - Provider Submits Details: Berna submits the Zoom meeting link and the scheduled time (Sunday 20:00) for all four exchanges. Each participant receives a notification and reviews the details.
 - Participants Approve: All four participants find the details acceptable and click Approve. Their exchanges transition to ACCEPTED. Each participant is added to the Group Chat thread, where the group aligns on session topics together.
-- Remote Completion — Dual Confirmation: After the Zoom session ends, Ahmet clicks "Confirm Completion" on his exchange. Berna also confirms from her side. Both confirmations are received — Ahmet's exchange transitions to COMPLETED and his 1 blocked credit is transferred to Berna, as he is the first participant to complete.
-- Remaining Participants Complete: Lale, Ozan, and Nil each confirm completion on their side, and Berna confirms each in turn. Their exchanges reach COMPLETED, but their credits are burned — the first-completion transfer has already occurred. Berna receives 1 credit in total for the single group session.
+- Remote Completion - Dual Confirmation: After the Zoom session ends, Ahmet clicks "Confirm Completion" on his exchange. Berna also confirms from her side. Both confirmations are received - Ahmet's exchange transitions to COMPLETED and his 1 blocked credit is transferred to Berna, as he is the first participant to complete.
+- Remaining Participants Complete: Lale, Ozan, and Nil each confirm completion on their side, and Berna confirms each in turn. Their exchanges reach COMPLETED, but their credits are burned - the first-completion transfer has already occurred. Berna receives 1 credit in total for the single group session.
 - Post-Completion: All four exchanges are COMPLETED. Chat history is preserved. Both Berna and each participant are prompted to leave reputation ratings for each other.
 
 ### Scenario 3: A Participant Cancels Mid-Handshake and Another No-Shows on the Day (Alternative Path)
 
-In this scenario, Kerem (the Provider) offers a group bike repair workshop with a participant quota of 3. Not all handshakes proceed smoothly — one participant cancels while in PENDING state after requesting a time change, and another does not show up on the day of the session.
+In this scenario, Kerem (the Provider) offers a group bike repair workshop with a participant quota of 3. Not all handshakes proceed smoothly - one participant cancels while in PENDING state after requesting a time change, and another does not show up on the day of the session.
 
 - Offer Creation: Kerem creates the offer ("DIY Bike Repair Workshop"), sets the duration to 2 hours, location type to In-Person, and participant quota to 3. The offer is published with 0/3 slots filled.
 - Participants Express Interest: Deniz, Alp, and Şule each express interest. The system blocks 2 credits from each participant's TimeBank and creates three individual PENDING exchanges with private chat threads.
-- Handshake — Provider Submits Details: Kerem submits the workshop location ("Kadıköy Bisiklet Atölyesi") and scheduled time (Saturday 14:00) for all three exchanges.
+- Handshake - Provider Submits Details: Kerem submits the workshop location ("Kadıköy Bisiklet Atölyesi") and scheduled time (Saturday 14:00) for all three exchanges.
 - Deniz Approves: Deniz finds the details suitable and clicks Approve. Her exchange transitions to ACCEPTED and she is added to the Group Chat.
 - Alp Requests Changes, Then Cancels: Alp finds the time inconvenient and clicks Request Changes, asking in the private chat whether 16:00 is possible. Kerem explains that 14:00 is the only available slot. Alp decides he cannot attend and cancels while still in PENDING. The system immediately returns his 2 blocked credits. The slot counter drops to 2/3 and the offer re-appears in the public feed.
 - New Participant Fills the Slot: Can discovers the offer, expresses interest, and approves Kerem's details. His exchange transitions to ACCEPTED and he joins the Group Chat. All 3 slots are filled again and the offer is hidden from the feed.
 - Şule Approves: Şule also approves the details. Her exchange transitions to ACCEPTED and she joins the group chat.
-- Workshop Day — Deniz and Can Attend, Şule Does Not Show: Kerem generates the QR code. Deniz scans first — her 2 blocked credits are transferred to Kerem. Can scans second — his exchange completes but his credits are burned due to the first-completion rule. Şule does not arrive and never scans the QR code. Her exchange remains stuck in ACCEPTED state.
+- Workshop Day - Deniz and Can Attend, Şule Does Not Show: Kerem generates the QR code. Deniz scans first - her 2 blocked credits are transferred to Kerem. Can scans second - his exchange completes but his credits are burned due to the first-completion rule. Şule does not arrive and never scans the QR code. Her exchange remains stuck in ACCEPTED state.
 - Mutual Cancellation for Şule: Since cancellation of an ACCEPTED exchange requires mutual consent, Kerem initiates a cancellation request. Şule later logs in, sees the request, and consents. Her exchange transitions to CANCELLED and her 2 blocked credits are returned to her TimeBank. No credits are transferred to Kerem for her slot.
 - Outcome: Kerem receives 2 credits in total. The system correctly handles both Alp's mid-process withdrawal and Şule's no-show by returning their blocked credits without any unfair deductions.
 
-### Scenario 4: A Provider Attempts to Cancel a Group Offer With Active Exchanges (Alternative Path — Edge Case)
+### Scenario 4: A Provider Attempts to Cancel a Group Offer With Active Exchanges (Alternative Path - Edge Case)
 
 In this scenario, Selin (the Provider) has created a group photography editing workshop with a participant quota of 3 but wants to cancel the offer after some participants have already expressed interest. The system enforces cancellation rules to protect active participants.
 

@@ -27,7 +27,7 @@ Single source for **currently wired HTTP routes** under the Django app `api` (mo
 | `GET` | `/api/users/me/` | Current user profile (`UserProfileSerializer`). |
 | `PUT` | `/api/users/me/` | Replace current user profile. |
 | `PATCH` | `/api/users/me/` | Partial update current user profile. |
-| `GET` | `/api/users/{uuid}/` | User by id — public serializer for others; full for self. |
+| `GET` | `/api/users/{uuid}/` | User by id - public serializer for others; full for self. |
 | `PUT` | `/api/users/{uuid}/` | Replace user profile (owner / policy). |
 | `PATCH` | `/api/users/{uuid}/` | Partial update user profile (owner / policy). |
 | `POST` | `/api/users/{uuid}/follow/` | Follow user. |

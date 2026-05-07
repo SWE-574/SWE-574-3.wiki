@@ -1,4 +1,4 @@
-# Component Diagram — System Architecture
+# Component Diagram - System Architecture
 
 High-level logical architecture of The Hive platform (web).
 

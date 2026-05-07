@@ -1,3 +1,5 @@
+> Archived: customer elicitation Q&A from February 2026. Most items are now resolved in the SRS or Meeting Notes; kept here for traceability.
+
 ### 1. Connectivity and Accessibility
 
 * **1.** What specific fallback data, such as cached event details or offline QR codes, must remain accessible when the user has no internet connection?

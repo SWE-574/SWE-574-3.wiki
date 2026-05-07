@@ -2,7 +2,7 @@
 
 ---
 
-## Feature 1 – Create Offer
+## Feature 1 - Create Offer
 
 ### Description
 
@@ -10,7 +10,7 @@ This feature allows registered users to share a skill or service they can provid
 
 ### User Story
 
-> As a *community member who has a skill to share or has time for do something to community*, I want to *post what I can offer — like guitar lessons, help to elderly people — along with photos and details about how it works* so that *people around me can find my listing and reach out*.
+> As a *community member who has a skill to share or has time for do something to community*, I want to *post what I can offer - like guitar lessons, help to elderly people - along with photos and details about how it works* so that *people around me can find my listing and reach out*.
 
 ### Acceptance Criteria
 
@@ -47,15 +47,15 @@ This feature allows registered users to share a skill or service they can provid
 
 ---
 
-## Feature 2 – Create Request
+## Feature 2 - Create Request
 
 ### Description
 
-This feature allows community members to post something they are looking for help with. Instead of waiting to find the right listing, a member can describe what they need — whether it's to learn fixing a bike, a language practice partner, or a photography session — and wait for someone in the community to offer their help. Photos can be added to give more context. When posted, the member's time credits for the expected duration are reserved so the exchange can happen smoothly once someone responds.
+This feature allows community members to post something they are looking for help with. Instead of waiting to find the right listing, a member can describe what they need - whether it's to learn fixing a bike, a language practice partner, or a photography session - and wait for someone in the community to offer their help. Photos can be added to give more context. When posted, the member's time credits for the expected duration are reserved so the exchange can happen smoothly once someone responds.
 
 ### User Story
 
-> As a *community member who needs help with something*, I want to *post what I'm looking for — like someone to help me move furniture or teach me to cook — with photos and details* so that *someone nearby with that skill can offer to help me*.
+> As a *community member who needs help with something*, I want to *post what I'm looking for - like someone to help me move furniture or teach me to cook - with photos and details* so that *someone nearby with that skill can offer to help me*.
 
 ### Acceptance Criteria
 
@@ -93,7 +93,7 @@ This feature allows community members to post something they are looking for hel
 
 ---
 
-## Feature 3 – TimeBank
+## Feature 3 - TimeBank
 
 ### Description
 
@@ -108,7 +108,7 @@ This feature defines the time credit system that underpins all exchanges. Every 
 - Given a new user registers, the system shall create a TimeBank with an initial balance of 3 credits.
 - Given a user initiates an exchange, the system shall block credits equal to the offer duration before creating the exchange.
 - Given a user creates a request, the system shall block credits equal to the request duration before publishing the request.
-- Given an exchange is completed, blocked credits shall be transferred from requester to provider; for group offers, only the first participant's completion triggers a transfer — subsequent completions burn the requester's blocked credits without transferring to the provider.
+- Given an exchange is completed, blocked credits shall be transferred from requester to provider; for group offers, only the first participant's completion triggers a transfer - subsequent completions burn the requester's blocked credits without transferring to the provider.
 - Given an exchange or request is cancelled, blocked credits shall be returned to the requester's available balance.
 - Given a user views their TimeBank, available and blocked amounts shall be displayed separately.
 
@@ -139,7 +139,7 @@ This feature defines the time credit system that underpins all exchanges. Every 
 
 ---
 
-## Feature 4 – Transaction Mechanics
+## Feature 4 - Transaction Mechanics
 
 ### Description
 
@@ -150,11 +150,11 @@ A key distinction exists between offer-initiated and request-initiated exchanges
 - **Offer-initiated exchange:** The requester's credits are blocked at the moment they initiate the exchange (i.e., when they express interest in the offer).
 - **Request-initiated exchange:** The requester's credits are blocked at the time the **request itself is created** (Feature 2), before any exchange exists. When a provider later responds and the exchange is created, no additional credit blocking occurs.
 
-For **group offers**, credit transfer on completion follows a special rule: only the **first participant** to complete their exchange transfers credits to the provider. All **subsequent participants'** completions burn (destroy) their blocked credits — the credits are removed from the requester's balance without being transferred to the provider. This prevents the provider from being paid multiple times for a single session delivered to a group.
+For **group offers**, credit transfer on completion follows a special rule: only the **first participant** to complete their exchange transfers credits to the provider. All **subsequent participants'** completions burn (destroy) their blocked credits - the credits are removed from the requester's balance without being transferred to the provider. This prevents the provider from being paid multiple times for a single session delivered to a group.
 
 ### User Story
 
-> As a *community member*, I want to *trust that the system correctly tracks the state of our exchange and handles my time credits fairly at every step — whether I posted the offer or the request — so that the process is reliable and tamper-proof*.
+> As a *community member*, I want to *trust that the system correctly tracks the state of our exchange and handles my time credits fairly at every step - whether I posted the offer or the request - so that the process is reliable and tamper-proof*.
 
 ### Acceptance Criteria
 
@@ -198,11 +198,11 @@ For **group offers**, credit transfer on completion follows a special rule: only
 
 ---
 
-## Feature 5 – Handshake Mechanics
+## Feature 5 - Handshake Mechanics
 
 ### Description
 
-This feature describes the **handshake protocol** — the sequence of steps and agreements that take an exchange from PENDING through to COMPLETED. While Feature 4 defines the state machine rules, this feature focuses on what happens *between* state transitions: how the provider and requester align on service details, how completion is mutually verified, and how the protocol differs for group offers.
+This feature describes the **handshake protocol** - the sequence of steps and agreements that take an exchange from PENDING through to COMPLETED. While Feature 4 defines the state machine rules, this feature focuses on what happens *between* state transitions: how the provider and requester align on service details, how completion is mutually verified, and how the protocol differs for group offers.
 
 The handshake unfolds as follows:
 
@@ -217,13 +217,13 @@ The handshake unfolds as follows:
    - *In-person:* The provider generates a unique QR code. The requester scans it during the session; this single action triggers the COMPLETED transition.
    - *Remote/online:* Both parties must independently confirm completion. After the first confirmation, the exchange enters an intermediate sub-state awaiting the second. Only after both have confirmed does the exchange reach COMPLETED.
    - *Manual fallback:* If the QR code scan fails (e.g., camera malfunction, battery depletion), the listing owner may manually mark the exchange as complete from the Interests panel. This triggers a "Confirm Completion" prompt sent to the requester; the state transition to COMPLETED occurs only after the requester confirms.
-6. **Exchange completed:** Blocked credits are transferred from requester to provider (for group offers, only the first participant's completion triggers a transfer; subsequent completions burn the blocked credits — see Feature 4). Both parties may now leave a reputation rating for each other.
+6. **Exchange completed:** Blocked credits are transferred from requester to provider (for group offers, only the first participant's completion triggers a transfer; subsequent completions burn the blocked credits - see Feature 4). Both parties may now leave a reputation rating for each other.
 
-For **group offers**, the provider manages multiple simultaneous handshakes — one per participant. Each participant's handshake follows the same protocol independently. The provider has a consolidated view of all participants' progress.
+For **group offers**, the provider manages multiple simultaneous handshakes - one per participant. Each participant's handshake follows the same protocol independently. The provider has a consolidated view of all participants' progress.
 
 ### User Story
 
-> As a *community member in an exchange*, I want to *go through a clear, mutually agreed process — where we align on the time and place, I confirm the booking, and we both sign off on completion — so that neither party is left uncertain about what was agreed or whether the service was delivered*.
+> As a *community member in an exchange*, I want to *go through a clear, mutually agreed process - where we align on the time and place, I confirm the booking, and we both sign off on completion - so that neither party is left uncertain about what was agreed or whether the service was delivered*.
 
 ### Acceptance Criteria
 
@@ -260,19 +260,19 @@ For **group offers**, the provider manages multiple simultaneous handshakes — 
 
 ---
 
-## Feature 6 – Chat Mechanics
+## Feature 6 - Chat Mechanics
 
 ### Description
 
-This feature provides real-time in-app messaging that runs throughout the exchange lifecycle. Chat serves as the primary communication channel between parties during the handshake process — from the moment an exchange is created until after it is completed or cancelled.
+This feature provides real-time in-app messaging that runs throughout the exchange lifecycle. Chat serves as the primary communication channel between parties during the handshake process - from the moment an exchange is created until after it is completed or cancelled.
 
 **Private 1-to-1 chat** opens as soon as the exchange enters PENDING state. An automatic opening message is sent on the requester's behalf to initiate the conversation. This thread is used for the entirety of the handshake: coordinating details, asking questions, and sharing logistics after the service details are confirmed.
 
-**Group chat** is separate and operates on different rules. For group offers, a single group chat thread exists at the offer level. A participant is added to this group thread only when their individual exchange reaches ACCEPTED state — not at PENDING. This means only confirmed participants can access the group chat, which is intended for multi-party coordination (e.g., aligning on a shared meeting point). Each participant also retains their own private 1-to-1 thread with the provider, which opens at PENDING and is never shared with other participants.
+**Group chat** is separate and operates on different rules. For group offers, a single group chat thread exists at the offer level. A participant is added to this group thread only when their individual exchange reaches ACCEPTED state - not at PENDING. This means only confirmed participants can access the group chat, which is intended for multi-party coordination (e.g., aligning on a shared meeting point). Each participant also retains their own private 1-to-1 thread with the provider, which opens at PENDING and is never shared with other participants.
 
 ### User Story
 
-> As a *community member in an exchange*, I want to *start talking to the other person as soon as I send my request* so that *we can sort out details while going through the handshake — and in a group activity, join a shared conversation with the rest of the group once my participation is confirmed*.
+> As a *community member in an exchange*, I want to *start talking to the other person as soon as I send my request* so that *we can sort out details while going through the handshake - and in a group activity, join a shared conversation with the rest of the group once my participation is confirmed*.
 
 ### Acceptance Criteria
 
@@ -304,7 +304,7 @@ This feature provides real-time in-app messaging that runs throughout the exchan
 
 ---
 
-## Feature 7 – Create Event
+## Feature 7 - Create Event
 
 ### Description
 
@@ -312,7 +312,7 @@ This feature allows community members to organise an activity or gathering for o
 
 ### User Story
 
-> As a *community member who wants to bring people together*, I want to *create an event — like a photography walk — set a time and place, limit spots, and have people check in beforehand* so that *interested members can join and we can build something together*.
+> As a *community member who wants to bring people together*, I want to *create an event - like a photography walk - set a time and place, limit spots, and have people check in beforehand* so that *interested members can join and we can build something together*.
 
 ### Acceptance Criteria
 
@@ -351,7 +351,7 @@ This feature allows community members to organise an activity or gathering for o
 
 ---
 
-## Feature 8 – View Events
+## Feature 8 - View Events
 
 ### Description
 
@@ -393,27 +393,27 @@ This feature allows all users, including anonymous visitors, to browse and searc
 
 ---
 
-## Feature 9 – View Offer / Request Details
+## Feature 9 - View Offer / Request Details
 
 ### Description
 
 This feature covers the full detail page of a specific offer or request. The page serves two distinct audiences with different views:
 
 **Visitor view (non-owner authenticated or anonymous):** Displays the listing's title, description, duration, schedule, location type, capacity, and tags, along with a profile card for the posting user (name, karma, member since). Authenticated non-owners can initiate an exchange directly from this page:
-- On an **offer** detail page: **"Interest Offer & Request"** button — creates an exchange in PENDING state (Feature 4) and opens the private chat (Feature 6).
-- On a **request** detail page: **"Interest Offer & Request"** button — creates an exchange in PENDING state where the responder becomes the provider.
+- On an **offer** detail page: **"Interest Offer & Request"** button - creates an exchange in PENDING state (Feature 4) and opens the private chat (Feature 6).
+- On a **request** detail page: **"Interest Offer & Request"** button - creates an exchange in PENDING state where the responder becomes the provider.
 
 The action button is hidden when the listing is full, cancelled, or the viewer has already initiated an exchange on it.
 
-**Location Privacy & Disclosure:** For all in-person listings, the exact location (street address, coordinates, or digital meeting link) is **not** disclosed on public feeds or the detail page. Instead, a **500m privacy blur** is applied — the map displays only an approximate area. Precise location details are revealed exclusively to users whose exchange or participation status has been updated to **ACCEPTED**.
+**Location Privacy & Disclosure:** For all in-person listings, the exact location (street address, coordinates, or digital meeting link) is **not** disclosed on public feeds or the detail page. Instead, a **500m privacy blur** is applied - the map displays only an approximate area. Precise location details are revealed exclusively to users whose exchange or participation status has been updated to **ACCEPTED**.
 
-**Owner view:** When the listing owner visits their own offer or request detail page, instead of the action button they see an **Interests panel** — a list of all users who have expressed interest or responded, showing each user's clickable profile summary (name, karma, member since) and the current **exchange status** (PENDING / ACCEPTED / COMPLETED / CANCELLED) for that user. This gives the owner a full at-a-glance picture of all active and past engagements on their listing. The owner may also use the **"Mark as Complete"** fallback action against any ACCEPTED in-person exchange (see FR-E05i) directly from this panel.
+**Owner view:** When the listing owner visits their own offer or request detail page, instead of the action button they see an **Interests panel** - a list of all users who have expressed interest or responded, showing each user's clickable profile summary (name, karma, member since) and the current **exchange status** (PENDING / ACCEPTED / COMPLETED / CANCELLED) for that user. This gives the owner a full at-a-glance picture of all active and past engagements on their listing. The owner may also use the **"Mark as Complete"** fallback action against any ACCEPTED in-person exchange (see FR-E05i) directly from this panel.
 
-The detail page also hosts a **Public Discussion** tab — a comment section visible to all visitors and separate from private per-exchange chats.
+The detail page also hosts a **Public Discussion** tab - a comment section visible to all visitors and separate from private per-exchange chats.
 
 ### User Story
 
-> As a *community member*, I want to *see the full details of an offer or request and — if I'm the owner — quickly check who's interested and where each exchange stands, or — if I'm a visitor — read about the listing and express my interest in one click* so that *I always have the information I need to act*.
+> As a *community member*, I want to *see the full details of an offer or request and - if I'm the owner - quickly check who's interested and where each exchange stands, or - if I'm a visitor - read about the listing and express my interest in one click* so that *I always have the information I need to act*.
 
 ### Acceptance Criteria
 
@@ -443,7 +443,7 @@ The detail page also hosts a **Public Discussion** tab — a comment section vis
 | FR-E09i | Each entry in the Interests panel shall show the user's display name, karma score, and member-since date as a clickable profile summary, and the current exchange status (PENDING / ACCEPTED / COMPLETED / CANCELLED) for that user. | High     | Owner view    |
 | FR-E09j | Clicking a user entry in the Interests panel shall navigate to that user's public profile page.                                                                                         | Medium   | Owner view    |
 | FR-E09k | The detail page shall include a Public Discussion tab hosting a comment section visible to all visitors; only authenticated users shall be able to post comments.                        | Medium   |               |
-| FR-E09l | **Location Privacy & Disclosure:** For all in-person listings, the system shall apply a 500m "privacy blur" on public feeds and the detail page — displaying only an approximate area on the map. Precise coordinates, street addresses, or digital meeting links shall remain hidden from all users until their specific exchange or participation status is updated to ACCEPTED. | High     | In-person only |
+| FR-E09l | **Location Privacy & Disclosure:** For all in-person listings, the system shall apply a 500m "privacy blur" on public feeds and the detail page - displaying only an approximate area on the map. Precise coordinates, street addresses, or digital meeting links shall remain hidden from all users until their specific exchange or participation status is updated to ACCEPTED. | High     | In-person only |
 | FR-E09m | The Interests panel shall include a **"Mark as Complete"** action (fallback per FR-E05i) next to each ACCEPTED in-person exchange, enabling the listing owner to manually trigger the COMPLETED state when QR code scanning is not possible. | High     | Owner view / In-person fallback |
 
 ### Nonfunctional Requirements

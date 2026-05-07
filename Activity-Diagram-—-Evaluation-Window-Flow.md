@@ -1,4 +1,4 @@
-# Activity Diagram — Evaluation Window Flow
+# Activity Diagram - Evaluation Window Flow
 
 Post-completion evaluation: 48-hour window opens when a handshake (Offer/Need) or an event is completed; participants submit positive/negative traits and optional comments; window closes and scores are updated.
 
