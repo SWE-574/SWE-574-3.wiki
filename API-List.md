@@ -37,6 +37,9 @@ Single source for **currently wired HTTP routes** under the Django app `api` (mo
 | `GET` | `/api/users/{uuid}/history/` | User activity / exchange history (privacy-aware). |
 | `GET` | `/api/users/{uuid}/badge-progress/` | Achievement progress (self only). |
 | `GET` | `/api/users/{uuid}/verified-reviews/` | Verified reviews for profile. |
+| `GET` | `/api/users/me/reports/` | Moderation reports filed by the current user. |
+| `GET` | `/api/users/me/calendar/` | Scheduled service sessions / events in a date window. |
+| `GET` | `/api/users/suggested/` | Suggested users to follow. |
 | **Services & comments** | | |
 | `GET` | `/api/services/` | List services (filters, sort, geo; cache where applicable). |
 | `POST` | `/api/services/` | Create service (auth). |
@@ -55,17 +58,22 @@ Single source for **currently wired HTTP routes** under the Django app `api` (mo
 | `POST` | `/api/services/{uuid}/complete-event/` | Organizer: complete event. |
 | `PATCH` | `/api/services/{uuid}/set-primary-media/` | Owner: set cover media order. |
 | `POST` | `/api/services/{uuid}/cancel-event/` | Organizer: cancel event. |
-| `GET` | `/api/services/debug-ranking-availability/` | Debug: ranking debug flag (auth). |
-| `POST` | `/api/services/debug-ranking/` | Debug: ranking payload (auth, gated by settings). |
+| `POST` | `/api/services/{uuid}/generate-qr-token/` | Organizer: generate event QR token (events only). |
+| `GET` | `/api/services/{uuid}/qr-token/` | Get current event QR token (events only). |
+| `POST` | `/api/services/{uuid}/save/` | Save bookmark on a service. |
+| `DELETE` | `/api/services/{uuid}/save/` | Remove save bookmark. |
+| `POST` | `/api/services/{uuid}/dismiss/` | Hide service from personalised feed ("Not interested"). |
+| `DELETE` | `/api/services/{uuid}/dismiss/` | Undo dismissal. |
+| `GET` | `/api/services/saved/` | List the viewer's saved services. |
+| `GET` | `/api/services/for-you-metrics/` | For-you ranking debug metrics for the viewer. |
+| `GET` | `/api/services/debug-ranking-availability/` | **Deprecated** — internal ranking debug probe; not part of the final-release surface. |
+| `POST` | `/api/services/debug-ranking/` | **Deprecated** — internal ranking debug probe; not part of the final-release surface. |
 | `POST` | `/api/services/{uuid}/report/` | Report a service listing. |
 | **Handshakes** | | |
 | `GET` | `/api/handshakes/` | List handshakes for current user (paginated when requested). |
-| `POST` | `/api/handshakes/` | Create handshake (DRF `ModelViewSet` default; prefer `/interest/` flows in practice). |
+| `POST` | `/api/handshakes/` | **Deprecated** — use `POST /api/services/{id}/interest/`. Direct create kept for legacy clients. |
 | `GET` | `/api/handshakes/{uuid}/` | Retrieve handshake. |
-| `PUT` | `/api/handshakes/{uuid}/` | Replace handshake (DRF default). |
-| `PATCH` | `/api/handshakes/{uuid}/` | Partial update handshake (DRF default). |
-| `DELETE` | `/api/handshakes/{uuid}/` | Delete handshake (DRF default). |
-| `POST` | `/api/handshakes/services/{uuid}/interest/` | Alternate express-interest entrypoint (same as service interest). |
+| `POST` | `/api/handshakes/services/{uuid}/interest/` | **Deprecated** — duplicate of `POST /api/services/{uuid}/interest/`. |
 | `POST` | `/api/handshakes/{uuid}/initiate/` | Provider submits session details (or fixed group-offer path). |
 | `POST` | `/api/handshakes/{uuid}/approve/` | Requester approves proposed details → accepted. |
 | `POST` | `/api/handshakes/{uuid}/request-changes/` | Requester requests changes (stays pending). |
@@ -164,10 +172,24 @@ Single source for **currently wired HTTP routes** under the Django app `api` (mo
 | `POST` | `/api/admin/comments/{uuid}/restore/` | Restore comment. |
 | `GET` | `/api/admin/audit-logs/` | List admin audit log entries. |
 | `GET` | `/api/admin/audit-logs/{uuid}/` | Audit log entry detail. |
+| **Activity & Pulse** | | |
+| `GET` | `/api/activity/feed/` | Chronological activity feed (followed users + proximity). |
+| `GET` | `/api/pulse/stats/` | Personal stats row (visits, hours, streaks). |
+| `POST` | `/api/pulse/visit/` | Record a Pulse visit event. |
+| **Featured** | | |
+| `GET` | `/api/featured/` | Authenticated featured listing (trending + top providers). |
+| `GET` | `/api/featured/chips/` | Featured discovery chips. |
+| `GET` | `/api/featured/public/` | **Deprecated** — pre-auth landing variant; use `GET /api/featured/`. |
+| **Testing** | | |
+| `POST` | `/api/e2e/set-balance/` | **Deprecated** — E2E test helper, active only when `DJANGO_E2E=1`. |
+| **WebSocket** | | |
+| `GET` | `/ws/chat/{handshake_id}/` | Private chat between the two parties of a handshake (WebSocket upgrade). |
+| `GET` | `/ws/public-chat/{room_id}/` | Public chat room for a service or event (WebSocket upgrade). |
+| `GET` | `/ws/group-chat/{service_id}/` | Group chat for event or multi-participant services (WebSocket upgrade). |
 
 ## Notes
 
 - **Authoritative interactive docs:** `/api/docs/` and `/api/schema/` (same information, machine-readable).
 - **Router vs explicit:** `DefaultRouter` registers standard **list / create / retrieve / update / partial_update / destroy** for each `ModelViewSet` unless a subclass removes them; the table above reflects what ships in this repo today.
-- **Duplicate interest APIs:** `POST /api/services/{id}/interest/` and `POST /api/handshakes/services/{id}/interest/` both create interest; clients may standardize on one.
+- **Deprecated entries:** rows tagged `**Deprecated**` above are still wired so existing clients keep working, but they are flagged in the Swagger UI with a strikethrough banner pointing to the replacement.
 - **Role assignment path:** Implemented as `POST /api/admin/users/{id}/assign-role/` (not under `/api/users/...`).

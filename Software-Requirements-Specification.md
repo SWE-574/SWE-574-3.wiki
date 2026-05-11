@@ -296,7 +296,6 @@ This feature defines the exchange state machine and transition rules across offe
 | FR-08d | While PENDING, the requester shall be able to approve, request changes, or decline provider-submitted details. | High | |
 | FR-08e | Approve action shall transition exchange to ACCEPTED and notify both parties in real time. | High | |
 | FR-08f | Decline action shall transition exchange to CANCELLED and return reserved hours to requester immediately. | High | |
-| FR-08g | For in-person ACCEPTED exchanges, requester QR scan of provider code shall trigger COMPLETED when proximity and validity checks pass. | High | In-person |
 | FR-08h | For remote ACCEPTED exchanges, COMPLETED shall require independent completion confirmations from both parties. | High | Remote |
 | FR-08i | Upon COMPLETED in one-to-one flow, reserved hours shall transfer from requester to provider. | High | |
 | FR-08j | Upon COMPLETED in group-offer flow, first completion transfers hours to provider and subsequent participant completions burn reserved hours. | High | Group |
@@ -336,8 +335,6 @@ This feature defines the interaction protocol that wraps transaction state trans
 | FR-09a | While exchange is PENDING, provider shall submit location or meeting link, date/time, and final duration for requester review. | High | |
 | FR-09b | Only requester shall be able to approve, request changes, or decline provider-submitted details. | High | Authority |
 | FR-09c | Request changes action shall keep exchange in PENDING and allow provider resubmission. | High | |
-| FR-09d | For in-person ACCEPTED exchanges, provider shall generate a unique QR code tied to the exchange. | High | In-person |
-| FR-09e | QR codes shall expire immediately after successful use, cancellation, or scheduled session end. | High | In-person |
 | FR-09f | For remote ACCEPTED exchanges, both parties shall confirm completion; first confirmation shall place exchange in awaiting-second-confirmation sub-state. | High | Remote |
 | FR-09g | The system shall provide a manual completion fallback action for listing owners when in-person QR scan is not possible. | High | Fallback |
 | FR-09h | Manual completion fallback shall send a requester confirmation prompt; COMPLETED transition shall occur only after requester confirms. | High | Fallback |
@@ -497,7 +494,6 @@ This feature defines full detail-page behavior for offers and requests, includin
 | FR-13g | Owner view shall show Interests panel with interested users and their exchange statuses. | High | Owner |
 | FR-13h | Each Interests panel row shall show user summary and current exchange state and link to public profile. | High | Owner |
 | FR-13i | Offer action visibility shall be blocked when accepted plus completed count reaches capacity; PENDING shall not consume capacity. | High | Capacity rule |
-| FR-13j | The detail page shall include a public discussion tab; only authenticated users shall post comments. | Medium | |
 | FR-13k | For in-person listings, public and pre-ACCEPTED views shall show only a 500m privacy blur area and shall not expose precise address or coordinates. | High | Privacy |
 | FR-13l | Precise in-person location or meeting link shall be disclosed only to parties with ACCEPTED exchange or accepted event participation status. | High | Privacy |
 | FR-13m | Interests panel shall include manual Mark as Complete fallback for eligible ACCEPTED in-person exchanges. | High | Fallback |
