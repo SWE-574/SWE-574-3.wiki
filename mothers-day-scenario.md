@@ -45,9 +45,9 @@ Yusuf relocated from İzmir to İstanbul three years ago for a position at a spe
 | Skills on profile | None — onboarding not completed |
 | Follows | Nobody |
 
-Selman studied Computer Engineering at ODTÜ (Ankara) — a maths-heavy curriculum. He moved to Beşiktaş two weeks ago for a software engineering job and still tutors first and second year university students in calculus and linear algebra on weekends. He heard about The Hive from a colleague and downloaded the app on Thursday. He registered, verified his email, and opened the app for the first time — but has not completed onboarding, has not added skills, and has not followed anyone yet. The service he is most likely to post first: *"Calculus & Linear Algebra Tutoring — Patient, University-Level"*.
+Selman is new to İstanbul — just moved to Beşiktaş from Ankara for a software job. He helps high school students with maths on weekends (algebra, geometry, exam prep) and has already posted a Need asking a neighbour to teach him basic home cooking. He heard about The Hive from a colleague, downloaded the app, and registered — but has not completed onboarding, has not added skills, and has not followed anyone yet.
 
-**He is used exclusively in Scene 1** to contrast what the Pulse page looks like for a newcomer on mobile vs. a three-year member on desktop. All other scenes follow Yusuf.
+**He is used exclusively in Scene 1** to contrast what the Home page looks like for a newcomer on mobile vs. a three-year member on desktop. All other scenes follow Yusuf.
 
 ---
 
@@ -55,70 +55,60 @@ Selman studied Computer Engineering at ODTÜ (Ankara) — a maths-heavy curricul
 
 ### Narration:
 
-> "It's Mother's Day, May 10th. Two neighbours open The Hive at the same time — Yusuf in Bebek on his laptop, Selman in Beşiktaş on his phone. Both land on the Pulse page. Let's look at both screens side by side."
+> "It's Mother's Day, May 11th. Two neighbours open The Hive at the same time — Yusuf in Bebek on his laptop, Selman in Beşiktaş on his phone. Both land on the Home page. Let's look at both screens side by side."
 
 ---
 
-### 1A — Yusuf's Pulse (3-year member, onboarded, skills set, 12 follows)
+### 1A — Yusuf's Home Page (3-year member, onboarded, skills set, 12 follows)
 
-### What to show: **Yusuf's Pulse Page**
+### What to show: **Yusuf's Home Page**
 
-Yusuf's feed is fully populated across every lane. Walk through each one:
+Yusuf's feed is fully populated. Walk through the key sections:
 
-- **"For You" lane** — six personalised service cards ranked by The Hive's recommendation engine. His skills (photography, Turkish cooking, financial literacy) and past exchange history drive the picks. Examples: *"Street Photography: The Art of Waiting — Karaköy"* (matches photography), *"Aegean Home Cooking: Zeytinyağlı Edition"* (matches Turkish cooking), *"Your First Brokerage Account: Getting Started"* (matches financial literacy). Each card shows tags, distance, and a hot score badge where applicable.
+- **"For You" section** — personalised service cards ranked by The Hive's recommendation engine. His skills (photography, Turkish cooking, financial literacy) and past exchange history drive the picks. Examples: *"Street Photography: The Art of Waiting — Karaköy"* (matches photography), *"Aegean Home Cooking: Zeytinyağlı Edition"* (matches Turkish cooking), *"Your First Brokerage Account: Getting Started"* (matches financial literacy). Each card shows tags, distance, and a hot score badge where applicable.
 
-- **"Events" lane** — four amber event cards with capacity bars:
-  - *"Bebek Park Spring Brunch"* — 16/20 filled, "Filling up" label — the `event_filling_up` activity verb has already fired on his follows' feeds
+- **Events section** — amber event cards with capacity bars:
+  - *"Mother's Day Photo Morning — Print & Post from Bebek Park"* — 16/20 filled, "Filling up" label
   - *"Türkiye Match Night — Watch Party at Kuruçeşme"* — 34/40, upcoming UEFA qualifier, outdoor screen by the Bosphorus
   - *"Book Circle: Hızlı ve Yavaş Düşünme — Session 5"* — 7/12, bi-weekly reading group (Kahneman in Turkish)
   - *"Friday Night LOL: 5v5 Casual Ranked — Online"* — 8/10, free-to-join online event, organised by Kaan Yılmaz
 
-- **"Nearby" lane** — three service cards within 3 km, ranked by proximity. Click the map icon: the **BigMapModal** opens with green (Offer), blue (Need), and amber (Event) pins clustered around Bebek, Etiler, and Beşiktaş.
-  - *"Calculus & Linear Algebra Tutoring"* — Selman Demir, 1.2 km (Beşiktaş) — Offer
+- **Nearby section** — service cards within 3 km. Click the map icon: the **BigMapModal** opens with pins clustered around Bebek, Etiler, and Beşiktaş.
+  - *"High School Maths Help — Algebra, Geometry & Exams"* — Selman Demir, 1.2 km (Beşiktaş) — Offer
+  - *"Teach Me to Cook: Simple Home Recipes for Beginners"* — Selman Demir, 1.2 km — Need
   - *"Beginner Guitar Lessons"* — Deniz Çelik, 0.8 km (Bebek) — Offer
   - *"Botanical Watercolour for Beginners"* — Ayşe Kaya, 2.1 km (Arnavutköy) — Offer
 
-- **"Follows" lane** — live activity cards from the 12 people Yusuf follows:
-  - *Ayşe Kaya completed "Botanical Watercolour for Beginners — Arnavutköy" · 2h exchanged* — `handshake_completed`
-  - *Murat Demir posted "Analog Film Development — Bring Your Own Roll"* — `service_created` with a View button
-  - *Can Yıldız joined Elif Öztürk on "Homemade Tarhana from Scratch"* — `handshake_accepted`
+- **Follows section** — live activity cards from the 12 people Yusuf follows:
+  - *Ayşe Kaya completed "Botanical Watercolour for Beginners — Arnavutköy" · 2h exchanged*
+  - *Murat Demir posted "Analog Film Development — Bring Your Own Roll"*
+  - *Can Yıldız joined Elif Öztürk on "Homemade Tarhana from Scratch"*
 
-- **"People to follow" lane** — six **SuggestedUserCard** tiles showing neighbours Yusuf doesn't follow yet, each with a green Follow button.
+- **"People to follow" section** — **SuggestedUserCard** tiles showing neighbours Yusuf doesn't follow yet, each with a Follow button.
 
 > "Three years of participation shaped every card on this screen. The platform knows what Yusuf cares about — because he showed up."
 
 ---
 
-### 1B — Selman's Pulse (3 days old, no skills, no follows — on mobile)
+### 1B — Selman's Home Page (3 days old, no skills, no follows — on mobile)
 
-### What to show: **Selman's Pulse Page — mobile app on phone**
+### What to show: **Selman's Home Page — mobile app on phone**
 
-Switch to the mobile device running the React Native client, logged in as Selman. The contrast with Yusuf's desktop feed is immediate — and the narrower screen makes the empty states even more visible.
+Switch to the mobile device running the React Native client, logged in as Selman. The contrast with Yusuf's desktop feed is immediate.
 
-**The "For You" lane is replaced by the `EmptyStateHero` banner:**
-
-> *"Add your skills to unlock For You picks"*
-> "We rank services based on your interests, follows, and the people who've collaborated near you. Pick three skills to start."
-> **[Add skills]** → links to the Onboarding page
-
-Point this out explicitly: *"The For You lane, the Events lane, the Nearby lane, and the Help Others lane are all gated behind onboarding. Selman sees none of them — not because the platform is broken, but because it has no signal yet. It's honest about that."*
+Selman's feed is mostly empty — no personalised picks, no events, no nearby section. The platform shows him a clear nudge to complete onboarding.
 
 **What Selman does see:**
 
-- **"Worth a Look" lane** — a generic, unranked list of recently active services in Istanbul. No personalisation. A few visible cards:
-  - *"Bebek Park Spring Brunch — Today, 11:00"* — this is Yusuf's event. Selman sees it here and taps to RSVP. *This is how he ends up at the brunch in Scene 3.*
+- **Recently active services** — a generic, unranked list. A few visible cards:
+  - *"Mother's Day Photo Morning — Print & Post from Bebek Park — Today, 11:00"* — this is Yusuf's event. Selman's mum is back in Ankara; the description immediately speaks to him. He taps to RSVP. *This is how he ends up at the event in Scene 3.*
   - *"Friday Night LOL: 5v5 Casual Ranked — Online"* — Kaan Yılmaz, online event
-  - *"Calculus & Linear Algebra Tutoring"* — Selman Demir *(yes, his own service would appear here once he posts it)*
+  - *"High School Maths Help"* — Selman Demir *(yes, his own service appears here)*
   - *"Budget Meal Prep for Students — Beşiktaş"* — Zeynep Arslan, Offer
 
   Point to the contrast with Yusuf's curated picks: *"Same city, same moment — completely different signal quality."*
 
-- **"People to follow" lane** — the same **SuggestedUserCard** grid Yusuf sees. This is intentional: the fastest path to a useful feed is to follow a few active neighbours. Each card has a green **Follow** button. *"This is the platform's nudge: follow people first, and your Follows lane comes alive immediately."*
-
-- **"Follows" lane** — shows an empty state message: *"Follow some people to fill this lane with their activity."* No cards, no avatars, no timestamps.
-
-**The Onboarding nudge in action:**
-Tap **[Add skills]** on the EmptyStateHero banner on mobile. The **OnboardingPage** opens — four steps: Welcome → Photo & Location → About You → Your Skills. Show step 4 (the Wikidata skill picker, fully functional on the mobile client). *"Once Selman completes this — five minutes on his phone — his Pulse page starts looking like Yusuf's. The For You lane unlocks. The engine has something to work with."*
+- **"People to follow" section** — the same **SuggestedUserCard** grid Yusuf sees. The fastest path to a useful feed is to follow a few active neighbours. *"This is the platform's nudge: follow people first, and your activity feed comes alive immediately."*
 
 Point out Selman's **TimeBank balance: 3 hours** — shown in the mobile header. He starts with 3 hours of credit, enough to request help from a neighbour immediately, before he has offered anything himself. *"The platform lowers the barrier to entry: you can ask before you give."*
 
@@ -172,7 +162,7 @@ Point to the following entries, scrolling chronologically from oldest to newest:
 
 ### Narration:
 
-> "Yusuf doesn't just attend events — he organises them too. He set up the 'Bebek Park Spring Brunch' for this Sunday. And he turned on a new feature when he created it: QR check-in."
+> "Yusuf doesn't just attend events — he organises them too. He set up a Mother's Day photo morning in Bebek Park — he's bringing his portable printer so neighbours with their mums far away can print a photo and write a postcard on the spot. And he turned on a new feature when he created it: QR check-in."
 
 ### What to show: **Event Edit Page → EventDetailModal → Roster → Complete**
 
@@ -191,12 +181,12 @@ The QR panel appears:
 *"The code refreshes automatically before it expires. Yusuf just shows the screen."*
 
 **Step 3 — Selman scans.**
-Remember Selman from Scene 1 — the newcomer in Beşiktaş, three days on the platform? He spotted the brunch in his "Worth a Look" lane this morning and RSVPd. He arrives at Bebek Park, opens The Hive on his iPhone, and scans the QR code. His roster entry flips from `Registered` → **`Checked In`** instantly.
+Remember Selman from Scene 1 — the newcomer in Beşiktaş, three days on the platform, mum back in Ankara? He spotted the event in his feed this morning and RSVPd. He arrives at Bebek Park, opens The Hive on his iPhone, and scans the QR code. His roster entry flips from `Registered` → **`Checked In`** instantly.
 
-*"Selman's name goes green on Yusuf's screen the moment he scans. No paper list, no manual tick. And Selman — three days on the platform, no skills added yet — just walked into a community he didn't have three days ago."*
+*"Selman's name goes green on Yusuf's screen the moment he scans. No paper list, no manual tick. Selman picks a photo of his mum on his phone, they print it together, and he writes a postcard. Three days on the platform, no skills added yet — and he just sent something real home."*
 
 **Step 4 — Complete the event.**
-After the brunch, Yusuf clicks **"Mark Event Complete"**. The platform prompts him about any participants who never scanned — they become `No-Show`.
+After the morning wraps up, Yusuf clicks **"Mark Event Complete"**. The platform prompts him about any participants who never scanned — they become `No-Show`.
 
 *"Three no-shows earn a 14-day event ban. It protects every organiser from ghost RSVPs."*
 
@@ -216,7 +206,7 @@ Selman's status updates to **`Attended`** — physically verified, permanently o
 
 Scroll through the History tab slowly. Let the list speak for itself — eight entries across nearly three years.
 
-*"Every row here is a verified event. The platform didn't just log a booking — for the Spring Brunch, it logged that he was physically present. Attended. That is a different kind of record."*
+*"Every row here is a verified event. The platform didn't just log a booking — for the Mother's Day Photo Morning, it logged that he was physically present. Attended. That is a different kind of record."*
 
 Narrate the gift:
 
@@ -252,7 +242,7 @@ Yusuf closes the laptop and opens his camera roll. He picks photos he took at th
    - Current balance: **10 hours**
    - Total earned: **31 hours**
    - Total spent: **21 hours**
-   Each row: service title, partner name, hours credited or debited, date. *"He has 14 hours in his balance. That is a reason to come back."*
+   Each row: service title, partner name, hours credited or debited, date. *"He has 10 hours in his balance. That is a reason to come back."*
 
 3. **Profile Hero.** Karma 87, follower count, following count, featured badges displayed. *"Any neighbour who visits his profile sees this. Not a self-description — a record earned through peer feedback on completed exchanges."*
 
@@ -262,8 +252,8 @@ Yusuf closes the laptop and opens his camera roll. He picks photos he took at th
 
 | Scene | Feature shown | Time |
 |---|---|---|
-| 1A — Yusuf's Pulse | For You lane, Events, Nearby map, Follows activity feed (3-year member) | ~1.5 min |
-| 1B — Selman's Pulse (mobile) | EmptyStateHero `no_skills`, missing lanes, Worth a Look, People to follow, 3h starting balance, Onboarding nudge | ~2 min |
+| 1A — Yusuf's Home Page | For You section, Events, Nearby map, Follows activity feed (3-year member) | ~1.5 min |
+| 1B — Selman's Home Page (mobile) | Empty feed, recently active services, People to follow, 3h starting balance | ~2 min |
 | 2 — Profile History | History tab, 3 years of participated events, CalendarMonthGrid, MultiUse modal | ~2 min |
 | 3 — QR Check-In (new feature) | Event edit toggle, Roster tab, Show QR, Selman scans → Checked In, Mark Complete, no-show warning | ~2 min |
 | 4 — The Gift | History tab scroll, attended badge, camera roll narrative, photo book, Aha! moment | ~1.5 min |
@@ -280,7 +270,7 @@ Yusuf closes the laptop and opens his camera roll. He picks photos he took at th
 - **"Live, expiring codes protect integrity"** — the attendance code auto-regenerates before expiry. A screenshot from last week is useless. Only someone standing in front of the screen can check in.
 - **"No-show enforcement protects organisers"** — three no-shows trigger a 14-day event ban. The platform makes reliable attendance a community norm, not a personal favour.
 - **"Attended vs. Completed is a trust signal upgrade"** — most platforms record bookings. The Hive records presence. The `Attended` badge in History is a stronger trust signal than any star rating because it cannot be gamed.
-- **"TimeBank creates invested stakeholders"** — 14 hours in Yusuf's balance means he has a reason to come back. Retention is built into the mechanics, not bolted on.
+- **"TimeBank creates invested stakeholders"** — 10 hours in Yusuf's balance means he has a reason to come back. Retention is built into the mechanics, not bolted on.
 - **"The gift is a proof of belonging"** — this framing resonates with any prospect whose product serves community, retention, or local engagement. The Hive doesn't just track activity; it proves the activity happened.
 
 ---
