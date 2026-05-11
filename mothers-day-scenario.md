@@ -63,30 +63,47 @@ Selman is new to İstanbul — just moved to Beşiktaş from Ankara for a softwa
 
 ### What to show: **Yusuf's Home Page**
 
-Yusuf's feed is fully populated. Walk through the key sections:
+Yusuf's feed is fully populated. Walk through the key sections.
 
-- **"For You" section** — personalised service cards ranked by The Hive's recommendation engine. His skills (photography, Turkish cooking, financial literacy) and past exchange history drive the picks. Examples: *"Street Photography: The Art of Waiting — Karaköy"* (matches photography), *"Aegean Home Cooking: Zeytinyağlı Edition"* (matches Turkish cooking), *"Your First Brokerage Account: Getting Started"* (matches financial literacy). Each card shows tags, distance, and a hot score badge where applicable.
+**First, point to the service cards and the chips on them.** Every card carries one or more small coloured pills that explain *why* it was surfaced. There are three chip types — introduce each one as it appears:
+
+| Chip | What it means |
+|---|---|
+| 🟣 **Matches your interest** | The service tag overlaps with one of Yusuf's skills (Photography, Turkish Cooking, Financial Literacy) or with a tag from a service he previously participated in. The platform inferred his interests from what he *did*, not just what he declared. |
+| 🔵 **From your network** | The provider is someone Yusuf follows, has exchanged with, or is within two transaction hops — a friend-of-a-collaborator. Yusuf follows 12 people; this chip activates whenever a service is close to his social graph. |
+| 🟡 **Rising newcomer** | The provider is relatively new but already generating early activity — RSVPs, interest expressions, or reputation. The platform surfaces promising new members to give them a fair start. |
+
+**Walk through the live cards:**
+
+- *"Street Photography Walk — Balat"* by Murat Demir → chip: **Matches your interest** (Photography) + **From your network** (Yusuf follows Murat)
+- *"Aegean Home Cooking: Zeytinyağlı Edition"* → chip: **Matches your interest** (Turkish Cooking, and he completed tarhana + sourdough sessions)
+- *"Your First Brokerage Account: Getting Started"* → chip: **Matches your interest** (Financial Literacy)
+- *"High School Maths Help"* by Selman Demir → chip: **Rising newcomer** (3 days old, already posted two services)
+
+*"Every chip is the platform explaining its reasoning out loud. This isn't a black box — it's a transparent recommendation."*
 
 - **Events section** — amber event cards with capacity bars:
   - *"Mother's Day Photo Morning — Print & Post from Bebek Park"* — 16/20 filled, "Filling up" label
-  - *"Türkiye Match Night — Watch Party at Kuruçeşme"* — 34/40, upcoming UEFA qualifier, outdoor screen by the Bosphorus
-  - *"Book Circle: Hızlı ve Yavaş Düşünme — Session 5"* — 7/12, bi-weekly reading group (Kahneman in Turkish)
-  - *"Friday Night LOL: 5v5 Casual Ranked — Online"* — 8/10, free-to-join online event, organised by Kaan Yılmaz
+  - *"Türkiye Match Night — Watch Party at Kuruçeşme"* — 34/40, upcoming UEFA qualifier
+  - *"Book Circle: Hızlı ve Yavaş Düşünme — Session 5"* — 7/12
+  - *"Friday Night LOL: 5v5 Casual Ranked — Online"* — 8/10, organised by Kaan Yılmaz
 
-- **Nearby section** — service cards within 3 km. Click the map icon: the **BigMapModal** opens with pins clustered around Bebek, Etiler, and Beşiktaş.
-  - *"High School Maths Help — Algebra, Geometry & Exams"* — Selman Demir, 1.2 km (Beşiktaş) — Offer
+- **Nearby section** — service cards within 3 km, distance shown on each card. Click the map icon: the **BigMapModal** opens with green (Offer), blue (Need), and amber (Event) pins clustered around Bebek, Etiler, and Beşiktaş.
+  - *"High School Maths Help — Algebra, Geometry & Exams"* — Selman Demir, 1.2 km — Offer · chip: **Rising newcomer**
   - *"Teach Me to Cook: Simple Home Recipes for Beginners"* — Selman Demir, 1.2 km — Need
   - *"Beginner Guitar Lessons"* — Deniz Çelik, 0.8 km (Bebek) — Offer
   - *"Botanical Watercolour for Beginners"* — Ayşe Kaya, 2.1 km (Arnavutköy) — Offer
 
 - **Follows section** — live activity cards from the 12 people Yusuf follows:
   - *Ayşe Kaya completed "Botanical Watercolour for Beginners — Arnavutköy" · 2h exchanged*
-  - *Murat Demir posted "Analog Film Development — Bring Your Own Roll"*
+  - *Murat Demir posted "Analog Film Development — Bring Your Own Roll"* — **From your network** chip on the linked service card
   - *Can Yıldız joined Elif Öztürk on "Homemade Tarhana from Scratch"*
 
-- **"People to follow" section** — **SuggestedUserCard** tiles showing neighbours Yusuf doesn't follow yet, each with a Follow button.
+  *"The 'From your network' chip traces directly back to these follows. Open Yusuf's profile — he follows 12 people, is followed by 4. That social graph is what powers the blue chip."*
 
-> "Three years of participation shaped every card on this screen. The platform knows what Yusuf cares about — because he showed up."
+- **"People to follow" section** — **SuggestedUserCard** tiles for neighbours not yet followed.
+
+> "Three years of participation shaped every chip on this screen. The platform knows what Yusuf cares about — because he showed up."
 
 ---
 
@@ -94,25 +111,49 @@ Yusuf's feed is fully populated. Walk through the key sections:
 
 ### What to show: **Selman's Home Page — mobile app on phone**
 
-Switch to the mobile device running the React Native client, logged in as Selman. The contrast with Yusuf's desktop feed is immediate.
+Switch to the mobile device. The contrast is immediate — no chips, no personalised picks, no network activity.
 
-Selman's feed is mostly empty — no personalised picks, no events, no nearby section. The platform shows him a clear nudge to complete onboarding.
+**Step 1 — Location not enabled yet.**
 
-**What Selman does see:**
+Selman opens the app for the first time without granting location permission. The feed shows a flat, unranked list of recently active services from across Istanbul — no distance, no proximity sorting.
 
-- **Recently active services** — a generic, unranked list. A few visible cards:
-  - *"Mother's Day Photo Morning — Print & Post from Bebek Park — Today, 11:00"* — this is Yusuf's event. Selman's mum is back in Ankara; the description immediately speaks to him. He taps to RSVP. *This is how he ends up at the event in Scene 3.*
-  - *"Friday Night LOL: 5v5 Casual Ranked — Online"* — Kaan Yılmaz, online event
-  - *"High School Maths Help"* — Selman Demir *(yes, his own service appears here)*
-  - *"Budget Meal Prep for Students — Beşiktaş"* — Zeynep Arslan, Offer
+Visible cards:
+- *"Mother's Day Photo Morning — Print & Post from Bebek Park — Today, 11:00"* — Selman's mum is in Ankara. The description speaks to him immediately. He taps to RSVP. *This is how he ends up at the event in Scene 3.*
+- *"Friday Night LOL: 5v5 Casual Ranked — Online"* — Kaan Yılmaz, online event
+- *"High School Maths Help"* — Selman Demir *(yes, his own service appears here)*
+- *"Budget Meal Prep for Students — Beşiktaş"* — Zeynep Arslan, Offer
 
-  Point to the contrast with Yusuf's curated picks: *"Same city, same moment — completely different signal quality."*
+No chips appear on any card. None of the personalisation signals exist yet — no skills declared, no follows, no location.
 
-- **"People to follow" section** — the same **SuggestedUserCard** grid Yusuf sees. The fastest path to a useful feed is to follow a few active neighbours. *"This is the platform's nudge: follow people first, and your activity feed comes alive immediately."*
+*"Same city, same moment as Yusuf — completely different signal quality. The platform isn't broken. It just has nothing to work with yet."*
 
-Point out Selman's **TimeBank balance: 3 hours** — shown in the mobile header. He starts with 3 hours of credit, enough to request help from a neighbour immediately, before he has offered anything himself. *"The platform lowers the barrier to entry: you can ask before you give."*
+**Step 2 — Enable location.**
 
-> "Selman's screen is not a failure state. It's a starting line. The platform is showing him exactly what to do next — on whatever device he has in his pocket. Three years from now, his feed will look like Yusuf's — if he shows up."
+Selman taps the location prompt. The feed re-renders: distance labels appear on every card, the Nearby section populates, and the map pin icon becomes active. Cards are now sorted by proximity.
+
+- *"High School Maths Help"* — 0.0 km (his own post, Beşiktaş)
+- *"Teach Me to Cook"* — 0.0 km (his own Need)
+- *"Mother's Day Photo Morning"* — 1.2 km (Bebek Park)
+- *"Beginner Guitar Lessons"* — 1.2 km (Bebek)
+
+*"One permission — and the platform immediately knows which services are walking distance. The Nearby section wasn't missing; it was waiting."*
+
+**"People to follow" section** — SuggestedUserCard tiles with a Follow button. *"The fastest path to a useful feed is to follow a few active neighbours. Follow someone and their activity appears instantly."*
+
+Point out Selman's **TimeBank balance: 3 hours** in the mobile header. *"He can request help from a neighbour right now, before he has offered anything. The platform lowers the barrier to entry: you can ask before you give."*
+
+> "Selman's screen is a starting line, not a failure state. By the end of today — after the photo morning, after enabling location — his feed will already look a little different. Three years from now it will look like Yusuf's, if he shows up."
+
+---
+
+### 📍 What changes on Selman's feed after the Mother's Day Photo Morning
+
+After Selman attends the event and his status flips to **Attended**, the platform registers his first completed participation. The event carries a **Photography** tag. From this point:
+
+- Photography-tagged services start appearing on his feed with the **Matches your interest** chip — the engine now has one confirmed signal.
+- The event organiser (Yusuf) enters his social graph — any service Yusuf posts will carry the **From your network** chip.
+
+*"One event. One chip that wasn't there before. That is how the feed starts to build itself — one verified interaction at a time."*
 
 ---
 
@@ -149,10 +190,30 @@ Point to the following entries, scrolling chronologically from oldest to newest:
 
 - *"Every row is a verified, completed exchange — not self-reported. The platform recorded this because a handshake was accepted, a service was delivered, and both sides confirmed completion."*
 - Point to the variety: a football watch party by the Bosphorus, learning to drive a manual car, a photography walk through Balat, a book circle on Kahneman, an afternoon making tarhana from scratch, a park picnic, advising a neighbour on personal finance, a sunrise walk. *"These are the textures of a real neighbourhood life — not curated highlights."*
-- Point to the **"Provider"** row — September 2025. *"This is Yusuf giving, not receiving. He posted a service — 'Coffee & Finance: Smart Money Basics' — not as a professional product, just as a neighbour who knows the subject. The platform handles both directions equally."*
+- Point to the **Provider** row — September 2025. *"This is Yusuf giving, not receiving. He posted a service — 'Coffee & Finance: Smart Money Basics' — not as a professional product, just as a neighbour who knows the subject. The platform handles both directions equally."*
 - Point to the **Need** row — October 2023. *"He didn't know how to drive a manual car. He posted a Need. Ahmet Koç offered to teach him. One session, 2 hours, done. The platform makes asking for help as easy as offering it."*
 - Point to the multi-participant events. Clicking one opens the **MultiUse Details Modal** — a list of all attendees with their avatars, showing Yusuf was part of a real group.
-- The calendar icon on the profile shows the **CalendarMonthGrid** — nearly three years of activity dots spread across the grid.
+
+**Now switch to the Calendar tab on Yusuf's profile.**
+
+The **CalendarMonthGrid** fills the screen — nearly three years of activity dots spread across the months. Each dot is a confirmed exchange or event attendance. Denser clusters appear around his most active periods.
+
+*"This is not a streak counter. Every dot is something that happened in the real world — a session completed, a handshake confirmed, an event attended. You can see the rhythm of someone's neighbourhood life in a single glance."*
+
+**Switch to the Time Activity tab.**
+
+The **Time Activity** view shows Yusuf's full transaction history: every hour earned and every hour spent, with the service title, partner name, and date. The balance summary at the top reads:
+- Current balance: **10 hours**
+- Total earned: **31 hours**
+- Total spent: **21 hours**
+
+*"He has 10 hours sitting in his balance. That is a reason to come back. The TimeBank isn't just a payment mechanism — it's a stake in the community."*
+
+**Back on the profile hero — point to followers and following.**
+
+Yusuf follows 12 people and is followed by 4. Open the **following list** — these are exactly the people whose activity feeds the **From your network** chip on service cards. Open the **followers list** — these are the people for whom Yusuf's posts will carry that same chip.
+
+*"The social graph isn't decorative. Every follow is a signal path — it's why 'From your network' appears on a card, and why Yusuf's new services will surface on the feeds of the four people who follow him."*
 
 > "Three years of weekends, workshops, walks. All here, all verified. Now he wants to give them to his mum."
 
@@ -252,9 +313,9 @@ Yusuf closes the laptop and opens his camera roll. He picks photos he took at th
 
 | Scene | Feature shown | Time |
 |---|---|---|
-| 1A — Yusuf's Home Page | For You section, Events, Nearby map, Follows activity feed (3-year member) | ~1.5 min |
-| 1B — Selman's Home Page (mobile) | Empty feed, recently active services, People to follow, 3h starting balance | ~2 min |
-| 2 — Profile History | History tab, 3 years of participated events, CalendarMonthGrid, MultiUse modal | ~2 min |
+| 1A — Yusuf's Home Page | Service chips (Matches your interest · From your network · Rising newcomer), Events, Nearby map, Follows feed | ~2 min |
+| 1B — Selman's Home Page (mobile) | No location → flat list; enable location → Nearby populates; chip appears after attending photo morning | ~2 min |
+| 2 — Profile History | History tab, CalendarMonthGrid, Time Activity (balance 10h/earned 31h/spent 21h), followers/following → From your network | ~2.5 min |
 | 3 — QR Check-In (new feature) | Event edit toggle, Roster tab, Show QR, Selman scans → Checked In, Mark Complete, no-show warning | ~2 min |
 | 4 — The Gift | History tab scroll, attended badge, camera roll narrative, photo book, Aha! moment | ~1.5 min |
 | 5 — Retention Proof | Achievements, Transaction History, TimeBank, karma | ~1.5 min |
