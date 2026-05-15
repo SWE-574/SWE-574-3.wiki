@@ -49,6 +49,8 @@ The final version introduces a richer and more community-centered experience wit
 
 ## User Guide / Guided Tour Improvements
 
+<img width="1515" height="822" alt="image" src="https://github.com/user-attachments/assets/c9698fcb-7d76-4bd0-b8ad-360f9495534a" />
+
 Another important UX improvement added during this milestone was the onboarding guide tour system.
 
 In the early planning stages, the platform did not include an interactive user guide. During usability evaluations, it became clear that first-time users could have difficulty understanding some platform concepts and navigation flows.
