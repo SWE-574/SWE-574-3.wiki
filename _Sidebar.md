@@ -10,7 +10,6 @@
   - [Offer, Request, Event and Chat](https://github.com/SWE-574/SWE-574-3/wiki/SRS-%E2%80%93-Offer,-Request,-Event-&-Chat-Features)
   - [Ranking and Search](https://github.com/SWE-574/SWE-574-3/wiki/SRS-%E2%80%90-Ranking-and-Search)
   - [Post-Transaction Rating and Evaluation](https://github.com/SWE-574/SWE-574-3/wiki/SRS:-Post%E2%80%90Transaction-Rating-&-Evaluation-System-After-Offer%E2%80%93Request%E2%80%93Event-Completion)
-  - [Admin Panel Traceability Matrix](https://github.com/SWE-574/SWE-574-3/wiki/Admin-Panel-Traceability-Matrix)
   - [API List](https://github.com/SWE-574/SWE-574-3/wiki/API-List)
 - **Design**
   - [Use Case Diagram](https://github.com/SWE-574/SWE-574-3/wiki/Use-Case-Diagram)
