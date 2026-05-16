@@ -444,7 +444,9 @@ You are now registered for the event - your participation status becomes **Accep
 
 1. You'll receive a notification: *"Check-in is now open. Confirm your attendance."*
 2. Open the event in the app and tap **Check In** to confirm you're coming.
-3. **If the organiser enabled QR attendance:** at the event, the organiser displays a unique QR code on their device. Open the event in your app and tap **Scan QR Code** to verify your presence.
+3. **If the organiser enabled QR attendance:** at the event, the organiser displays a unique QR code and a 6-character attendance code on their device. Open the event in your app and tap **Scan QR / Enter Code** to verify your presence. A modal opens with two options:
+   - **Scan QR** — point your camera at the organiser's QR code; verification happens automatically. (Available on mobile app)
+   - **Enter Code** — type the 6-character code shown on the organiser's screen (useful if camera access is unavailable).
    **If QR attendance is not required:** the organiser manually marks participants as attended before completing the event.
 
 Your status progresses: **Accepted → Checked In → Attended**
@@ -1010,10 +1012,10 @@ On the web, creating an Offer, Need, or Event is a single scrollable form. On mo
 | **1. Basics** | Title and description |
 | **2. Schedule** | Duration, schedule type, date/time (for events) |
 | **3. Location** | Location type and address or online details |
-| **4. Tags** | Wikidata tags |
+| **4. Tags and media** | Wikidata tags and images |
 | **5. Review** | Preview all fields before posting |
 
-Tap **Next** to advance, **Back** to return to a previous step, and **Post** on the final step to publish.
+Tap **Continue** to advance, **Previous** to return to a previous step, and **Post Offer/Need** (or **Creaet Event**) on the final step to publish. 
 
 ### C.3 My Commitments Screen
 
@@ -1026,7 +1028,7 @@ This screen also works **offline**: your active handshakes and joined events are
 
 ### C.4 Calendar Screen
 
-From your **Profile** tab, tap the calendar icon to open the **Calendar** screen. It shows a monthly grid with colour-coded dots for each item type (offers, events, etc.). Below the grid, items are grouped by:
+From your **Profile** tab, tap the **Schedule** section (labelled "Calendar and upcoming sessions") to expand it. The section shows your upcoming items inline. Below the grid, items are grouped by:
 
 - Today
 - Tomorrow
@@ -1056,9 +1058,29 @@ The mobile app caches your active handshakes and joined events locally using the
 - The rest of the app (feed, search, chat) requires an internet connection.
 - Changes made while offline are not synced until you reconnect.
 
-### C.7 Reporting a User (Mobile)
+### C.7 QR Attendance (Mobile)
 
-On mobile, to report a user from their profile: open their profile, tap the **⋯** menu in the top-right corner, and select **Report**. The reason options are the same as on web.
+QR attendance verification is handled entirely on mobile. Both participants and organisers use the event detail screen.
+
+**As a participant**
+
+1. Open the event and tap **Scan QR / Enter Code**.
+2. A **Verify Attendance** sheet opens with two tabs:
+
+   | Tab | How it works |
+   |-----|-------------|
+   | **Scan QR** | Point your camera at the QR code on the organiser's screen. Verification happens automatically once the code is recognised. |
+   | **Enter Code** | Type the 6-character code shown on the organiser's screen and tap **Confirm Attendance**. Use this if camera access is unavailable. |
+
+3. If the app does not have camera permission, tap **Allow Camera** when prompted.
+
+**As an organiser**
+
+1. Open the event and tap **Show Attendance QR**.
+2. An **Attendance QR** sheet appears showing:
+   - A scannable QR code.
+   - A large 6-character attendance code below it for participants who cannot scan.
+3. The code refreshes automatically before it expires. Tap **Regenerate** at any time to issue a new one immediately.
 
 ---
 
